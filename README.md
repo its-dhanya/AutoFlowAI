@@ -1,0 +1,33 @@
+# AutoFlowAI — ideation-round demo
+
+Working vertical slice of the 15-day plan: shortage detection → compatible-part search → source ranking →
+CP-SAT technician/bay scheduling → manager approval → disruption replanning, with baseline-vs-optimized KPIs.
+
+## Run
+```
+./run.sh            # creates .venv, installs deps, serves http://localhost:8000
+.venv/bin/python -m pytest tests/    # 6 tests
+```
+
+## Layout (maps to the 8 modules)
+| File | Module |
+|---|---|
+| `backend/app/data.py` | synthetic data (swap for PostgreSQL repository later) |
+| `backend/app/shortage.py` | A. shortage detection, severity, shared shortages, low stock |
+| `backend/app/parts.py` | B. structured fitment + approved-interchange matching, network search |
+| `backend/app/sourcing.py` | C. exact subset search; fastest / cheapest / balanced; explanations; rejection reasons |
+| `backend/app/scheduler.py` | D. OR-Tools CP-SAT (skills, shifts, bay types, parts-ready, no overlap, lateness + stability objective), independent validator, FIFO baseline |
+| `backend/app/orchestrator.py` | E/F. recovery plan, approval, 3 disruptions, diffing |
+| `backend/app/kpi.py` | H. KPI calculations |
+| `frontend/` | Control Tower, Repair Orders, Parts Intelligence, Recovery Center (plain HTML/JS, no build step) |
+
+## Demo script
+1. Control Tower: 3 blocked ROs, BP-100 shared shortage (critical), ALT-200 (high).
+2. Recovery Center → Generate: compare fastest / lowest cost / best trade-off, Gantt, rejection reasons, baseline vs optimized.
+3. Approve "balanced", then trigger each disruption; show "what changed" and approve the replan.
+
+## Assumptions / limits (state these honestly)
+- Synthetic data, one home dealership, one day, times in minutes from 08:00.
+- Baseline is our own naive rule (see Recovery Center footnote); improvements are simulated, not real-world.
+- Sourcing is exact over compatible offers; transfer fee is flat per shipment.
+- Not built yet: LLM assistant, PostgreSQL, multi-day scheduling, historical analytics beyond the plan log.

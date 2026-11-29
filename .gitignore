@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.mp4
+v4_update.zip
+deck/prev/
+plan/prev/
+.claude/
