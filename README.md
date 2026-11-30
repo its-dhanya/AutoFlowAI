@@ -31,3 +31,13 @@ CP-SAT technician/bay scheduling → manager approval → disruption replanning,
 - Baseline is our own naive rule (see Recovery Center footnote); improvements are simulated, not real-world.
 - Sourcing is exact over compatible offers; transfer fee is flat per shipment.
 - Not built yet: LLM assistant, PostgreSQL, multi-day scheduling, historical analytics beyond the plan log.
+
+## Scheduler benchmark
+
+```bash
+.venv/bin/python -m bench.bench_scheduler
+```
+
+Solves 10–200 synthetic repair orders (`bench/gen.py`, placeholder until the calibrated dataset lands) and
+compares against the first-come-first-served baseline. Multi-day data is planned one day at a time;
+unfinished jobs roll over to the next day.

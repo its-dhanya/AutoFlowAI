@@ -1,5 +1,5 @@
 from .data import DAY_END
-from .scheduler import W, _tech_window
+from .scheduler import W, shifts
 
 
 def compute(sched, ros, techs, bays, ready, sourcing_cost, solve_ms, short_ros):
@@ -7,7 +7,7 @@ def compute(sched, ros, techs, bays, ready, sourcing_cost, solve_ms, short_ros):
     done = [(i, s) for i, s in sched.items() if not s["deferred"]]
     late = [s["late"] for _, s in done]
     waits = [ready[i] for i in short_ros if ready.get(i) is not None]
-    tech_avail = sum(max(0, min(_tech_window(t)[1], DAY_END) - _tech_window(t)[0]) for t in techs.values())
+    tech_avail = sum(e - s for t in techs.values() for s, e in shifts(t))
     work = sum(by[i]["duration"] for i, _ in done)
     n = len(ros)
     return {
