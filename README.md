@@ -42,3 +42,15 @@ Solves 10–200 synthetic repair orders (`bench/gen.py`, placeholder until the c
 5-second limit and compares against the first-come-first-served baseline. Multi-day data is planned one day
 at a time; unfinished jobs roll over to the next day. Pass `deterministic=True` to `scheduler.solve` when
 identical output matters (tests, recorded demos).
+
+## Plan quality
+
+```bash
+.venv/bin/python -m bench.quality
+```
+
+Compares first-come-first-served, a priority greedy (roughly a sensible service advisor) and the solver at 5 s,
+30 s and 60 s on 3 random datasets per size. Latest results: `bench/quality_results.txt`.
+On 7 of 9 datasets the solver reaches zero late jobs at every time limit. On the 2 hardest (100 and 150
+orders, dataset 1) results vary a lot between runs, even at 60 s, which is the main open issue.
+Full plans use 30 s and disruption replans 5 s (`orchestrator.PLAN_SECONDS` / `REPLAN_SECONDS`).

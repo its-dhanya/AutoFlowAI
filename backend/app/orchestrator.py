@@ -7,6 +7,13 @@ from .parts import avail
 
 STATE = seed()
 
+# Solver time budgets. A full plan runs rarely (morning plan, shortage recovery) and benefits from more time:
+# on hard 150-order benchmarks 30 s gives ~3-4x lower weighted lateness than 5 s (bench/quality.py).
+# Replans after a disruption start from the approved plan, so 5 s is enough. The solver stops early when it
+# proves a plan optimal, so small cases (like the demo) return instantly either way.
+PLAN_SECONDS = 30.0
+REPLAN_SECONDS = 5.0
+
 
 def reset():
     global STATE
@@ -61,7 +68,8 @@ def plan(policy, weights=None, prev=None, state=None, workers=8):
         else:
             for x in g["ros"]:
                 ready[x["ro"]] = None
-    sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers)
+    sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
+                          time_limit=REPLAN_SECONDS if prev else PLAN_SECONDS)
     cost = sum(l["qty"] * l["unit_price"] + l["fee"] for r in res if r["feasible"] for l in r["lines"])
     short_ros = det["blocked"]
     violations = scheduler.validate(sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
