@@ -8,7 +8,7 @@ from backend.app import scheduler
 from bench.gen import generate
 
 
-def run(sizes=(10, 50, 100, 150, 200), time_limit=10.0):
+def run(sizes=(10, 50, 100, 150, 200), time_limit=5.0):
     print(f"{'orders':>6} {'status':>9} {'solve_s':>8} {'on_time':>8} {'late':>5} {'deferred':>8} {'violations':>10} {'fifo_late':>9}")
     for n in sizes:
         ros, techs, bays, ready = generate(n_ros=n)

@@ -38,6 +38,7 @@ CP-SAT technician/bay scheduling → manager approval → disruption replanning,
 .venv/bin/python -m bench.bench_scheduler
 ```
 
-Solves 10–200 synthetic repair orders (`bench/gen.py`, placeholder until the calibrated dataset lands) and
-compares against the first-come-first-served baseline. Multi-day data is planned one day at a time;
-unfinished jobs roll over to the next day.
+Solves 10–200 synthetic repair orders (`bench/gen.py`, placeholder until the calibrated dataset lands) with a
+5-second limit and compares against the first-come-first-served baseline. Multi-day data is planned one day
+at a time; unfinished jobs roll over to the next day. Pass `deterministic=True` to `scheduler.solve` when
+identical output matters (tests, recorded demos).

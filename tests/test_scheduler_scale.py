@@ -48,3 +48,17 @@ def test_validator_catches_work_outside_shift():
     bad = {ro["id"]: {"deferred": False, "tech": tech, "bay": bay, "start": end_of_shift - 10,
                       "end": end_of_shift - 10 + ro["duration"], "late": 0}}
     assert any("outside shift" in v for v in S.validate(bad, ros, techs, bays, ready))
+
+
+def test_deterministic_mode_is_reproducible():
+    ros, techs, bays, ready = generate(n_ros=60)
+    a = S.solve(ros, techs, bays, ready, time_limit=3, deterministic=True)["schedule"]
+    b = S.solve(ros, techs, bays, ready, time_limit=3, deterministic=True)["schedule"]
+    assert a == b and S.validate(a, ros, techs, bays, ready) == []
+
+
+def test_every_bay_assignment_is_conflict_free_at_scale():
+    ros, techs, bays, ready = generate(n_ros=150)
+    sched = S.solve(ros, techs, bays, ready, time_limit=5)["schedule"]
+    assert S.validate(sched, ros, techs, bays, ready) == []
+    assert all(v["bay"] in bays for v in sched.values() if not v["deferred"])

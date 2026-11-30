@@ -2,19 +2,25 @@
 and a naive FIFO baseline.
 
 Scaling design:
-- Each job picks a technician and a bay as two separate choices sharing one start time, instead of one choice
-  per (technician, bay) pair. That keeps the model at (techs + bays) options per job, not (techs x bays).
+- Each job picks a technician and a bay *type*. Bays of one type are interchangeable, so the model only
+  limits how many jobs of each type run at once; concrete bays are assigned afterwards (_assign_bays).
 - Off-shift time is modelled as fixed blocked intervals on each technician, so one model covers any number
   of days, split shifts and absences.
-- A previous schedule can be passed as `prev`: it is used both as a solver hint (warm start) and as a
-  stability penalty, so replans move as few jobs as possible.
+- Multi-day data is planned one day at a time; jobs that do not fit roll over to the next day.
+- Two phases per day: first fit in as many jobs as possible, then minimise lateness with that many fixed.
+- Search starts from the best of several greedy schedules, or from the approved plan on a replan
+  (`prev`, which also adds a stability penalty so replans move as few jobs as possible).
+- If the solver finds nothing in time, the greedy schedule is returned instead (status GREEDY_FALLBACK).
+- deterministic=True gives identical output for identical input, at some cost in plan quality.
 """
 import time
 from ortools.sat.python import cp_model
 
 HORIZON = 720  # minimum horizon; grows automatically for multi-day data
 W = {1: 1, 2: 3, 3: 6}
-DEFER_PENALTY = 1_000_000
+DETERMINISTIC = False  # True: same input always gives the same plan (slightly worse plans at scale)
+DET_PER_SECOND = 0.12
+MIN_PHASE_S = 0.3  # never give a solver phase less than this, even if the greedy start used up the budget  # deterministic work units per wall-clock second with interleaved search (measured)
 
 
 def shifts(t):
@@ -71,13 +77,13 @@ def _horizon(ros, techs, ready):
 DAY = 1440
 
 
-def solve(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8):
+def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None):
     """Schedule jobs. Data spanning one day is solved as one model; multi-day data is solved day by day
     (rolling horizon): each day's jobs are optimised, and anything that cannot fit rolls over to the next day."""
     days = sorted({v // DAY for v in ready.values() if v is not None} |
                   {s // DAY for t in techs.values() for s, _ in shifts(t)})
     if len(days) <= 1:
-        return _solve_window(ros, techs, bays, ready, prev, time_limit, workers)
+        return _solve_window(ros, techs, bays, ready, prev, time_limit, workers, deterministic)
     t0 = time.time()
     by = {r["id"]: r for r in ros}
     sched, pending, statuses = {}, [], []
@@ -88,7 +94,7 @@ def solve(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8):
         win_techs = {tid: {**t, "shifts": [(a, b) for a, b in shifts(t) if a // DAY == d], "available_until": None}
                      for tid, t in techs.items()}
         res = _solve_window(todays, win_techs, bays, {r["id"]: max(ready[r["id"]], d * DAY) for r in todays},
-                            prev, per_day, workers)
+                            prev, per_day, workers, deterministic)
         statuses.append(res["status"])
         pending = []
         for i, v in res["schedule"].items():
@@ -103,16 +109,23 @@ def solve(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8):
             "objective": None, "bound": None, "days": len(days)}
 
 
-def _solve_window(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8):
+def _solve_window(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None):
     """ready: {ro_id: minute parts are ready, or None if parts are unobtainable}.
     prev: previous schedule {ro: {tech, bay, start, deferred}} -> warm start + stability penalty."""
     t0 = time.time()
     H = _horizon(ros, techs, ready)
     m = cp_model.CpModel()
     S, D, L, X, Y, obj = {}, {}, {}, {}, {}, []
-    hint = greedy(ros, techs, bays, ready)
+    hint = best_greedy(ros, techs, bays, ready)
     tech_iv = {t: [] for t in techs}
-    bay_iv = {b: [] for b in bays}
+    # Bays of the same type are interchangeable, so the model only picks a bay *type* per job and limits how
+    # many jobs of each type run at once. Concrete bays are assigned afterwards (always possible for intervals),
+    # which removes the symmetric "Lift 1 vs Lift 2" choices that slow the search.
+    cap = {}
+    for b in bays.values():
+        cap[b["type"]] = cap.get(b["type"], 0) + 1
+    type_iv = {ty: [] for ty in cap}
+    bay_type = {bid: b["type"] for bid, b in bays.items()}
 
     # Off-shift time is blocked on every technician, including after the last shift (up to H + longest job,
     # so no job can start near the horizon and run past the end of the final shift).
@@ -128,7 +141,7 @@ def _solve_window(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8
         i, d, r = ro["id"], ro["duration"], ready.get(ro["id"])
         D[i] = m.NewBoolVar(f"def_{i}")
         tl = eligible_techs(ro, techs) if r is not None else []
-        bl = eligible_bays(ro, bays) if r is not None else []
+        bl = [ty for ty in ro["bay_types"] if ty in cap] if r is not None else []
         if not tl or not bl:
             m.Add(D[i] == 1)
             tl, bl = [], []
@@ -142,23 +155,27 @@ def _solve_window(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8
             tech_iv[tid].append(m.NewOptionalFixedSizeIntervalVar(S[i], d, x, f"ti_{i}_{tid}"))
             X[i][tid] = x
         Y[i] = {}
-        for bid in bl:
-            y = m.NewBoolVar(f"y_{i}_{bid}")
-            bay_iv[bid].append(m.NewOptionalFixedSizeIntervalVar(S[i], d, y, f"bi_{i}_{bid}"))
-            Y[i][bid] = y
+        for ty in bl:
+            y = m.NewBoolVar(f"y_{i}_{ty}")
+            type_iv[ty].append(m.NewOptionalFixedSizeIntervalVar(S[i], d, y, f"bi_{i}_{ty}"))
+            Y[i][ty] = y
         m.AddExactlyOne(list(X[i].values()) + [D[i]])
         m.AddExactlyOne(list(Y[i].values()) + [D[i]])
         L[i] = m.NewIntVar(0, H, f"late_{i}")
         m.Add(L[i] >= S[i] + d - ro["promised"]).OnlyEnforceIf(D[i].Not())
-        obj += [100 * W[ro["urgency"]] * L[i], DEFER_PENALTY * D[i], S[i]]
+        obj += [100 * W[ro["urgency"]] * L[i], S[i]]
 
         p = (prev or {}).get(i)
         h = hint.get(i)
+        if not (p and not p.get("deferred")) and h and h["deferred"]:
+            m.AddHint(D[i], 1); m.AddHint(S[i], 0)
+            for x in X[i].values(): m.AddHint(x, 0)
+            for y in Y[i].values(): m.AddHint(y, 0)
         if not (p and not p.get("deferred")) and h and not h["deferred"]:
             # no previous plan for this job: start the search from the greedy baseline's placement
             m.AddHint(S[i], h["start"]); m.AddHint(D[i], 0)
             for tid, x in X[i].items(): m.AddHint(x, int(tid == h["tech"]))
-            for bid, y in Y[i].items(): m.AddHint(y, int(bid == h["bay"]))
+            for ty, y in Y[i].items(): m.AddHint(y, int(ty == bay_type[h["bay"]]))
         if p and not p.get("deferred"):
             # stability: penalise moving the job in time or to another technician / bay
             dv = m.NewIntVar(0, H, f"dv_{i}")
@@ -167,24 +184,69 @@ def _solve_window(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8
             if p["tech"] in X[i]:
                 obj.append(50 * (1 - X[i][p["tech"]]))
                 m.AddHint(X[i][p["tech"]], 1)
-            if p["bay"] in Y[i]:
-                obj.append(50 * (1 - Y[i][p["bay"]]))
-                m.AddHint(Y[i][p["bay"]], 1)
+            pty = bay_type.get(p["bay"])
+            if pty in Y[i]:
+                obj.append(50 * (1 - Y[i][pty]))
+                m.AddHint(Y[i][pty], 1)
             m.AddHint(S[i], p["start"])
             m.AddHint(D[i], 0)
 
-    for ivs in list(tech_iv.values()) + list(bay_iv.values()):
+    for ivs in tech_iv.values():
         if len(ivs) > 1:
             m.AddNoOverlap(ivs)
-    m.Minimize(sum(obj))
+    for ty, ivs in type_iv.items():
+        if len(ivs) > cap[ty]:
+            m.AddCumulative(ivs, [1] * len(ivs), cap[ty])
+    def run(budget):
+        sv = cp_model.CpSolver()
+        sv.parameters.max_time_in_seconds = max(MIN_PHASE_S, budget)
+        sv.parameters.num_workers = workers
+        sv.parameters.random_seed = 7
+        if DETERMINISTIC if deterministic is None else deterministic:
+            # Same input -> same plan: workers take turns on a fixed work budget instead of racing the clock.
+            # The wall-clock limit above stays as a safety cap.
+            sv.parameters.interleave_search = True
+            sv.parameters.max_time_in_seconds = 30.0  # safety net only; the work budget is the real limit
+            sv.parameters.max_deterministic_time = max(0.05, budget * DET_PER_SECOND)
+        return sv, sv.Solve(m)
 
-    sv = cp_model.CpSolver()
-    sv.parameters.max_time_in_seconds = time_limit
-    sv.parameters.num_workers = workers
-    sv.parameters.random_seed = 7
-    st = sv.Solve(m)
+    def rehint(sv):
+        m.ClearHints()
+        for i in S:
+            m.AddHint(S[i], sv.Value(S[i])); m.AddHint(D[i], sv.Value(D[i]))
+            for x in X[i].values(): m.AddHint(x, sv.Value(x))
+            for y in Y[i].values(): m.AddHint(y, sv.Value(y))
+
+    # Phase 1: fit in as many jobs as possible. Phase 2: keep that many and minimise lateness and disruption.
+    # Lexicographic phases search far better than one objective with a huge deferral penalty.
+    dsum = sum(D.values())
+    m.Minimize(dsum)
+    sv, st = run(time_limit * 0.4 - (0 if (DETERMINISTIC if deterministic is None else deterministic) else time.time() - t0))
+    phase1_optimal = st == cp_model.OPTIMAL
+    if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        m.Add(dsum <= int(sv.Value(dsum)))
+        rehint(sv)
+        m.ClearObjective()
+        m.Minimize(sum(obj))
+        det = DETERMINISTIC if deterministic is None else deterministic
+        sv2, st2 = run(time_limit * 0.6 if det else time_limit - (time.time() - t0))
+        if st2 in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            sv, st = sv2, (st2 if phase1_optimal or st2 != cp_model.OPTIMAL else cp_model.FEASIBLE)
     ok = st in (cp_model.OPTIMAL, cp_model.FEASIBLE)
     sched = {}
+    if not ok:
+        # The solver found nothing in time: fall back to the greedy schedule, which is always valid,
+        # instead of deferring every job.
+        by = {r["id"]: r for r in ros}
+        for i, h in hint.items():
+            if h["deferred"]:
+                sched[i] = {"deferred": True, "tech": None, "bay": None, "start": None, "end": None, "late": 0}
+            else:
+                e = h["start"] + by[i]["duration"]
+                sched[i] = {"deferred": False, "tech": h["tech"], "bay": h["bay"], "start": h["start"], "end": e,
+                            "late": max(0, e - by[i]["promised"])}
+        return {"status": "GREEDY_FALLBACK", "optimal": False, "schedule": sched,
+                "solve_ms": int((time.time() - t0) * 1000), "objective": None, "bound": None}
     if ok:
         for ro in ros:
             i = ro["id"]
@@ -192,16 +254,66 @@ def _solve_window(ros, techs, bays, ready, prev=None, time_limit=10.0, workers=8
                 sched[i] = {"deferred": True, "tech": None, "bay": None, "start": None, "end": None, "late": 0}
                 continue
             tid = next(t for t, x in X[i].items() if sv.Value(x))
-            bid = next(b for b, y in Y[i].items() if sv.Value(y))
+            ty = next(t for t, y in Y[i].items() if sv.Value(y))
             s = sv.Value(S[i])
-            sched[i] = {"deferred": False, "tech": tid, "bay": bid, "start": s, "end": s + ro["duration"],
-                        "late": max(0, s + ro["duration"] - ro["promised"])}
+            sched[i] = {"deferred": False, "tech": tid, "bay": None, "bay_type": ty, "start": s,
+                        "end": s + ro["duration"], "late": max(0, s + ro["duration"] - ro["promised"])}
+        _assign_bays(sched, bays, prev)
     return {"status": sv.StatusName(st), "optimal": st == cp_model.OPTIMAL, "schedule": sched,
             "solve_ms": int((time.time() - t0) * 1000), "objective": sv.ObjectiveValue() if ok else None,
             "bound": sv.BestObjectiveBound() if ok else None}
 
 
-def greedy(ros, techs, bays, ready):
+def _assign_bays(sched, bays, prev=None):
+    """Give each scheduled job a concrete bay of its chosen type. Jobs are taken in start order and get their
+    previous bay when it is free (stability), otherwise the lowest-numbered free bay. Because the solver kept
+    at most `count` jobs of a type running at once, a free bay always exists."""
+    free = {}
+    for bid, b in sorted(bays.items()):
+        free.setdefault(b["type"], {})[bid] = 0
+    for i, v in sorted(((i, v) for i, v in sched.items() if not v["deferred"]), key=lambda x: (x[1]["start"], x[0])):
+        pool = free[v.pop("bay_type")]
+        want = ((prev or {}).get(i) or {}).get("bay")
+        bid = want if want in pool and pool[want] <= v["start"] else \
+            next(b for b, t in pool.items() if t <= v["start"])
+        pool[bid] = v["end"]
+        v["bay"] = bid
+
+
+def _greedy_score(g, ros):
+    by = {r["id"]: r for r in ros}
+    dfr = sum(1 for v in g.values() if v["deferred"])
+    wl = sum(W[by[k]["urgency"]] * max(0, v["start"] + by[k]["duration"] - by[k]["promised"])
+             for k, v in g.items() if not v["deferred"])
+    return dfr, wl
+
+
+def best_greedy(ros, techs, bays, ready, tries=20, seed=11):
+    """Multi-start greedy: try several job orders (urgency, slack, long-jobs-first, plus seeded random
+    perturbations of slack) and keep the best by (deferred jobs, weighted lateness). Deterministic for a seed."""
+    import random
+    rnd = random.Random(seed)
+    slack = {r["id"]: r["promised"] - (ready.get(r["id"]) or 0) - r["duration"] for r in ros}
+    orders = [lambda r: (-r["urgency"], r["promised"], r["id"]),
+              lambda r: (slack[r["id"]], r["id"]),
+              lambda r: (-r["duration"], slack[r["id"]], r["id"]),
+              lambda r: (slack[r["id"]] / W[r["urgency"]], r["id"])]
+    best, k = None, 0
+    while k < max(tries, len(orders)):
+        if k < len(orders):
+            key = orders[k]
+        else:
+            noise = {r["id"]: rnd.uniform(-1, 1) * (60 + r["duration"]) for r in ros}
+            key = (lambda nz: (lambda r: (slack[r["id"]] + nz[r["id"]]) / W[r["urgency"]]))(noise)
+        g = greedy(ros, techs, bays, ready, key)
+        sc = _greedy_score(g, ros)
+        if best is None or sc < best[0]:
+            best = (sc, g)
+        k += 1
+    return best[1]
+
+
+def greedy(ros, techs, bays, ready, key=None):
     """Priority-aware greedy schedule used as the solver's starting point: most urgent and earliest-promised
     jobs first, each placed where it finishes earliest, filling gaps in technician and bay calendars."""
     busy_t = {t: [] for t in techs}
@@ -214,7 +326,7 @@ def greedy(ros, techs, bays, ready):
         return s
 
     out = {}
-    for ro in sorted(ros, key=lambda r: (-r["urgency"], r["promised"], r["id"])):
+    for ro in sorted(ros, key=key or (lambda r: (-r["urgency"], r["promised"], r["id"]))):
         r, d, best = ready.get(ro["id"]), ro["duration"], None
         for tid in (eligible_techs(ro, techs) if r is not None else []):
             sh = shifts(techs[tid])
