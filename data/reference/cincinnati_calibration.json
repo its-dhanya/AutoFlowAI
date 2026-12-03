@@ -1,0 +1,52 @@
+{
+  "source": "Cincinnati Fleet Preventative Maintenance & Repair Work Orders, Light Car Shop, 2016-2022 (public domain)",
+  "orders": 26534,
+  "arrivals_by_weekday_share": {
+    "0": 0.1705,
+    "1": 0.1922,
+    "2": 0.1798,
+    "3": 0.1719,
+    "4": 0.1622,
+    "5": 0.0628,
+    "6": 0.0606
+  },
+  "labor_hours_quantiles": {
+    "5": 0.47,
+    "10": 0.5,
+    "25": 0.7,
+    "50": 1.4,
+    "75": 2.75,
+    "90": 7.0,
+    "95": 11.8,
+    "99": 29.7
+  },
+  "labor_hours_lognormal": {
+    "median": 1.4,
+    "sigma": 1.061
+  },
+  "delay": {
+    "share_of_orders_with_delay": 0.0407,
+    "delay_hours_quantiles": {
+      "25": 38.87,
+      "50": 93.82,
+      "75": 230.33,
+      "90": 472.44
+    }
+  },
+  "job_type_share": {
+    "REPAIR": 0.7178,
+    "PM": 0.2822
+  },
+  "reas_for_repair_desc_share": {
+    "NORMAL WEAR (TARGET)": 0.6561,
+    "ROAD CALL-NON TARGET": 0.0946,
+    "": 0.0877,
+    "DAMAGE IN OPERATION (NON TARGE": 0.0787,
+    "MANUFACTURERS RECALL (TARGET)": 0.0166,
+    "MANAGEMENT REQUEST-NON TARGET": 0.0134,
+    "USER CAUSED-NON TARGET": 0.0119,
+    "ROAD CALL-TARGET": 0.0107,
+    "WARRANTY (TARGET)": 0.0085,
+    "ACCIDENT (NON TARGET)": 0.0049
+  }
+}

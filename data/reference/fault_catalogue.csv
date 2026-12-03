@@ -1,0 +1,36 @@
+fault_code,system,subsystem,fault,our_skill,our_bay_types,events,avg_difficulty_1to5,avg_severity_1to5,typical_mileage_km,typical_season,tools,fault_zh
+F01,Powertrain (engine),Starting system,Engine hard to start,engine,general|lift,816,2.15,2.02,50000,Winter,multimeter; battery tester,发动机启动困难
+F02,Powertrain (engine),Idle control,Unstable engine idle,engine,general|lift,833,2.11,2.02,70000,Summer,diagnostic scanner; tachometer,发动机怠速不稳
+F03,Powertrain (engine),Combustion,Engine lacks power,engine,general|lift,824,2.61,2.58,100000,Summer,diagnostic scanner; borescope; smoke meter,发动机动力不足
+F05,Powertrain (engine),Cooling,Engine overheating,engine,general|lift,792,3.26,3.3,120000,Summer,infrared thermometer; cooling-system pressure tester,发动机过热
+F06,Powertrain (engine),Lubrication,Abnormal oil pressure,engine,general|lift,829,2.64,2.57,150000,Winter,oil pressure gauge,机油压力异常
+F07,Transmission / driveline,Clutch,Clutch slipping,engine,lift,866,2.59,2.56,120000,Summer,diagnostic scanner,离合器打滑
+F08,Transmission / driveline,Gearbox,Harsh gear shifting,engine,lift,801,2.84,2.82,180000,Winter,diagnostic scanner,变速箱换挡顿挫
+F10,Brakes,Hydraulics,Reduced braking performance,brakes,lift,846,2.66,2.61,70000,Summer,brake-fluid tester; pressure gauge,制动效能下降
+F11,Brakes,Brake balance,Brakes pull to one side,brakes,lift,831,2.65,2.59,90000,Summer,pressure gauge; wheel aligner,制动跑偏
+F15,Steering,Power assist,Heavy steering,suspension,lift,845,2.58,2.57,120000,Winter,pressure gauge; torque wrench,转向沉重
+F17,Electrical,Power supply (battery),Battery fault,electrical,general|lift,843,2.15,2.02,30000,Winter,multimeter; battery tester,蓄电池故障
+F20,Electrical,Vehicle network (CAN),CAN bus communication fault,electrical,general|lift,827,2.67,2.57,80000,Winter,network analyser; oscilloscope,CAN通讯故障
+F23,Air conditioning,Refrigeration,AC not cooling,ac,general,841,2.19,2.07,60000,Summer,pressure gauge; thermometer,空调不制冷
+F24,Emissions,Exhaust after-treatment,Exhaust emissions over limit,engine,general|lift,839,2.12,2.02,200000,Winter,diagnostic scanner; exhaust gas analyser,尾气排放超标
+F29,Brakes,Parking brake,Parking brake failure,brakes,lift,829,2.67,2.61,120000,Winter,measuring rule,手刹失效
+F31,Compound fault,Multiple systems,Overheating with coolant leak,engine,general|lift,838,3.26,3.3,150000,Summer,cooling-system pressure tester,发动机过热伴冷却液泄漏
+F32,Powertrain (engine),Cooling,Coolant leak,engine,general|lift,848,2.59,2.58,100000,Summer,cooling-system pressure tester,冷却液泄漏
+F33,Electrical,Infotainment,In-car audio failure,electrical,general,878,1.68,1.48,50000,Winter,diagnostic scanner,车载音响失效
+F34,Powertrain (engine),Air intake,Turbocharger fault,engine,general|lift,858,3.26,3.34,180000,Summer,diagnostic scanner; boost gauge,涡轮增压器故障
+F35,Powertrain (engine),Fuel system,Clogged fuel injectors,engine,general|lift,862,2.62,2.55,100000,Winter,diagnostic scanner; injector cleaner,喷油嘴堵塞
+F36,Powertrain (engine),Engine block,Cylinder wear,engine,lift,858,3.31,3.34,250000,Winter,borescope; compression gauge; micrometer,气缸磨损
+F37,Transmission / driveline,Drive shaft,Drive shaft noise,suspension,lift,881,2.68,2.65,150000,Winter,vehicle lift; torque wrench,传动轴异响
+F38,Transmission / driveline,Differential,Differential fault,suspension,lift,821,3.28,3.3,200000,Winter,vehicle lift; special removal tool,差速器故障
+F39,Brakes,Electronic braking (ABS),ABS fault,brakes,lift,856,2.64,2.58,100000,Winter,diagnostic scanner; multimeter,ABS系统故障
+F40,Suspension,Shock absorbers,Suspension noise,suspension,lift,879,2.19,2.08,100000,Winter,vehicle lift; special tool,悬挂异响
+F41,Running gear (wheels/tyres),Tyres,Abnormal tyre wear,alignment,alignment,841,2.1,1.98,80000,Winter,wheel aligner; tyre pressure gauge,轮胎异常磨损
+F42,Electrical,Charging (alternator),Alternator fault,electrical,general|lift,840,2.53,2.54,120000,Winter,multimeter; charging-system tester,发电机故障
+F43,Electrical,Starting system,Starter motor fault,electrical,lift,844,2.55,2.57,150000,Winter,multimeter; vehicle lift,起动机故障
+F44,Air conditioning,AC compressor,AC compressor fault,ac,general|lift,878,2.58,2.57,120000,Summer,AC pressure gauge; refrigerant recovery machine,空调压缩机故障
+F45,Powertrain (engine),Fuel system,Fuel pump fault,engine,lift,818,2.67,2.58,150000,Summer,fuel pressure gauge; diagnostic scanner,燃油泵故障
+F46,Powertrain (engine),Air intake,Throttle body fault,engine,general|lift,889,2.67,2.6,100000,Winter,diagnostic scanner; cleaning agent,节气门故障
+F47,Emissions,Exhaust gas recirculation,EGR valve fault,engine,general|lift,832,2.65,2.58,150000,Winter,diagnostic scanner; cleaning agent,EGR阀故障
+F48,Emissions,Diesel particulate filter,Clogged diesel particulate filter,engine,general|lift,850,2.68,2.59,180000,Winter,diagnostic scanner; DPF cleaning rig,DPF堵塞
+F49,Safety systems,Passive safety (airbags),Airbag fault,electrical,general,790,2.27,2.27,100000,Winter,diagnostic scanner; multimeter,气囊故障
+F50,Body,Windows,Power window fault,electrical,general,808,1.68,1.5,80000,Winter,trim removal tool; multimeter,车窗升降故障

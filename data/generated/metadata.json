@@ -1,0 +1,53 @@
+{
+  "seed": 7,
+  "start_date": "2026-12-08",
+  "work_days": 10,
+  "history_days": 60,
+  "tables": {
+    "bays": 38,
+    "dealer_inventory": 853,
+    "dealers": 6,
+    "disruptions": 227,
+    "history_orders": 9870,
+    "interchange": 176,
+    "part_fitment": 363,
+    "parts": 353,
+    "repair_orders": 1654,
+    "ro_parts": 1736,
+    "technicians": 59,
+    "transfer_matrix": 30,
+    "vehicles": 2000
+  },
+  "parts": {
+    "distinct": 353,
+    "common": 100,
+    "unique_per_dealer": {
+      "D1": 50,
+      "D2": 50,
+      "D3": 45,
+      "D4": 30,
+      "D5": 25
+    },
+    "special_order_warehouse_only": 53
+  },
+  "upcoming_orders_unable_to_be_served_from_local_stock_pct": 21.2,
+  "job_duration_hours_quantiles": {
+    "10": 0.75,
+    "25": 0.75,
+    "50": 1.25,
+    "75": 2.0,
+    "90": 3.25,
+    "99": 5.25
+  },
+  "cincinnati_labor_hours_quantiles_for_comparison": {
+    "5": 0.47,
+    "10": 0.5,
+    "25": 0.7,
+    "50": 1.4,
+    "75": 2.75,
+    "90": 7.0,
+    "95": 11.8,
+    "99": 29.7
+  },
+  "calibration_source": "Cincinnati Fleet Preventative Maintenance & Repair Work Orders, Light Car Shop, 2016-2022 (public domain)"
+}

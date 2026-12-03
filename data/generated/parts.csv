@@ -1,0 +1,354 @@
+part_id,name,category,variant,unit_price_inr,scope,unique_to_dealer
+OIL-SWI-OE,Oil + filter kit - Maruti Swift,OIL,OE,1790,common,
+OIL-SWI-AM,Oil + filter kit - Maruti Swift (aftermarket),OIL,AM,1400,unique,D3
+OIL-BAL-OE,Oil + filter kit - Maruti Baleno,OIL,OE,1550,common,
+OIL-BAL-AM,Oil + filter kit - Maruti Baleno (aftermarket),OIL,AM,1210,unique,D5
+OIL-BRE-OE,Oil + filter kit - Maruti Brezza,OIL,OE,1890,common,
+OIL-BRE-AM,Oil + filter kit - Maruti Brezza (aftermarket),OIL,AM,1470,unique,D2
+OIL-CRE-OE,Oil + filter kit - Hyundai Creta,OIL,OE,1940,common,
+OIL-CRE-AM,Oil + filter kit - Hyundai Creta (aftermarket),OIL,AM,1520,unique,D5
+OIL-I20-OE,Oil + filter kit - Hyundai i20,OIL,OE,1840,common,
+OIL-I20-AM,Oil + filter kit - Hyundai i20 (aftermarket),OIL,AM,1430,unique,D1
+OIL-NEX-OE,Oil + filter kit - Tata Nexon,OIL,OE,2000,common,
+OIL-NEX-AM,Oil + filter kit - Tata Nexon (aftermarket),OIL,AM,1560,unique,D3
+OIL-INN-OE,Oil + filter kit - Toyota Innova,OIL,OE,1700,common,
+OIL-INN-AM,Oil + filter kit - Toyota Innova (aftermarket),OIL,AM,1330,unique,D2
+OIL-HIL-OE,Oil + filter kit - Toyota Hilux,OIL,OE,1910,common,
+OIL-HIL-AM,Oil + filter kit - Toyota Hilux (aftermarket),OIL,AM,1490,unique,D3
+OIL-CIT-OE,Oil + filter kit - Honda City,OIL,OE,1850,common,
+OIL-CIT-AM,Oil + filter kit - Honda City (aftermarket),OIL,AM,1440,unique,D3
+OIL-SEL-OE,Oil + filter kit - Kia Seltos,OIL,OE,1840,common,
+OIL-SEL-AM,Oil + filter kit - Kia Seltos (aftermarket),OIL,AM,1440,unique,D2
+OIL-XUV-OE,Oil + filter kit - Mahindra XUV700,OIL,OE,1780,common,
+OIL-XUV-AM,Oil + filter kit - Mahindra XUV700 (aftermarket),OIL,AM,1390,unique,D4
+BP-SWI-OE,Front brake pad set - Maruti Swift,BP,OE,2640,common,
+BP-SWI-AM,Front brake pad set - Maruti Swift (aftermarket),BP,AM,2060,unique,D3
+BP-BAL-OE,Front brake pad set - Maruti Baleno,BP,OE,2720,common,
+BP-BAL-AM,Front brake pad set - Maruti Baleno (aftermarket),BP,AM,2120,unique,D2
+BP-BRE-OE,Front brake pad set - Maruti Brezza,BP,OE,2380,common,
+BP-BRE-AM,Front brake pad set - Maruti Brezza (aftermarket),BP,AM,1860,unique,D2
+BP-CRE-OE,Front brake pad set - Hyundai Creta,BP,OE,2520,common,
+BP-CRE-AM,Front brake pad set - Hyundai Creta (aftermarket),BP,AM,1960,unique,D4
+BP-I20-OE,Front brake pad set - Hyundai i20,BP,OE,2080,common,
+BP-I20-AM,Front brake pad set - Hyundai i20 (aftermarket),BP,AM,1630,unique,D1
+BP-NEX-OE,Front brake pad set - Tata Nexon,BP,OE,2550,common,
+BP-NEX-AM,Front brake pad set - Tata Nexon (aftermarket),BP,AM,1990,unique,D3
+BP-INN-OE,Front brake pad set - Toyota Innova,BP,OE,2510,common,
+BP-INN-AM,Front brake pad set - Toyota Innova (aftermarket),BP,AM,1950,unique,D2
+BP-HIL-OE,Front brake pad set - Toyota Hilux,BP,OE,2760,common,
+BP-HIL-AM,Front brake pad set - Toyota Hilux (aftermarket),BP,AM,2150,unique,D1
+BP-CIT-OE,Front brake pad set - Honda City,BP,OE,2630,common,
+BP-CIT-AM,Front brake pad set - Honda City (aftermarket),BP,AM,2050,unique,D3
+BP-SEL-OE,Front brake pad set - Kia Seltos,BP,OE,2240,common,
+BP-SEL-AM,Front brake pad set - Kia Seltos (aftermarket),BP,AM,1750,unique,D2
+BP-XUV-OE,Front brake pad set - Mahindra XUV700,BP,OE,2320,common,
+BP-XUV-AM,Front brake pad set - Mahindra XUV700 (aftermarket),BP,AM,1810,unique,D4
+BD-SWI-OE,Brake disc (pair) - Maruti Swift,BD,OE,3990,common,
+BD-SWI-AM,Brake disc (pair) - Maruti Swift (aftermarket),BD,AM,3110,unique,D3
+BD-BAL-OE,Brake disc (pair) - Maruti Baleno,BD,OE,3260,common,
+BD-BAL-AM,Brake disc (pair) - Maruti Baleno (aftermarket),BD,AM,2540,unique,D2
+BD-BRE-OE,Brake disc (pair) - Maruti Brezza,BD,OE,3760,common,
+BD-BRE-AM,Brake disc (pair) - Maruti Brezza (aftermarket),BD,AM,2930,unique,D1
+BD-CRE-OE,Brake disc (pair) - Hyundai Creta,BD,OE,3420,common,
+BD-CRE-AM,Brake disc (pair) - Hyundai Creta (aftermarket),BD,AM,2670,unique,D4
+BD-I20-OE,Brake disc (pair) - Hyundai i20,BD,OE,3360,common,
+BD-I20-AM,Brake disc (pair) - Hyundai i20 (aftermarket),BD,AM,2620,unique,D1
+BD-NEX-OE,Brake disc (pair) - Tata Nexon,BD,OE,3300,common,
+BD-NEX-AM,Brake disc (pair) - Tata Nexon (aftermarket),BD,AM,2570,unique,D2
+BD-INN-OE,Brake disc (pair) - Toyota Innova,BD,OE,4110,common,
+BD-INN-AM,Brake disc (pair) - Toyota Innova (aftermarket),BD,AM,3200,unique,D4
+BD-HIL-OE,Brake disc (pair) - Toyota Hilux,BD,OE,3380,unique,D3
+BD-HIL-AM,Brake disc (pair) - Toyota Hilux (aftermarket),BD,AM,2630,special_order,
+BD-CIT-OE,Brake disc (pair) - Honda City,BD,OE,3510,common,
+BD-CIT-AM,Brake disc (pair) - Honda City (aftermarket),BD,AM,2740,unique,D4
+BD-SEL-OE,Brake disc (pair) - Kia Seltos,BD,OE,3680,common,
+BD-SEL-AM,Brake disc (pair) - Kia Seltos (aftermarket),BD,AM,2870,unique,D1
+BD-XUV-OE,Brake disc (pair) - Mahindra XUV700,BD,OE,4220,unique,D4
+BD-XUV-AM,Brake disc (pair) - Mahindra XUV700 (aftermarket),BD,AM,3290,unique,D1
+STR-SWI-OE,Front strut - Maruti Swift,STR,OE,4550,common,
+STR-SWI-AM,Front strut - Maruti Swift (aftermarket),STR,AM,3550,unique,D3
+STR-BAL-OE,Front strut - Maruti Baleno,STR,OE,5120,common,
+STR-BAL-AM,Front strut - Maruti Baleno (aftermarket),STR,AM,3990,unique,D2
+STR-BRE-OE,Front strut - Maruti Brezza,STR,OE,5280,common,
+STR-BRE-AM,Front strut - Maruti Brezza (aftermarket),STR,AM,4120,unique,D2
+STR-CRE-OE,Front strut - Hyundai Creta,STR,OE,5800,common,
+STR-CRE-AM,Front strut - Hyundai Creta (aftermarket),STR,AM,4520,unique,D4
+STR-I20-OE,Front strut - Hyundai i20,STR,OE,5700,common,
+STR-I20-AM,Front strut - Hyundai i20 (aftermarket),STR,AM,4440,unique,D1
+STR-NEX-OE,Front strut - Tata Nexon,STR,OE,5770,common,
+STR-NEX-AM,Front strut - Tata Nexon (aftermarket),STR,AM,4500,unique,D3
+STR-INN-OE,Front strut - Toyota Innova,STR,OE,4850,common,
+STR-INN-AM,Front strut - Toyota Innova (aftermarket),STR,AM,3790,unique,D2
+STR-HIL-OE,Front strut - Toyota Hilux,STR,OE,5070,unique,D3
+STR-HIL-AM,Front strut - Toyota Hilux (aftermarket),STR,AM,3950,unique,D1
+STR-CIT-OE,Front strut - Honda City,STR,OE,4980,common,
+STR-CIT-AM,Front strut - Honda City (aftermarket),STR,AM,3880,unique,D3
+STR-SEL-OE,Front strut - Kia Seltos,STR,OE,5800,common,
+STR-SEL-AM,Front strut - Kia Seltos (aftermarket),STR,AM,4520,unique,D2
+STR-XUV-OE,Front strut - Mahindra XUV700,STR,OE,5910,common,
+STR-XUV-AM,Front strut - Mahindra XUV700 (aftermarket),STR,AM,4610,unique,D4
+BAT-SWI-OE,Battery - Maruti Swift,BAT,OE,4830,common,
+BAT-SWI-AM,Battery - Maruti Swift (aftermarket),BAT,AM,3770,unique,D3
+BAT-BAL-OE,Battery - Maruti Baleno,BAT,OE,4880,common,
+BAT-BAL-AM,Battery - Maruti Baleno (aftermarket),BAT,AM,3800,unique,D2
+BAT-BRE-OE,Battery - Maruti Brezza,BAT,OE,4970,common,
+BAT-BRE-AM,Battery - Maruti Brezza (aftermarket),BAT,AM,3870,unique,D2
+BAT-CRE-OE,Battery - Hyundai Creta,BAT,OE,4970,common,
+BAT-CRE-AM,Battery - Hyundai Creta (aftermarket),BAT,AM,3880,unique,D4
+BAT-I20-OE,Battery - Hyundai i20,BAT,OE,5380,common,
+BAT-I20-AM,Battery - Hyundai i20 (aftermarket),BAT,AM,4190,unique,D1
+BAT-NEX-OE,Battery - Tata Nexon,BAT,OE,5540,common,
+BAT-NEX-AM,Battery - Tata Nexon (aftermarket),BAT,AM,4320,unique,D3
+BAT-INN-OE,Battery - Toyota Innova,BAT,OE,5020,common,
+BAT-INN-AM,Battery - Toyota Innova (aftermarket),BAT,AM,3910,unique,D2
+BAT-HIL-OE,Battery - Toyota Hilux,BAT,OE,4600,unique,D3
+BAT-HIL-AM,Battery - Toyota Hilux (aftermarket),BAT,AM,3590,special_order,
+BAT-CIT-OE,Battery - Honda City,BAT,OE,5270,common,
+BAT-CIT-AM,Battery - Honda City (aftermarket),BAT,AM,4110,unique,D3
+BAT-SEL-OE,Battery - Kia Seltos,BAT,OE,5190,common,
+BAT-SEL-AM,Battery - Kia Seltos (aftermarket),BAT,AM,4050,unique,D4
+BAT-XUV-OE,Battery - Mahindra XUV700,BAT,OE,5510,common,
+BAT-XUV-AM,Battery - Mahindra XUV700 (aftermarket),BAT,AM,4300,unique,D4
+ALT-SWI-OE,Alternator - Maruti Swift,ALT,OE,11130,common,
+ALT-SWI-AM,Alternator - Maruti Swift (aftermarket),ALT,AM,8680,unique,D3
+ALT-BAL-OE,Alternator - Maruti Baleno,ALT,OE,10360,common,
+ALT-BAL-AM,Alternator - Maruti Baleno (aftermarket),ALT,AM,8080,unique,D1
+ALT-BRE-OE,Alternator - Maruti Brezza,ALT,OE,9850,common,
+ALT-BRE-AM,Alternator - Maruti Brezza (aftermarket),ALT,AM,7680,unique,D1
+ALT-CRE-OE,Alternator - Hyundai Creta,ALT,OE,10150,common,
+ALT-CRE-AM,Alternator - Hyundai Creta (aftermarket),ALT,AM,7910,unique,D4
+ALT-I20-OE,Alternator - Hyundai i20,ALT,OE,10320,common,
+ALT-I20-AM,Alternator - Hyundai i20 (aftermarket),ALT,AM,8050,unique,D1
+ALT-NEX-OE,Alternator - Tata Nexon,ALT,OE,8490,common,
+ALT-NEX-AM,Alternator - Tata Nexon (aftermarket),ALT,AM,6620,unique,D1
+ALT-INN-OE,Alternator - Toyota Innova,ALT,OE,10970,common,
+ALT-INN-AM,Alternator - Toyota Innova (aftermarket),ALT,AM,8560,unique,D1
+ALT-HIL-OE,Alternator - Toyota Hilux,ALT,OE,10620,unique,D2
+ALT-HIL-AM,Alternator - Toyota Hilux (aftermarket),ALT,AM,8290,special_order,
+ALT-CIT-OE,Alternator - Honda City,ALT,OE,10900,common,
+ALT-CIT-AM,Alternator - Honda City (aftermarket),ALT,AM,8500,unique,D4
+ALT-SEL-OE,Alternator - Kia Seltos,ALT,OE,10680,unique,D2
+ALT-SEL-AM,Alternator - Kia Seltos (aftermarket),ALT,AM,8330,unique,D1
+ALT-XUV-OE,Alternator - Mahindra XUV700,ALT,OE,9480,unique,D4
+ALT-XUV-AM,Alternator - Mahindra XUV700 (aftermarket),ALT,AM,7400,unique,D1
+ACC-SWI-OE,AC compressor - Maruti Swift,ACC,OE,14060,common,
+ACC-SWI-AM,AC compressor - Maruti Swift (aftermarket),ACC,AM,10970,unique,D1
+ACC-BAL-OE,AC compressor - Maruti Baleno,ACC,OE,12780,unique,D5
+ACC-BAL-AM,AC compressor - Maruti Baleno (aftermarket),ACC,AM,9960,unique,D1
+ACC-BRE-OE,AC compressor - Maruti Brezza,ACC,OE,15080,unique,D2
+ACC-BRE-AM,AC compressor - Maruti Brezza (aftermarket),ACC,AM,11770,special_order,
+ACC-CRE-OE,AC compressor - Hyundai Creta,ACC,OE,12600,unique,D5
+ACC-CRE-AM,AC compressor - Hyundai Creta (aftermarket),ACC,AM,9820,unique,D1
+ACC-I20-OE,AC compressor - Hyundai i20,ACC,OE,12620,unique,D5
+ACC-I20-AM,AC compressor - Hyundai i20 (aftermarket),ACC,AM,9840,special_order,
+ACC-NEX-OE,AC compressor - Tata Nexon,ACC,OE,13230,unique,D3
+ACC-NEX-AM,AC compressor - Tata Nexon (aftermarket),ACC,AM,10320,unique,D1
+ACC-INN-OE,AC compressor - Toyota Innova,ACC,OE,13030,unique,D2
+ACC-INN-AM,AC compressor - Toyota Innova (aftermarket),ACC,AM,10160,special_order,
+ACC-HIL-OE,AC compressor - Toyota Hilux,ACC,OE,13800,unique,D3
+ACC-HIL-AM,AC compressor - Toyota Hilux (aftermarket),ACC,AM,10770,special_order,
+ACC-CIT-OE,AC compressor - Honda City,ACC,OE,12550,unique,D3
+ACC-CIT-AM,AC compressor - Honda City (aftermarket),ACC,AM,9790,special_order,
+ACC-SEL-OE,AC compressor - Kia Seltos,ACC,OE,12330,unique,D2
+ACC-SEL-AM,AC compressor - Kia Seltos (aftermarket),ACC,AM,9610,special_order,
+ACC-XUV-OE,AC compressor - Mahindra XUV700,ACC,OE,12980,unique,D4
+ACC-XUV-AM,AC compressor - Mahindra XUV700 (aftermarket),ACC,AM,10130,special_order,
+SPK-SWI-OE,Spark plug - Maruti Swift,SPK,OE,400,common,
+SPK-SWI-AM,Spark plug - Maruti Swift (aftermarket),SPK,AM,310,common,
+SPK-BAL-OE,Spark plug - Maruti Baleno,SPK,OE,430,common,
+SPK-BAL-AM,Spark plug - Maruti Baleno (aftermarket),SPK,AM,340,unique,D5
+SPK-BRE-OE,Spark plug - Maruti Brezza,SPK,OE,390,common,
+SPK-BRE-AM,Spark plug - Maruti Brezza (aftermarket),SPK,AM,300,unique,D2
+SPK-CRE-OE,Spark plug - Hyundai Creta,SPK,OE,500,common,
+SPK-CRE-AM,Spark plug - Hyundai Creta (aftermarket),SPK,AM,390,unique,D5
+SPK-I20-OE,Spark plug - Hyundai i20,SPK,OE,470,common,
+SPK-I20-AM,Spark plug - Hyundai i20 (aftermarket),SPK,AM,360,unique,D1
+SPK-NEX-OE,Spark plug - Tata Nexon,SPK,OE,400,common,
+SPK-NEX-AM,Spark plug - Tata Nexon (aftermarket),SPK,AM,310,unique,D3
+SPK-INN-OE,Spark plug - Toyota Innova,SPK,OE,420,common,
+SPK-INN-AM,Spark plug - Toyota Innova (aftermarket),SPK,AM,320,unique,D2
+SPK-HIL-OE,Spark plug - Toyota Hilux,SPK,OE,430,common,
+SPK-HIL-AM,Spark plug - Toyota Hilux (aftermarket),SPK,AM,330,unique,D2
+SPK-CIT-OE,Spark plug - Honda City,SPK,OE,430,common,
+SPK-CIT-AM,Spark plug - Honda City (aftermarket),SPK,AM,340,unique,D3
+SPK-SEL-OE,Spark plug - Kia Seltos,SPK,OE,400,common,
+SPK-SEL-AM,Spark plug - Kia Seltos (aftermarket),SPK,AM,310,unique,D2
+SPK-XUV-OE,Spark plug - Mahindra XUV700,SPK,OE,500,common,
+SPK-XUV-AM,Spark plug - Mahindra XUV700 (aftermarket),SPK,AM,390,unique,D4
+AIR-SWI-OE,Air filter - Maruti Swift,AIR,OE,800,common,
+AIR-SWI-AM,Air filter - Maruti Swift (aftermarket),AIR,AM,630,unique,D3
+AIR-BAL-OE,Air filter - Maruti Baleno,AIR,OE,690,common,
+AIR-BAL-AM,Air filter - Maruti Baleno (aftermarket),AIR,AM,540,unique,D2
+AIR-BRE-OE,Air filter - Maruti Brezza,AIR,OE,700,common,
+AIR-BRE-AM,Air filter - Maruti Brezza (aftermarket),AIR,AM,540,unique,D2
+AIR-CRE-OE,Air filter - Hyundai Creta,AIR,OE,610,common,
+AIR-CRE-AM,Air filter - Hyundai Creta (aftermarket),AIR,AM,480,unique,D4
+AIR-I20-OE,Air filter - Hyundai i20,AIR,OE,620,common,
+AIR-I20-AM,Air filter - Hyundai i20 (aftermarket),AIR,AM,480,unique,D1
+AIR-NEX-OE,Air filter - Tata Nexon,AIR,OE,670,common,
+AIR-NEX-AM,Air filter - Tata Nexon (aftermarket),AIR,AM,520,unique,D3
+AIR-INN-OE,Air filter - Toyota Innova,AIR,OE,650,common,
+AIR-INN-AM,Air filter - Toyota Innova (aftermarket),AIR,AM,510,unique,D4
+AIR-HIL-OE,Air filter - Toyota Hilux,AIR,OE,770,unique,D2
+AIR-HIL-AM,Air filter - Toyota Hilux (aftermarket),AIR,AM,600,special_order,
+AIR-CIT-OE,Air filter - Honda City,AIR,OE,630,common,
+AIR-CIT-AM,Air filter - Honda City (aftermarket),AIR,AM,490,unique,D2
+AIR-SEL-OE,Air filter - Kia Seltos,AIR,OE,600,common,
+AIR-SEL-AM,Air filter - Kia Seltos (aftermarket),AIR,AM,470,unique,D4
+AIR-XUV-OE,Air filter - Mahindra XUV700,AIR,OE,790,common,
+AIR-XUV-AM,Air filter - Mahindra XUV700 (aftermarket),AIR,AM,620,unique,D4
+CLT-SWI-OE,Clutch kit - Maruti Swift,CLT,OE,8980,common,
+CLT-SWI-AM,Clutch kit - Maruti Swift (aftermarket),CLT,AM,7000,unique,D1
+CLT-BAL-OE,Clutch kit - Maruti Baleno,CLT,OE,7960,common,
+CLT-BAL-AM,Clutch kit - Maruti Baleno (aftermarket),CLT,AM,6210,unique,D1
+CLT-BRE-OE,Clutch kit - Maruti Brezza,CLT,OE,9020,unique,D2
+CLT-BRE-AM,Clutch kit - Maruti Brezza (aftermarket),CLT,AM,7030,unique,D1
+CLT-CRE-OE,Clutch kit - Hyundai Creta,CLT,OE,7640,common,
+CLT-CRE-AM,Clutch kit - Hyundai Creta (aftermarket),CLT,AM,5960,unique,D4
+CLT-I20-OE,Clutch kit - Hyundai i20,CLT,OE,8980,unique,D5
+CLT-I20-AM,Clutch kit - Hyundai i20 (aftermarket),CLT,AM,7000,unique,D1
+CLT-NEX-OE,Clutch kit - Tata Nexon,CLT,OE,10180,common,
+CLT-NEX-AM,Clutch kit - Tata Nexon (aftermarket),CLT,AM,7940,unique,D1
+CLT-INN-OE,Clutch kit - Toyota Innova,CLT,OE,9870,unique,D5
+CLT-INN-AM,Clutch kit - Toyota Innova (aftermarket),CLT,AM,7700,unique,D1
+CLT-HIL-OE,Clutch kit - Toyota Hilux,CLT,OE,9420,unique,D3
+CLT-HIL-AM,Clutch kit - Toyota Hilux (aftermarket),CLT,AM,7350,special_order,
+CLT-CIT-OE,Clutch kit - Honda City,CLT,OE,8260,unique,D3
+CLT-CIT-AM,Clutch kit - Honda City (aftermarket),CLT,AM,6440,unique,D1
+CLT-SEL-OE,Clutch kit - Kia Seltos,CLT,OE,8540,unique,D2
+CLT-SEL-AM,Clutch kit - Kia Seltos (aftermarket),CLT,AM,6660,special_order,
+CLT-XUV-OE,Clutch kit - Mahindra XUV700,CLT,OE,8010,unique,D4
+CLT-XUV-AM,Clutch kit - Mahindra XUV700 (aftermarket),CLT,AM,6250,special_order,
+TMB-SWI-OE,Timing belt kit - Maruti Swift,TMB,OE,3460,common,
+TMB-SWI-AM,Timing belt kit - Maruti Swift (aftermarket),TMB,AM,2700,unique,D1
+TMB-BAL-OE,Timing belt kit - Maruti Baleno,TMB,OE,3230,unique,D5
+TMB-BAL-AM,Timing belt kit - Maruti Baleno (aftermarket),TMB,AM,2520,unique,D1
+TMB-BRE-OE,Timing belt kit - Maruti Brezza,TMB,OE,3470,unique,D2
+TMB-BRE-AM,Timing belt kit - Maruti Brezza (aftermarket),TMB,AM,2700,special_order,
+TMB-CRE-OE,Timing belt kit - Hyundai Creta,TMB,OE,3040,unique,D5
+TMB-CRE-AM,Timing belt kit - Hyundai Creta (aftermarket),TMB,AM,2370,unique,D1
+TMB-I20-OE,Timing belt kit - Hyundai i20,TMB,OE,2930,unique,D5
+TMB-I20-AM,Timing belt kit - Hyundai i20 (aftermarket),TMB,AM,2290,special_order,
+TMB-NEX-OE,Timing belt kit - Tata Nexon,TMB,OE,3500,unique,D3
+TMB-NEX-AM,Timing belt kit - Tata Nexon (aftermarket),TMB,AM,2730,unique,D1
+TMB-INN-OE,Timing belt kit - Toyota Innova,TMB,OE,3670,unique,D5
+TMB-INN-AM,Timing belt kit - Toyota Innova (aftermarket),TMB,AM,2860,special_order,
+TMB-HIL-OE,Timing belt kit - Toyota Hilux,TMB,OE,3540,unique,D3
+TMB-HIL-AM,Timing belt kit - Toyota Hilux (aftermarket),TMB,AM,2760,special_order,
+TMB-CIT-OE,Timing belt kit - Honda City,TMB,OE,3490,unique,D3
+TMB-CIT-AM,Timing belt kit - Honda City (aftermarket),TMB,AM,2730,special_order,
+TMB-SEL-OE,Timing belt kit - Kia Seltos,TMB,OE,3510,unique,D2
+TMB-SEL-AM,Timing belt kit - Kia Seltos (aftermarket),TMB,AM,2730,special_order,
+TMB-XUV-OE,Timing belt kit - Mahindra XUV700,TMB,OE,3430,unique,D4
+TMB-XUV-AM,Timing belt kit - Mahindra XUV700 (aftermarket),TMB,AM,2680,special_order,
+WIP-SWI-OE,Wiper blade - Maruti Swift,WIP,OE,550,common,
+WIP-SWI-AM,Wiper blade - Maruti Swift (aftermarket),WIP,AM,430,unique,D3
+WIP-BAL-OE,Wiper blade - Maruti Baleno,WIP,OE,600,common,
+WIP-BAL-AM,Wiper blade - Maruti Baleno (aftermarket),WIP,AM,470,unique,D2
+WIP-BRE-OE,Wiper blade - Maruti Brezza,WIP,OE,570,common,
+WIP-BRE-AM,Wiper blade - Maruti Brezza (aftermarket),WIP,AM,450,unique,D2
+WIP-CRE-OE,Wiper blade - Hyundai Creta,WIP,OE,520,common,
+WIP-CRE-AM,Wiper blade - Hyundai Creta (aftermarket),WIP,AM,400,unique,D4
+WIP-I20-OE,Wiper blade - Hyundai i20,WIP,OE,520,common,
+WIP-I20-AM,Wiper blade - Hyundai i20 (aftermarket),WIP,AM,400,unique,D1
+WIP-NEX-OE,Wiper blade - Tata Nexon,WIP,OE,560,common,
+WIP-NEX-AM,Wiper blade - Tata Nexon (aftermarket),WIP,AM,440,unique,D3
+WIP-INN-OE,Wiper blade - Toyota Innova,WIP,OE,560,common,
+WIP-INN-AM,Wiper blade - Toyota Innova (aftermarket),WIP,AM,430,unique,D2
+WIP-HIL-OE,Wiper blade - Toyota Hilux,WIP,OE,630,unique,D3
+WIP-HIL-AM,Wiper blade - Toyota Hilux (aftermarket),WIP,AM,500,unique,D1
+WIP-CIT-OE,Wiper blade - Honda City,WIP,OE,680,common,
+WIP-CIT-AM,Wiper blade - Honda City (aftermarket),WIP,AM,530,unique,D3
+WIP-SEL-OE,Wiper blade - Kia Seltos,WIP,OE,590,common,
+WIP-SEL-AM,Wiper blade - Kia Seltos (aftermarket),WIP,AM,460,unique,D2
+WIP-XUV-OE,Wiper blade - Mahindra XUV700,WIP,OE,680,common,
+WIP-XUV-AM,Wiper blade - Mahindra XUV700 (aftermarket),WIP,AM,530,unique,D4
+CAB-SWI-OE,Cabin filter - Maruti Swift,CAB,OE,750,common,
+CAB-SWI-AM,Cabin filter - Maruti Swift (aftermarket),CAB,AM,580,unique,D1
+CAB-BAL-OE,Cabin filter - Maruti Baleno,CAB,OE,740,unique,D5
+CAB-BAL-AM,Cabin filter - Maruti Baleno (aftermarket),CAB,AM,580,unique,D1
+CAB-BRE-OE,Cabin filter - Maruti Brezza,CAB,OE,620,unique,D2
+CAB-BRE-AM,Cabin filter - Maruti Brezza (aftermarket),CAB,AM,490,special_order,
+CAB-CRE-OE,Cabin filter - Hyundai Creta,CAB,OE,600,unique,D5
+CAB-CRE-AM,Cabin filter - Hyundai Creta (aftermarket),CAB,AM,460,unique,D1
+CAB-I20-OE,Cabin filter - Hyundai i20,CAB,OE,600,unique,D5
+CAB-I20-AM,Cabin filter - Hyundai i20 (aftermarket),CAB,AM,470,special_order,
+CAB-NEX-OE,Cabin filter - Tata Nexon,CAB,OE,590,unique,D3
+CAB-NEX-AM,Cabin filter - Tata Nexon (aftermarket),CAB,AM,460,unique,D1
+CAB-INN-OE,Cabin filter - Toyota Innova,CAB,OE,590,unique,D5
+CAB-INN-AM,Cabin filter - Toyota Innova (aftermarket),CAB,AM,460,special_order,
+CAB-HIL-OE,Cabin filter - Toyota Hilux,CAB,OE,670,unique,D2
+CAB-HIL-AM,Cabin filter - Toyota Hilux (aftermarket),CAB,AM,530,special_order,
+CAB-CIT-OE,Cabin filter - Honda City,CAB,OE,730,unique,D3
+CAB-CIT-AM,Cabin filter - Honda City (aftermarket),CAB,AM,570,unique,D1
+CAB-SEL-OE,Cabin filter - Kia Seltos,CAB,OE,720,unique,D2
+CAB-SEL-AM,Cabin filter - Kia Seltos (aftermarket),CAB,AM,560,special_order,
+CAB-XUV-OE,Cabin filter - Mahindra XUV700,CAB,OE,650,unique,D4
+CAB-XUV-AM,Cabin filter - Mahindra XUV700 (aftermarket),CAB,AM,500,special_order,
+WBR-SWI-OE,Wheel bearing - Maruti Swift,WBR,OE,2200,unique,D3
+WBR-SWI-AM,Wheel bearing - Maruti Swift (aftermarket),WBR,AM,1710,unique,D1
+WBR-BAL-OE,Wheel bearing - Maruti Baleno,WBR,OE,2290,unique,D5
+WBR-BAL-AM,Wheel bearing - Maruti Baleno (aftermarket),WBR,AM,1790,special_order,
+WBR-BRE-OE,Wheel bearing - Maruti Brezza,WBR,OE,1840,unique,D2
+WBR-BRE-AM,Wheel bearing - Maruti Brezza (aftermarket),WBR,AM,1430,special_order,
+WBR-CRE-OE,Wheel bearing - Hyundai Creta,WBR,OE,2200,unique,D5
+WBR-CRE-AM,Wheel bearing - Hyundai Creta (aftermarket),WBR,AM,1720,special_order,
+WBR-I20-OE,Wheel bearing - Hyundai i20,WBR,OE,2360,unique,D1
+WBR-I20-AM,Wheel bearing - Hyundai i20 (aftermarket),WBR,AM,1840,special_order,
+WBR-NEX-OE,Wheel bearing - Tata Nexon,WBR,OE,2280,unique,D3
+WBR-NEX-AM,Wheel bearing - Tata Nexon (aftermarket),WBR,AM,1780,special_order,
+WBR-INN-OE,Wheel bearing - Toyota Innova,WBR,OE,2260,unique,D2
+WBR-INN-AM,Wheel bearing - Toyota Innova (aftermarket),WBR,AM,1760,special_order,
+WBR-HIL-OE,Wheel bearing - Toyota Hilux,WBR,OE,2090,unique,D2
+WBR-HIL-AM,Wheel bearing - Toyota Hilux (aftermarket),WBR,AM,1630,special_order,
+WBR-CIT-OE,Wheel bearing - Honda City,WBR,OE,1900,unique,D3
+WBR-CIT-AM,Wheel bearing - Honda City (aftermarket),WBR,AM,1480,special_order,
+WBR-SEL-OE,Wheel bearing - Kia Seltos,WBR,OE,2280,unique,D2
+WBR-SEL-AM,Wheel bearing - Kia Seltos (aftermarket),WBR,AM,1780,special_order,
+WBR-XUV-OE,Wheel bearing - Mahindra XUV700,WBR,OE,1990,unique,D4
+WBR-XUV-AM,Wheel bearing - Mahindra XUV700 (aftermarket),WBR,AM,1560,special_order,
+TIE-SWI-OE,Tie rod end - Maruti Swift,TIE,OE,1420,unique,D3
+TIE-SWI-AM,Tie rod end - Maruti Swift (aftermarket),TIE,AM,1110,unique,D1
+TIE-BAL-OE,Tie rod end - Maruti Baleno,TIE,OE,1480,unique,D5
+TIE-BAL-AM,Tie rod end - Maruti Baleno (aftermarket),TIE,AM,1160,special_order,
+TIE-BRE-OE,Tie rod end - Maruti Brezza,TIE,OE,1260,unique,D2
+TIE-BRE-AM,Tie rod end - Maruti Brezza (aftermarket),TIE,AM,980,special_order,
+TIE-CRE-OE,Tie rod end - Hyundai Creta,TIE,OE,1260,unique,D5
+TIE-CRE-AM,Tie rod end - Hyundai Creta (aftermarket),TIE,AM,980,special_order,
+TIE-I20-OE,Tie rod end - Hyundai i20,TIE,OE,1470,unique,D1
+TIE-I20-AM,Tie rod end - Hyundai i20 (aftermarket),TIE,AM,1150,special_order,
+TIE-NEX-OE,Tie rod end - Tata Nexon,TIE,OE,1390,unique,D3
+TIE-NEX-AM,Tie rod end - Tata Nexon (aftermarket),TIE,AM,1080,special_order,
+TIE-INN-OE,Tie rod end - Toyota Innova,TIE,OE,1170,unique,D2
+TIE-INN-AM,Tie rod end - Toyota Innova (aftermarket),TIE,AM,910,special_order,
+TIE-HIL-OE,Tie rod end - Toyota Hilux,TIE,OE,1150,unique,D3
+TIE-HIL-AM,Tie rod end - Toyota Hilux (aftermarket),TIE,AM,900,special_order,
+TIE-CIT-OE,Tie rod end - Honda City,TIE,OE,1160,unique,D3
+TIE-CIT-AM,Tie rod end - Honda City (aftermarket),TIE,AM,910,special_order,
+TIE-SEL-OE,Tie rod end - Kia Seltos,TIE,OE,1460,unique,D2
+TIE-SEL-AM,Tie rod end - Kia Seltos (aftermarket),TIE,AM,1140,special_order,
+TIE-XUV-OE,Tie rod end - Mahindra XUV700,TIE,OE,1420,unique,D4
+TIE-XUV-AM,Tie rod end - Mahindra XUV700 (aftermarket),TIE,AM,1110,special_order,
+RBP-SWI-OE,Rear brake pad set - Maruti Swift,RBP,OE,1880,common,
+RBP-SWI-AM,Rear brake pad set - Maruti Swift (aftermarket),RBP,AM,1460,unique,D1
+RBP-BAL-OE,Rear brake pad set - Maruti Baleno,RBP,OE,2310,unique,D5
+RBP-BAL-AM,Rear brake pad set - Maruti Baleno (aftermarket),RBP,AM,1800,unique,D1
+RBP-BRE-OE,Rear brake pad set - Maruti Brezza,RBP,OE,2400,unique,D2
+RBP-BRE-AM,Rear brake pad set - Maruti Brezza (aftermarket),RBP,AM,1870,special_order,
+RBP-CRE-OE,Rear brake pad set - Hyundai Creta,RBP,OE,2200,unique,D5
+RBP-CRE-AM,Rear brake pad set - Hyundai Creta (aftermarket),RBP,AM,1720,unique,D1
+RBP-I20-OE,Rear brake pad set - Hyundai i20,RBP,OE,2010,unique,D5
+RBP-I20-AM,Rear brake pad set - Hyundai i20 (aftermarket),RBP,AM,1560,special_order,
+RBP-NEX-OE,Rear brake pad set - Tata Nexon,RBP,OE,2130,unique,D3
+RBP-NEX-AM,Rear brake pad set - Tata Nexon (aftermarket),RBP,AM,1660,unique,D1
+RBP-INN-OE,Rear brake pad set - Toyota Innova,RBP,OE,1870,unique,D5
+RBP-INN-AM,Rear brake pad set - Toyota Innova (aftermarket),RBP,AM,1460,special_order,
+RBP-HIL-OE,Rear brake pad set - Toyota Hilux,RBP,OE,1790,unique,D2
+RBP-HIL-AM,Rear brake pad set - Toyota Hilux (aftermarket),RBP,AM,1400,special_order,
+RBP-CIT-OE,Rear brake pad set - Honda City,RBP,OE,2400,unique,D3
+RBP-CIT-AM,Rear brake pad set - Honda City (aftermarket),RBP,AM,1870,unique,D1
+RBP-SEL-OE,Rear brake pad set - Kia Seltos,RBP,OE,2190,unique,D2
+RBP-SEL-AM,Rear brake pad set - Kia Seltos (aftermarket),RBP,AM,1710,special_order,
+RBP-XUV-OE,Rear brake pad set - Mahindra XUV700,RBP,OE,2120,unique,D4
+RBP-XUV-AM,Rear brake pad set - Mahindra XUV700 (aftermarket),RBP,AM,1650,special_order,
+ACG-UNI-OE,AC refrigerant R134a 500g,ACG,OE,900,common,
