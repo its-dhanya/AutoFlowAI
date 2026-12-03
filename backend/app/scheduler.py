@@ -83,13 +83,13 @@ def _horizon(ros, techs, ready):
 DAY = 1440
 
 
-def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None):
-    """Schedule jobs. Data spanning one day is solved as one model; multi-day data is solved day by day
+def _solve_core(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None, seed=7):
+    """One optimisation run with a given random seed. Schedule jobs. Data spanning one day is solved as one model; multi-day data is solved day by day
     (rolling horizon): each day's jobs are optimised, and anything that cannot fit rolls over to the next day."""
     days = sorted({v // DAY for v in ready.values() if v is not None} |
                   {s // DAY for t in techs.values() for s, _ in shifts(t)})
     if len(days) <= 1:
-        return _solve_window(ros, techs, bays, ready, prev, time_limit, workers, deterministic)
+        return _solve_window(ros, techs, bays, ready, prev, time_limit, workers, deterministic, seed=seed)
     t0 = time.time()
     by = {r["id"]: r for r in ros}
     sched, pending, statuses = {}, [], []
@@ -122,7 +122,7 @@ def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, determi
         # early tomorrow at its true lateness cost, instead of being deferred blind.
         res = _solve_window(todays, day_techs(d, ahead=LOOKAHEAD and not last), bays,
                             {r["id"]: max(ready[r["id"]], d * DAY) for r in todays},
-                            prev, budget, workers, deterministic, fixed=carried)
+                            prev, budget, workers, deterministic, fixed=carried, seed=seed)
         statuses.append(res["status"])
         pending, nxt = [], {}
         for i, v in res["schedule"].items():
@@ -140,7 +140,78 @@ def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, determi
             "objective": None, "bound": None, "days": len(days)}
 
 
-def _solve_window(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None, fixed=None):
+# Portfolio of seeds: measured and rejected (bench/reliability_results.txt). Best-of-3 sequential (5 s each) and
+# 3 parallel seeds sharing the 8 cores were both worse than one 15 s run: CP-SAT's 8 workers already race
+# different strategies, so extra seeds only take time from it. Kept switchable for future experiments.
+PORTFOLIO = 1             # independent full solves with different seeds; the best plan is kept (1 = off)
+PORTFOLIO_PARALLEL = False  # run the seeds at the same time (workers split) instead of one after another
+MIN_PORTFOLIO_S = 8.0     # shorter budgets (quick replans) run once: splitting them would starve every run
+SEEDS = (7, 8, 9, 10, 11)
+
+
+def plan_cost(sched, ros):
+    """The scheduler's own objective on a finished plan: deferrals at DEFER_COST each plus weighted lateness."""
+    by = {r["id"]: r for r in ros}
+    dfr = sum(1 for v in sched.values() if v["deferred"])
+    wl = sum(W[by[k]["urgency"]] * v["late"] for k, v in sched.items() if not v["deferred"])
+    return dfr * DEFER_COST + wl
+
+
+def _greedy_plan(ros, techs, bays, ready):
+    by = {r["id"]: r for r in ros}
+    out = {}
+    for k, h in best_greedy(ros, techs, bays, ready).items():
+        if h["deferred"]:
+            out[k] = {"deferred": True, "tech": None, "bay": None, "start": None, "end": None, "late": 0}
+        else:
+            e = h["start"] + by[k]["duration"]
+            out[k] = {"deferred": False, "tech": h["tech"], "bay": h["bay"], "start": h["start"], "end": e,
+                      "late": max(0, e - by[k]["promised"])}
+    return out
+
+
+def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None):
+    """Best plan we can find in `time_limit` seconds.
+
+    On top of one CP-SAT run (_solve_core):
+      1. Floor: a full plan is never worse than the multi-start greedy plan; if the search ends up behind it
+         (e.g. a day timed out on a starved budget), the greedy plan is returned instead.
+      2. Portfolio (off by default, see PORTFOLIO): several seeded runs, cheapest plan kept.
+    """
+    t0 = time.time()
+    det = DETERMINISTIC if deterministic is None else deterministic
+    k = PORTFOLIO if (not det and prev is None and time_limit >= MIN_PORTFOLIO_S) else 1
+    if k <= 1:
+        res = _solve_core(ros, techs, bays, ready, prev, time_limit, workers, deterministic)
+    else:
+        share = time_limit / k
+        if PORTFOLIO_PARALLEL:
+            from concurrent.futures import ThreadPoolExecutor
+            w = max(2, workers // k)
+            with ThreadPoolExecutor(k) as ex:
+                futs = [ex.submit(_solve_core, ros, techs, bays, ready, prev, time_limit * 0.9, w, deterministic, SEEDS[j])
+                        for j in range(k)]
+                runs = [f.result() for f in futs]
+        else:
+            runs = []
+            for j in range(k):
+                left = time_limit - (time.time() - t0)
+                runs.append(_solve_core(ros, techs, bays, ready, prev, max(MIN_PHASE_S * 2, min(share, left / (k - j))),
+                                        workers, deterministic, SEEDS[j]))
+        res = min(runs, key=lambda r: plan_cost(r["schedule"], ros))
+        res["portfolio"] = [plan_cost(r["schedule"], ros) for r in runs]
+    # Greedy floor. Not for replans (prev given): their objective also rewards keeping jobs where they were,
+    # which plan_cost does not see, so swapping in a greedy plan could reshuffle the whole floor after one delay.
+    if not det and prev is None:
+        g = _greedy_plan(ros, techs, bays, ready)
+        if plan_cost(g, ros) < plan_cost(res["schedule"], ros):
+            res = {**res, "status": "GREEDY_FALLBACK", "optimal": False, "schedule": g}
+    res["solve_ms"] = int((time.time() - t0) * 1000)
+    return res
+
+
+
+def _solve_window(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, deterministic=None, fixed=None, seed=7):
     """ready: {ro_id: minute parts are ready, or None if parts are unobtainable}.
     prev: previous schedule {ro: {tech, bay, start, deferred}} -> warm start + stability penalty."""
     t0 = time.time()
@@ -252,7 +323,7 @@ def _solve_window(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8,
         sv = cp_model.CpSolver()
         sv.parameters.max_time_in_seconds = max(MIN_PHASE_S, budget)
         sv.parameters.num_workers = workers
-        sv.parameters.random_seed = 7
+        sv.parameters.random_seed = seed
         sv.parameters.linearization_level = LIN_LEVEL
         if DETERMINISTIC if deterministic is None else deterministic:
             # Same input -> same plan: workers take turns on a fixed work budget instead of racing the clock.
@@ -393,13 +464,18 @@ def greedy(ros, techs, bays, ready, key=None):
             sh = shifts(techs[tid])
             for bid in eligible_bays(ro, bays):
                 s = r
+                agreed = False
                 for _ in range(50):  # alternate until tech shift, tech calendar and bay calendar agree
                     s0 = s
                     s = _earliest_fit(sh, s, d)
                     if s is None: break
                     s = free_from(busy_b[bid], free_from(busy_t[tid], s, d), d)
-                    if s == s0: break
-                if s is not None and _fits(sh, s, d) and (best is None or s < best[0]):
+                    if s == s0:
+                        agreed = True
+                        break
+                # Only a start all three calendars agree on is safe: if the loop ran out first, the last
+                # candidate may still overlap a technician booking.
+                if agreed and _fits(sh, s, d) and (best is None or s < best[0]):
                     best = (s, tid, bid)
         if best is None:
             out[ro["id"]] = {"deferred": True}

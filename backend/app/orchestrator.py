@@ -1,7 +1,7 @@
 """Module E/F: recovery orchestration, approval, disruptions and diffing."""
 import copy, os, time
 from concurrent.futures import ThreadPoolExecutor
-from .data import HOME, DEALERS, seed
+from .data import HOME, DEALERS, PARTS, DAY_END, seed
 from . import shortage, sourcing, scheduler, kpi, verify
 from .parts import avail
 
@@ -54,7 +54,18 @@ def current_schedule(state=None):
     return scheduler.solve(s["ros"], s["techs"], s["bays"], ready), ready, det
 
 
+def check_policy(policy, weights=None):
+    """Reject unknown policies and malformed weight overrides before they reach the solver."""
+    if policy not in sourcing.POLICIES:
+        raise ValueError(f"unknown policy '{policy}' (use one of {', '.join(sourcing.POLICIES)})")
+    for p, w in (weights or {}).items():
+        if p not in sourcing.POLICIES or not isinstance(w, dict) or set(w) != {"eta", "cost", "rel"} \
+                or not all(isinstance(x, (int, float)) and x >= 0 for x in w.values()) or sum(w.values()) <= 0:
+            raise ValueError(f"weights for '{p}' must be non-negative numbers for exactly eta, cost and rel")
+
+
 def plan(policy, weights=None, prev=None, state=None, workers=8):
+    check_policy(policy, weights)
     s = state or STATE
     det = shortage.detect(s)
     res = [sourcing.source_group(s, g, policy, weights) for g in det["groups"]]
@@ -110,11 +121,19 @@ def recovery(weights=None, prev=None):
 
 def approve(policy, weights=None, prev=None, proposal=None):
     s = STATE
-    pl = proposal or plan(policy, weights, prev)
-    if pl["violations"]:
-        raise ValueError("Plan violates constraints: " + "; ".join(pl["violations"]))
-    if not pl["verification"]["verified"]:
-        raise ValueError("Z3 could not verify the plan; failed rules: " + "; ".join(pl["verification"]["failed"]))
+    # Re-approving replaces the previous plan. Release its reservations BEFORE planning, otherwise the new plan
+    # is computed against stock the old plan is still holding (and both would stay reserved). Restore on failure.
+    old = copy.deepcopy({k: s.get(k) for k in ("inv", "approved")})
+    release_approved()
+    try:
+        pl = proposal or plan(policy, weights, prev)
+        if pl["violations"]:
+            raise ValueError("Plan violates constraints: " + "; ".join(pl["violations"]))
+        if not pl["verification"]["verified"]:
+            raise ValueError("Z3 could not verify the plan; failed rules: " + "; ".join(pl["verification"]["failed"]))
+    except Exception:
+        s.update(old)
+        raise
     for r in pl["sourcing"]:
         for l in r.get("lines", []):
             k = (l["dealer"], l["part"]); s["inv"][k]["reserved"] += l["qty"]
@@ -140,10 +159,48 @@ def _brief(sched, ready, sourcing_res):
             "lines": [(l["dealer"], l["part"], l["qty"], l["eta"]) for r in sourcing_res for l in r.get("lines", [])]}
 
 
+MAX_DELAY_MIN = 3 * 1440
+
+
+def _check_disruption(s, kind, params, lines):
+    if kind not in ("transfer_delay", "part_unavailable", "technician_absent"):
+        raise ValueError(f"unknown disruption '{kind}'")
+    if kind == "technician_absent":
+        tid = params.get("tech")
+        if tid is not None and tid not in s["techs"]:
+            raise ValueError(f"unknown technician '{tid}'")
+        if not 0 <= int(params.get("from") or 0) <= DAY_END:
+            raise ValueError(f"'from' must be between 0 and {DAY_END} minutes")
+        if tid is None and not any(v.get("tech") for v in (s["schedule"] or {}).values()):
+            raise ValueError("no technician is scheduled; name one with 'tech'")
+        return
+    dealer, part = params.get("dealer"), params.get("part")
+    if dealer is not None and (dealer not in DEALERS or dealer == HOME):
+        raise ValueError(f"'{dealer}' is not a partner dealer")
+    if part is not None and part not in PARTS:
+        raise ValueError(f"unknown part '{part}'")
+    if not lines and (dealer is None or part is None):
+        raise ValueError("the approved plan has no transfers; name the dealer and part")
+    if kind == "transfer_delay" and not 0 < int(params.get("minutes") or 0) <= MAX_DELAY_MIN:
+        raise ValueError(f"'minutes' must be between 1 and {MAX_DELAY_MIN}")
+    if kind == "part_unavailable" and dealer is not None and part is not None and (dealer, part) not in s["inv"]:
+        raise ValueError(f"{dealer} does not stock {part}")
+
+
 def disrupt(kind, params):
     s = STATE
     if not s["approved"]:
         raise ValueError("Approve a recovery plan first; disruptions replan against the approved plan.")
+    _check_disruption(s, kind, params, [l for r in s["approved"]["sourcing"] for l in r.get("lines", [])])
+    snapshot = copy.deepcopy({k: s.get(k) for k in ("inv", "delays", "techs", "approved", "schedule", "events", "pending")})
+    try:
+        return _disrupt(s, kind, params)
+    except Exception:
+        s.update(snapshot)   # leave the approved plan and its reservations exactly as they were
+        raise
+
+
+def _disrupt(s, kind, params):
     prev_sched, prev_ready = copy.deepcopy(s["schedule"]), copy.deepcopy(s["approved"]["ready"])
     prev_lines = [(l["dealer"], l["part"], l["qty"], l["eta"]) for r in s["approved"]["sourcing"] for l in r.get("lines", [])]
     policy = s["approved"]["policy"]

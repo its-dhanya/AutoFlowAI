@@ -76,7 +76,12 @@ def search(oem: str, ro: Optional[str] = None):
 
 @app.post("/api/recovery/plan")
 def plan(body: Plan = Plan()):
-    return _ser(O.recovery(body.weights))
+    try:
+        for p in O.sourcing.POLICIES:
+            O.check_policy(p, body.weights)
+        return _ser(O.recovery(body.weights))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.post("/api/recovery/approve")
@@ -94,7 +99,7 @@ def disruption(body: Disrupt):
         return _ser(O.disrupt(body.kind, {"dealer": body.dealer, "part": body.part, "minutes": body.minutes,
                                           "tech": body.tech, "from": body.from_ or 0}))
     except (ValueError, StopIteration) as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e) or "the approved plan has no matching transfer")
 
 
 @app.post("/api/disruption/approve")

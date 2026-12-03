@@ -58,6 +58,10 @@ def _verify_schedule(sched, ros, techs, bays, ready):
     if set(sched) != set(by):
         failed_static.append("coverage: every repair order must be either scheduled or deferred")
     done = {i: s for i, s in sched.items() if i in by and not s.get("deferred")}
+    for i, s in list(done.items()):   # a plan that names a technician or bay that does not exist cannot be legal
+        if s.get("tech") not in techs or s.get("bay") not in bays:
+            failed_static.append(f"unknown-resource|{i}|{s.get('tech')}|{s.get('bay')}")
+            del done[i]
     var = {}
     for i, s in done.items():
         S, E, T, B = (z3.Int(f"{k}_{i}") for k in "SETB")

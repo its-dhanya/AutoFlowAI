@@ -1,0 +1,31 @@
+Reliability benchmark: 6 instances x 4 repeats, 15 s each, 8 cores. cost = deferred*DEFER_COST + weighted lateness (lower is better).
+
+== BEFORE (single CP-SAT run) ==
+budget 15.0s x 4 repeats, flags []
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [7, 9, 7, 8] wlate [445, 555, 479, 808] | cost mean        572 worst        808 | wall 15.0s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [13, 9, 5, 9] wlate [1909, 1159, 132, 1168] | cost mean       1092 worst       1909 | wall 15.0s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.0s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.1s
+  data-D1-5d  252 orders | deferred [7, 6, 7, 7] late [14, 24, 11, 21] wlate [9226, 13544, 7060, 9678] | cost mean    5841877 worst    6057678 | wall 15.0s
+  data-D2-5d  173 orders | deferred [0, 0, 0, 0] late [0, 1, 0, 0] wlate [0, 87, 0, 0] | cost mean         22 worst         87 | wall 15.0s
+TOTAL mean cost 5843562
+
+== Best-of-3 seeds, sequential (5 s each): REJECTED ==
+budget 15.0s x 4 repeats, flags []
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [11, 11, 12, 9] wlate [989, 1205, 2680, 854] | cost mean       1432 worst       2680 | wall 15.3s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [12, 11, 14, 12] wlate [1516, 1346, 1505, 1303] | cost mean       1418 worst       1516 | wall 15.7s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 16.2s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.7s
+  data-D1-5d  252 orders | deferred [8, 9, 9, 9] late [30, 28, 38, 27] wlate [16495, 14430, 17614, 12816] | cost mean    7575339 worst    7793614 | wall 17.1s
+  data-D2-5d  173 orders | deferred [0, 0, 0, 0] late [1, 1, 1, 1] wlate [1, 57, 1062, 5] | cost mean        281 worst       1062 | wall 15.9s
+TOTAL mean cost 7578470
+
+== 3 seeds in parallel (cores shared): REJECTED ==
+budget 15.0s x 4 repeats, flags ['PORTFOLIO_PARALLEL=True']
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [5, 5, 11, 11] wlate [276, 276, 895, 510] | cost mean        489 worst        895 | wall 13.9s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [16, 17, 14, 20] wlate [3668, 4283, 2744, 2860] | cost mean       3389 worst       4283 | wall 14.2s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 14.2s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 14.2s
+  data-D1-5d  252 orders | deferred [8, 8, 9, 8] late [20, 20, 20, 20] wlate [21650, 21650, 13317, 21650] | cost mean    7147567 worst    7789317 | wall 15.4s
+  data-D2-5d  173 orders | deferred [1, 1, 1, 1] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean     864000 worst     864000 | wall 14.3s
+TOTAL mean cost 8015445

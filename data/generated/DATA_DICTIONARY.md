@@ -34,7 +34,7 @@ and a dealer-specific part is held by the dealer whose customers use it most.
 | dealer_inventory | 853 | location_id, part_id, on_hand, reserved, damaged, reorder_point, scope |
 | repair_orders | 1616 | ro_id, dealer_id, vehicle_id, job, skill, duration_min, bay_types, urgency_1to3, reason, day_index, date, arrival_min, promised_min |
 | ro_parts | ~1.6K | ro_id, part_id, qty |
-| disruptions | ~190 | disruption_id, period (history/upcoming), dealer_id, type (tech_absent/bay_down/part_delayed), target_id, day_index, start_min, duration_min, cause, surprise (1 = unannounced, good for live demo injection) |
+| disruptions | ~190 | disruption_id, period (history/upcoming), dealer_id, type (tech_absent/bay_down/part_delayed), target_id (tech, bay or repair order), part_id (part_delayed only), day_index, start_min, duration_min, cause, surprise (1 = unannounced, good for live demo injection; announced absences are applied by `scheduler_inputs`) |
 | history_orders | ~9.8K | past 60 working days: planned vs actual duration, promised vs completed, late_min, delay_cause (none/part_unavailable/technician_unavailable/bay_unavailable/rework), delay_min, disruption_id |
 
 Upcoming window: 10 working days from Mon 2026-12-08 (`day_index` 0-9). History: the 60 working days before it (negative `day_index` in disruptions).

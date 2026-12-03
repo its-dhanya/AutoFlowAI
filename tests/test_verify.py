@@ -99,3 +99,14 @@ def test_real_dataset_plan_is_verified():
     r = V.verify_schedule(res["schedule"], ros, techs, bays, ready)
     assert r["ok"], r["failed"][:5]
     assert r["rules_checked"] > 500
+
+
+def test_unknown_technician_is_a_violation_not_a_crash():
+    O.reset()
+    s = O.STATE
+    p = O.plan("balanced")
+    bad = copy.deepcopy(p["schedule"])
+    a = next(k for k, v in bad.items() if not v["deferred"])
+    bad[a]["tech"] = "T99"
+    r = V.verify_schedule(bad, s["ros"], s["techs"], s["bays"], p["ready"])
+    assert not r["ok"] and any(f.startswith("unknown-resource|" + a) for f in r["failed"])
