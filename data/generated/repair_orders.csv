@@ -1,0 +1,1655 @@
+ro_id,dealer_id,vehicle_id,job,skill,duration_min,bay_types,urgency_1to3,reason,day_index,date,arrival_min,promised_min
+RO-U009871,D1,V0899,Battery replacement,electrical,45,general|lift,2,Accident / damage,0,2026-12-08,23,228
+RO-U009872,D1,V0349,Wiper replacement,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,126,513
+RO-U009873,D1,V1981,Front strut replacement,suspension,195,lift,1,Wear & scheduled,0,2026-12-08,32,593
+RO-U009874,D1,V1556,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,49,386
+RO-U009875,D1,V1123,Front strut replacement,suspension,135,lift,1,Wear & scheduled,0,2026-12-08,5,547
+RO-U009876,D1,V0671,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,0,2026-12-08,90,600
+RO-U009877,D1,V0831,AC compressor,ac,165,general|lift,1,Wear & scheduled,0,2026-12-08,154,600
+RO-U009878,D1,V0329,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,45,573
+RO-U009879,D1,V0583,AC compressor,ac,150,general|lift,3,Breakdown (road call),0,2026-12-08,29,389
+RO-U009880,D1,V1423,Wheel alignment,alignment,45,alignment,2,Accident / damage,0,2026-12-08,23,317
+RO-U009881,D1,V0776,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,3,585
+RO-U009882,D1,V0011,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,258,600
+RO-U009883,D1,V0370,Front strut replacement,suspension,195,lift,1,Wear & scheduled,0,2026-12-08,10,588
+RO-U009884,D1,V1635,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,0,2026-12-08,40,600
+RO-U009885,D1,V1509,Engine tune-up,engine,165,general|lift,2,Accident / damage,0,2026-12-08,93,600
+RO-U009886,D1,V1793,Timing belt replacement,engine,225,lift,2,Fleet / management request,0,2026-12-08,1,496
+RO-U009887,D1,V0311,Front brake pads,brakes,120,lift,3,Breakdown (road call),0,2026-12-08,60,390
+RO-U009888,D1,V0241,General inspection,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,41,388
+RO-U009889,D1,V0031,Wiper replacement,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,252,600
+RO-U009890,D1,V1020,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,23,536
+RO-U009891,D1,V1057,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,0,2026-12-08,258,600
+RO-U009892,D1,V1824,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,0,2026-12-08,20,514
+RO-U009893,D1,V0095,AC gas refill,ac,60,general,1,Wear & scheduled,0,2026-12-08,49,437
+RO-U009894,D1,V1093,AC compressor,ac,270,general|lift,1,Wear & scheduled,0,2026-12-08,222,600
+RO-U009895,D1,V1981,Wiper replacement,general,30,general|lift,2,Accident / damage,0,2026-12-08,89,385
+RO-U009896,D1,V1742,General inspection,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,51,546
+RO-U009897,D1,V0450,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,0,2026-12-08,74,600
+RO-U009898,D1,V0512,General inspection,general,75,general|lift,2,Fleet / management request,0,2026-12-08,53,472
+RO-U009899,D1,V0228,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,5,310
+RO-U009900,D1,V1926,AC gas refill,ac,90,general,1,Wear & scheduled,0,2026-12-08,112,489
+RO-U009901,D1,V1979,Front brake pads,brakes,90,lift,2,Recall,0,2026-12-08,55,344
+RO-U009902,D1,V1615,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,19,391
+RO-U009903,D1,V1050,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,0,2026-12-08,135,600
+RO-U009904,D1,V0092,Engine tune-up,engine,135,general|lift,2,Accident / damage,0,2026-12-08,104,542
+RO-U009905,D1,V1994,Engine tune-up,engine,240,general|lift,2,Fleet / management request,0,2026-12-08,3,404
+RO-U009906,D1,V0046,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,12,478
+RO-U009907,D1,V0412,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,0,2026-12-08,272,600
+RO-U009908,D1,V1635,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,154,600
+RO-U009909,D1,V1283,Oil service,general,45,general|lift,2,Accident / damage,0,2026-12-08,33,398
+RO-U009910,D1,V0633,General inspection,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,83,400
+RO-U009911,D1,V1789,Engine tune-up,engine,105,general|lift,2,Accident / damage,0,2026-12-08,30,288
+RO-U009912,D1,V1205,Front strut replacement,suspension,225,lift,1,Wear & scheduled,0,2026-12-08,92,600
+RO-U009913,D1,V0295,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,33,321
+RO-U009914,D1,V1148,Oil service,general,45,general|lift,2,Warranty,0,2026-12-08,37,383
+RO-U009915,D1,V1196,Wiper replacement,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,23,473
+RO-U009916,D1,V1736,Front brake pads,brakes,105,lift,1,Wear & scheduled,0,2026-12-08,7,355
+RO-U009917,D1,V0577,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,35,586
+RO-U009918,D1,V1332,AC gas refill,ac,75,general,1,Wear & scheduled,0,2026-12-08,21,493
+RO-U009919,D1,V0348,Wheel alignment,alignment,105,alignment,1,Wear & scheduled,0,2026-12-08,64,421
+RO-U009920,D2,V0552,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,0,2026-12-08,135,600
+RO-U009921,D2,V0563,AC gas refill,ac,60,general,1,Wear & scheduled,0,2026-12-08,115,471
+RO-U009922,D2,V1151,General inspection,general,75,general|lift,1,Wear & scheduled,0,2026-12-08,121,529
+RO-U009923,D2,V1174,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),0,2026-12-08,203,401
+RO-U009924,D2,V1087,Wheel alignment,alignment,90,alignment,2,Recall,0,2026-12-08,13,426
+RO-U009925,D2,V0589,Front brake pads,brakes,90,lift,1,Wear & scheduled,0,2026-12-08,22,477
+RO-U009926,D2,V0552,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,0,2026-12-08,43,565
+RO-U009927,D2,V1499,Wiper replacement,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,16,509
+RO-U009928,D2,V0846,Engine tune-up,engine,195,general|lift,3,Breakdown (road call),0,2026-12-08,55,398
+RO-U009929,D2,V1140,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,158,600
+RO-U009930,D2,V0979,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,175,565
+RO-U009931,D2,V0590,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,0,2026-12-08,34,468
+RO-U009932,D2,V1542,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,172,518
+RO-U009933,D2,V1311,Timing belt replacement,engine,210,lift,1,Wear & scheduled,0,2026-12-08,13,600
+RO-U009934,D2,V0171,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,19,421
+RO-U009935,D2,V0582,General inspection,general,105,general|lift,1,Wear & scheduled,0,2026-12-08,186,600
+RO-U009936,D2,V1073,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,0,2026-12-08,294,600
+RO-U009937,D2,V1802,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,0,2026-12-08,184,569
+RO-U009938,D2,V1589,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,0,2026-12-08,48,591
+RO-U009939,D2,V1437,Battery replacement,electrical,45,general|lift,2,Accident / damage,0,2026-12-08,19,326
+RO-U009940,D2,V0958,Front strut replacement,suspension,165,lift,1,Wear & scheduled,0,2026-12-08,164,600
+RO-U009941,D2,V1642,Battery replacement,electrical,30,general|lift,3,Breakdown (road call),0,2026-12-08,30,261
+RO-U009942,D2,V0379,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,0,2026-12-08,200,600
+RO-U009943,D2,V0221,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,0,2026-12-08,45,501
+RO-U009944,D2,V0467,General inspection,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,127,428
+RO-U009945,D2,V0094,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,237,600
+RO-U009946,D2,V1154,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,0,2026-12-08,179,600
+RO-U009947,D2,V0979,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),0,2026-12-08,107,269
+RO-U009948,D2,V1677,Oil service,general,30,general|lift,2,Recall,0,2026-12-08,24,381
+RO-U009949,D2,V1294,AC gas refill,ac,60,general,2,Accident / damage,0,2026-12-08,7,349
+RO-U009950,D2,V1317,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,132,587
+RO-U009951,D2,V0523,Front brake pads,brakes,60,lift,1,Wear & scheduled,0,2026-12-08,38,383
+RO-U009952,D2,V1733,AC gas refill,ac,90,general,1,Wear & scheduled,0,2026-12-08,20,442
+RO-U009953,D2,V1215,Timing belt replacement,engine,150,lift,2,Accident / damage,0,2026-12-08,22,472
+RO-U009954,D2,V1977,Timing belt replacement,engine,270,lift,1,Wear & scheduled,0,2026-12-08,38,600
+RO-U009955,D2,V1517,Front brake pads,brakes,105,lift,1,Wear & scheduled,0,2026-12-08,253,600
+RO-U009956,D2,V1677,Front brake pads,brakes,135,lift,1,Wear & scheduled,0,2026-12-08,45,543
+RO-U009957,D2,V0384,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,0,2026-12-08,96,583
+RO-U009958,D3,V1643,AC gas refill,ac,60,general,1,Wear & scheduled,0,2026-12-08,96,600
+RO-U009959,D3,V1888,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,43,414
+RO-U009960,D3,V1134,Front brake pads,brakes,135,lift,1,Wear & scheduled,0,2026-12-08,18,484
+RO-U009961,D3,V1990,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,273,573
+RO-U009962,D3,V0559,AC gas refill,ac,60,general,1,Wear & scheduled,0,2026-12-08,80,489
+RO-U009963,D3,V1354,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,0,2026-12-08,252,600
+RO-U009964,D3,V0271,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,0,2026-12-08,52,600
+RO-U009965,D3,V1234,Alternator replacement,electrical,120,general|lift,3,Breakdown (road call),0,2026-12-08,10,242
+RO-U009966,D3,V0619,Clutch replacement,engine,240,lift,1,Wear & scheduled,0,2026-12-08,298,600
+RO-U009967,D3,V1473,Front brake pads,brakes,60,lift,1,Wear & scheduled,0,2026-12-08,142,592
+RO-U009968,D3,V1358,Front brake pads,brakes,75,lift,3,Breakdown (road call),0,2026-12-08,33,347
+RO-U009969,D3,V1543,General inspection,general,90,general|lift,1,Wear & scheduled,0,2026-12-08,177,600
+RO-U009970,D3,V0981,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,15,463
+RO-U009971,D3,V0134,Oil service,general,75,general|lift,1,Wear & scheduled,0,2026-12-08,204,600
+RO-U009972,D3,V0933,Clutch replacement,engine,165,lift,1,Wear & scheduled,0,2026-12-08,55,561
+RO-U009973,D3,V1611,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,0,2026-12-08,140,600
+RO-U009974,D3,V0506,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,0,2026-12-08,176,518
+RO-U009975,D3,V1904,Front strut replacement,suspension,210,lift,1,Wear & scheduled,0,2026-12-08,55,532
+RO-U009976,D3,V1944,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,23,426
+RO-U009977,D3,V1270,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,0,518
+RO-U009978,D3,V1023,Front brake pads,brakes,105,lift,1,Wear & scheduled,0,2026-12-08,282,600
+RO-U009979,D3,V0001,Front brake pads,brakes,105,lift,3,Breakdown (road call),0,2026-12-08,149,468
+RO-U009980,D3,V1913,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,102,479
+RO-U009981,D3,V1023,General inspection,general,75,general|lift,1,Wear & scheduled,0,2026-12-08,120,600
+RO-U009982,D3,V1888,Front brake pads,brakes,75,lift,1,Wear & scheduled,0,2026-12-08,36,409
+RO-U009983,D3,V0196,General inspection,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,45,463
+RO-U009984,D3,V1114,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,116,430
+RO-U009985,D3,V0390,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,0,2026-12-08,13,551
+RO-U009986,D3,V0771,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,0,2026-12-08,55,533
+RO-U009987,D3,V1734,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,53,371
+RO-U009988,D3,V1334,Wiper replacement,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,60,530
+RO-U009989,D3,V0001,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,0,2026-12-08,106,476
+RO-U009990,D3,V1837,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,22,480
+RO-U009991,D3,V0676,Timing belt replacement,engine,330,lift,1,Wear & scheduled,0,2026-12-08,200,600
+RO-U009992,D3,V1044,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,259,589
+RO-U009993,D3,V1314,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),0,2026-12-08,48,324
+RO-U009994,D3,V0431,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,0,2026-12-08,170,589
+RO-U009995,D4,V0837,Clutch replacement,engine,300,lift,3,Breakdown (road call),0,2026-12-08,29,452
+RO-U009996,D4,V1082,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),0,2026-12-08,26,280
+RO-U009997,D4,V1500,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,0,2026-12-08,296,600
+RO-U009998,D4,V0107,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,0,2026-12-08,105,600
+RO-U009999,D4,V0325,Wiper replacement,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,56,493
+RO-U010000,D4,V1259,Front brake pads,brakes,75,lift,1,Wear & scheduled,0,2026-12-08,21,481
+RO-U010001,D4,V1337,AC compressor,ac,240,general|lift,2,Accident / damage,0,2026-12-08,261,600
+RO-U010002,D4,V1010,AC gas refill,ac,45,general,1,Wear & scheduled,0,2026-12-08,17,537
+RO-U010003,D4,V0541,Front brake pads,brakes,75,lift,3,Breakdown (road call),0,2026-12-08,71,243
+RO-U010004,D4,V0118,AC gas refill,ac,60,general,3,Breakdown (road call),0,2026-12-08,54,215
+RO-U010005,D4,V1147,Oil service,general,75,general|lift,1,Wear & scheduled,0,2026-12-08,176,600
+RO-U010006,D4,V0288,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,0,2026-12-08,55,471
+RO-U010007,D4,V0904,AC gas refill,ac,105,general,2,Recall,0,2026-12-08,11,297
+RO-U010008,D4,V1337,Front brake pads,brakes,75,lift,1,Wear & scheduled,0,2026-12-08,3,433
+RO-U010009,D4,V1550,Clutch replacement,engine,165,lift,1,Wear & scheduled,0,2026-12-08,136,600
+RO-U010010,D4,V1644,Clutch replacement,engine,195,lift,1,Wear & scheduled,0,2026-12-08,3,600
+RO-U010011,D4,V0539,General inspection,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,22,569
+RO-U010012,D4,V0251,Front brake pads,brakes,90,lift,1,Wear & scheduled,0,2026-12-08,56,455
+RO-U010013,D4,V0793,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,0,2026-12-08,0,482
+RO-U010014,D4,V1723,Oil service,general,45,general|lift,2,Accident / damage,0,2026-12-08,33,398
+RO-U010015,D4,V1040,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,0,2026-12-08,19,446
+RO-U010016,D4,V0127,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,32,410
+RO-U010017,D5,V1296,Timing belt replacement,engine,150,lift,1,Wear & scheduled,0,2026-12-08,16,551
+RO-U010018,D5,V0156,Front brake pads,brakes,90,lift,1,Wear & scheduled,0,2026-12-08,45,600
+RO-U010019,D5,V0372,Front brake pads,brakes,60,lift,3,Breakdown (road call),0,2026-12-08,4,243
+RO-U010020,D5,V0554,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,100,600
+RO-U010021,D5,V0082,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,0,2026-12-08,0,556
+RO-U010022,D5,V1882,Engine tune-up,engine,135,general|lift,2,Accident / damage,0,2026-12-08,42,381
+RO-U010023,D5,V0372,AC gas refill,ac,60,general,1,Wear & scheduled,0,2026-12-08,51,545
+RO-U010024,D5,V1843,General inspection,general,75,general|lift,2,Warranty,0,2026-12-08,57,470
+RO-U010025,D5,V0266,General inspection,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,252,600
+RO-U010026,D5,V0738,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,0,2026-12-08,60,600
+RO-U010027,D5,V1339,Oil service,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,69,600
+RO-U010028,D5,V0238,Engine tune-up,engine,180,general|lift,1,Wear & scheduled,0,2026-12-08,20,600
+RO-U010029,D5,V0786,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,291,600
+RO-U010030,D5,V1404,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,0,2026-12-08,39,527
+RO-U010031,D5,V1814,Front brake pads,brakes,165,lift,1,Wear & scheduled,0,2026-12-08,5,600
+RO-U010032,D5,V0402,Clutch replacement,engine,240,lift,3,Breakdown (road call),0,2026-12-08,60,504
+RO-U010033,D5,V1359,Front brake pads,brakes,75,lift,3,Breakdown (road call),0,2026-12-08,7,285
+RO-U010034,D5,V0786,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,0,2026-12-08,10,481
+RO-U010035,D5,V1891,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,0,2026-12-08,54,562
+RO-U010036,D5,V1811,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,0,2026-12-08,222,600
+RO-U010037,D5,V0423,Oil service,general,30,general|lift,1,Wear & scheduled,0,2026-12-08,22,586
+RO-U010038,D5,V1142,Oil service,general,60,general|lift,1,Wear & scheduled,0,2026-12-08,6,500
+RO-U010039,D5,V1937,Wiper replacement,general,45,general|lift,1,Wear & scheduled,0,2026-12-08,186,600
+RO-U010040,D5,V0610,Front brake pads,brakes,120,lift,2,Fleet / management request,0,2026-12-08,29,414
+RO-U010041,D5,V1908,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,0,2026-12-08,125,599
+RO-U010042,D1,V1423,Oil service,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,59,369
+RO-U010043,D1,V0537,Alternator replacement,electrical,165,general|lift,1,Wear & scheduled,1,2026-12-09,256,600
+RO-U010044,D1,V0263,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,64,600
+RO-U010045,D1,V1824,General inspection,general,105,general|lift,2,Accident / damage,1,2026-12-09,8,346
+RO-U010046,D1,V0597,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,1,2026-12-09,11,600
+RO-U010047,D1,V0648,Front brake pads,brakes,105,lift,1,Wear & scheduled,1,2026-12-09,102,489
+RO-U010048,D1,V1006,Wiper replacement,general,30,general|lift,2,Fleet / management request,1,2026-12-09,239,536
+RO-U010049,D1,V1189,AC compressor,ac,135,general|lift,1,Wear & scheduled,1,2026-12-09,71,546
+RO-U010050,D1,V1541,Front brake pads,brakes,90,lift,1,Wear & scheduled,1,2026-12-09,59,600
+RO-U010051,D1,V0176,General inspection,general,75,general|lift,1,Wear & scheduled,1,2026-12-09,109,600
+RO-U010052,D1,V1840,AC gas refill,ac,60,general,1,Wear & scheduled,1,2026-12-09,53,564
+RO-U010053,D1,V1903,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,1,2026-12-09,52,514
+RO-U010054,D1,V1083,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,1,2026-12-09,18,600
+RO-U010055,D1,V1702,AC compressor,ac,330,general|lift,1,Wear & scheduled,1,2026-12-09,11,600
+RO-U010056,D1,V0316,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,42,548
+RO-U010057,D1,V0456,Oil service,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,50,552
+RO-U010058,D1,V0308,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,1,2026-12-09,190,570
+RO-U010059,D1,V0138,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,1,2026-12-09,262,600
+RO-U010060,D1,V1119,General inspection,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,28,491
+RO-U010061,D1,V1130,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,274,600
+RO-U010062,D1,V0834,Wiper replacement,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,43,380
+RO-U010063,D1,V0084,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,169,585
+RO-U010064,D1,V0579,Brake disc replacement,brakes,210,lift,2,Accident / damage,1,2026-12-09,161,542
+RO-U010065,D1,V1229,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,1,2026-12-09,260,600
+RO-U010066,D1,V1049,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,232,600
+RO-U010067,D1,V1534,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,1,2026-12-09,26,428
+RO-U010068,D1,V0743,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,1,2026-12-09,107,590
+RO-U010069,D1,V0547,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,50,600
+RO-U010070,D1,V1052,Brake disc replacement,brakes,210,lift,1,Wear & scheduled,1,2026-12-09,28,513
+RO-U010071,D1,V1953,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),1,2026-12-09,11,268
+RO-U010072,D1,V0319,AC gas refill,ac,60,general,1,Wear & scheduled,1,2026-12-09,232,600
+RO-U010073,D1,V1889,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,1,2026-12-09,110,600
+RO-U010074,D1,V0355,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,1,2026-12-09,59,600
+RO-U010075,D1,V0828,AC gas refill,ac,105,general,1,Wear & scheduled,1,2026-12-09,161,531
+RO-U010076,D1,V1849,Front brake pads,brakes,75,lift,1,Wear & scheduled,1,2026-12-09,2,595
+RO-U010077,D1,V1842,General inspection,general,105,general|lift,1,Wear & scheduled,1,2026-12-09,58,520
+RO-U010078,D1,V1255,AC gas refill,ac,45,general,1,Wear & scheduled,1,2026-12-09,188,600
+RO-U010079,D1,V1756,AC gas refill,ac,75,general,1,Wear & scheduled,1,2026-12-09,146,600
+RO-U010080,D1,V1987,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,1,2026-12-09,15,600
+RO-U010081,D1,V1804,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,1,2026-12-09,195,600
+RO-U010082,D1,V0845,General inspection,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,149,600
+RO-U010083,D1,V0432,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,44,452
+RO-U010084,D1,V0952,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,1,2026-12-09,2,411
+RO-U010085,D1,V0910,Clutch replacement,engine,210,lift,1,Wear & scheduled,1,2026-12-09,235,600
+RO-U010086,D1,V0811,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,1,2026-12-09,190,600
+RO-U010087,D1,V0263,Brake disc replacement,brakes,105,lift,3,Breakdown (road call),1,2026-12-09,236,451
+RO-U010088,D1,V1375,Oil service,general,45,general|lift,2,Warranty,1,2026-12-09,35,372
+RO-U010089,D1,V0349,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,1,2026-12-09,259,600
+RO-U010090,D1,V0031,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,1,2026-12-09,25,504
+RO-U010091,D1,V1214,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,0,353
+RO-U010092,D1,V0997,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,1,2026-12-09,190,600
+RO-U010093,D1,V0295,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,107,503
+RO-U010094,D1,V1527,Wiper replacement,general,45,general|lift,2,Accident / damage,1,2026-12-09,111,396
+RO-U010095,D1,V1716,Wiper replacement,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,101,461
+RO-U010096,D1,V0513,AC gas refill,ac,75,general,1,Wear & scheduled,1,2026-12-09,51,568
+RO-U010097,D2,V0879,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,53,474
+RO-U010098,D2,V0939,Alternator replacement,electrical,165,general|lift,1,Wear & scheduled,1,2026-12-09,46,600
+RO-U010099,D2,V0387,Front brake pads,brakes,120,lift,1,Wear & scheduled,1,2026-12-09,51,431
+RO-U010100,D2,V1353,AC gas refill,ac,45,general,1,Wear & scheduled,1,2026-12-09,47,397
+RO-U010101,D2,V0552,Timing belt replacement,engine,285,lift,1,Wear & scheduled,1,2026-12-09,207,600
+RO-U010102,D2,V0927,AC compressor,ac,315,general|lift,1,Wear & scheduled,1,2026-12-09,215,600
+RO-U010103,D2,V1972,Brake disc replacement,brakes,150,lift,3,Breakdown (road call),1,2026-12-09,24,293
+RO-U010104,D2,V0691,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,1,2026-12-09,36,600
+RO-U010105,D2,V0261,Wiper replacement,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,191,600
+RO-U010106,D2,V1709,Front strut replacement,suspension,120,lift,3,Breakdown (road call),1,2026-12-09,34,391
+RO-U010107,D2,V0536,Engine tune-up,engine,105,general|lift,2,Recall,1,2026-12-09,191,600
+RO-U010108,D2,V1110,Front brake pads,brakes,120,lift,3,Breakdown (road call),1,2026-12-09,45,391
+RO-U010109,D2,V0139,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,46,509
+RO-U010110,D2,V0505,Oil service,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,79,482
+RO-U010111,D2,V0891,Front brake pads,brakes,135,lift,2,Accident / damage,1,2026-12-09,77,531
+RO-U010112,D2,V0188,Engine tune-up,engine,240,general|lift,1,Wear & scheduled,1,2026-12-09,8,600
+RO-U010113,D2,V0469,General inspection,general,75,general|lift,1,Wear & scheduled,1,2026-12-09,209,600
+RO-U010114,D2,V1712,Wheel alignment,alignment,60,alignment,2,Fleet / management request,1,2026-12-09,34,413
+RO-U010115,D2,V1835,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,1,2026-12-09,30,371
+RO-U010116,D2,V1431,Oil service,general,45,general|lift,2,Accident / damage,1,2026-12-09,16,384
+RO-U010117,D2,V1324,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,54,350
+RO-U010118,D2,V0772,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,1,2026-12-09,285,600
+RO-U010119,D2,V0430,Front brake pads,brakes,135,lift,1,Wear & scheduled,1,2026-12-09,268,600
+RO-U010120,D2,V0772,Front brake pads,brakes,90,lift,1,Wear & scheduled,1,2026-12-09,280,600
+RO-U010121,D2,V0822,Wiper replacement,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,48,340
+RO-U010122,D2,V1501,Alternator replacement,electrical,165,general|lift,1,Wear & scheduled,1,2026-12-09,51,488
+RO-U010123,D2,V0659,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,1,2026-12-09,275,600
+RO-U010124,D2,V1739,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,1,2026-12-09,197,600
+RO-U010125,D2,V1720,Wiper replacement,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,100,500
+RO-U010126,D2,V1069,Wheel alignment,alignment,45,alignment,2,Accident / damage,1,2026-12-09,118,404
+RO-U010127,D2,V0254,Battery replacement,electrical,30,general|lift,2,Accident / damage,1,2026-12-09,84,327
+RO-U010128,D2,V1528,AC gas refill,ac,60,general,1,Wear & scheduled,1,2026-12-09,16,572
+RO-U010129,D2,V0661,AC gas refill,ac,75,general,1,Wear & scheduled,1,2026-12-09,37,553
+RO-U010130,D2,V1955,Front brake pads,brakes,105,lift,1,Wear & scheduled,1,2026-12-09,4,414
+RO-U010131,D2,V0328,General inspection,general,75,general|lift,1,Wear & scheduled,1,2026-12-09,283,600
+RO-U010132,D3,V0001,Clutch replacement,engine,225,lift,1,Wear & scheduled,1,2026-12-09,17,600
+RO-U010133,D3,V0101,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,1,2026-12-09,149,600
+RO-U010134,D3,V1881,Front brake pads,brakes,90,lift,2,Warranty,1,2026-12-09,182,487
+RO-U010135,D3,V0314,Front brake pads,brakes,90,lift,2,Fleet / management request,1,2026-12-09,4,447
+RO-U010136,D3,V1071,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,1,2026-12-09,47,543
+RO-U010137,D3,V0081,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,128,413
+RO-U010138,D3,V1776,Timing belt replacement,engine,150,lift,1,Wear & scheduled,1,2026-12-09,36,600
+RO-U010139,D3,V0318,Engine tune-up,engine,135,general|lift,2,Accident / damage,1,2026-12-09,59,515
+RO-U010140,D3,V1967,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,1,2026-12-09,196,600
+RO-U010141,D3,V1569,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,5,314
+RO-U010142,D3,V1044,Wiper replacement,general,15,general|lift,2,Warranty,1,2026-12-09,287,563
+RO-U010143,D3,V0787,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,204,552
+RO-U010144,D3,V1530,Oil service,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,29,412
+RO-U010145,D3,V0698,Timing belt replacement,engine,210,lift,1,Wear & scheduled,1,2026-12-09,45,600
+RO-U010146,D3,V1261,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,1,2026-12-09,163,600
+RO-U010147,D3,V1699,Brake disc replacement,brakes,135,lift,2,Accident / damage,1,2026-12-09,204,600
+RO-U010148,D3,V1314,Engine tune-up,engine,210,general|lift,1,Wear & scheduled,1,2026-12-09,220,600
+RO-U010149,D3,V0091,Brake disc replacement,brakes,120,lift,3,Breakdown (road call),1,2026-12-09,203,508
+RO-U010150,D3,V0196,Brake disc replacement,brakes,150,lift,2,Fleet / management request,1,2026-12-09,54,550
+RO-U010151,D3,V0813,Alternator replacement,electrical,165,general|lift,2,Warranty,1,2026-12-09,41,364
+RO-U010152,D3,V0575,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,1,2026-12-09,60,569
+RO-U010153,D3,V0281,Oil service,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,84,600
+RO-U010154,D3,V1260,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,1,2026-12-09,120,600
+RO-U010155,D3,V1625,Wheel alignment,alignment,60,alignment,2,Fleet / management request,1,2026-12-09,37,434
+RO-U010156,D3,V0684,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,285,600
+RO-U010157,D3,V1777,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,1,2026-12-09,152,600
+RO-U010158,D3,V1976,Front brake pads,brakes,75,lift,1,Wear & scheduled,1,2026-12-09,3,463
+RO-U010159,D3,V1820,Alternator replacement,electrical,105,general|lift,2,Accident / damage,1,2026-12-09,11,404
+RO-U010160,D3,V1367,Wiper replacement,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,290,600
+RO-U010161,D3,V0935,AC compressor,ac,195,general|lift,1,Wear & scheduled,1,2026-12-09,139,600
+RO-U010162,D3,V0192,Front strut replacement,suspension,135,lift,1,Wear & scheduled,1,2026-12-09,69,510
+RO-U010163,D3,V0870,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,1,2026-12-09,283,600
+RO-U010164,D3,V0859,Oil service,general,30,general|lift,2,Recall,1,2026-12-09,13,238
+RO-U010165,D3,V1784,Alternator replacement,electrical,165,general|lift,3,Breakdown (road call),1,2026-12-09,111,440
+RO-U010166,D3,V1605,Brake disc replacement,brakes,120,lift,2,Accident / damage,1,2026-12-09,245,600
+RO-U010167,D3,V0799,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,51,390
+RO-U010168,D3,V0631,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,74,600
+RO-U010169,D4,V0413,Oil service,general,30,general|lift,1,Wear & scheduled,1,2026-12-09,35,525
+RO-U010170,D4,V1939,General inspection,general,90,general|lift,1,Wear & scheduled,1,2026-12-09,222,600
+RO-U010171,D4,V1460,Oil service,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,280,600
+RO-U010172,D4,V1693,General inspection,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,15,335
+RO-U010173,D4,V1102,AC gas refill,ac,90,general,1,Wear & scheduled,1,2026-12-09,46,395
+RO-U010174,D4,V0521,Battery replacement,electrical,45,general|lift,2,Accident / damage,1,2026-12-09,2,342
+RO-U010175,D4,V1746,Oil service,general,75,general|lift,1,Wear & scheduled,1,2026-12-09,190,600
+RO-U010176,D4,V1004,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,1,2026-12-09,220,600
+RO-U010177,D4,V0833,Alternator replacement,electrical,150,general|lift,2,Accident / damage,1,2026-12-09,122,552
+RO-U010178,D4,V1389,AC gas refill,ac,75,general,1,Wear & scheduled,1,2026-12-09,36,600
+RO-U010179,D4,V0123,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,1,2026-12-09,236,600
+RO-U010180,D4,V1082,Oil service,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,296,600
+RO-U010181,D4,V0464,Front brake pads,brakes,75,lift,1,Wear & scheduled,1,2026-12-09,23,531
+RO-U010182,D4,V1988,Wiper replacement,general,60,general|lift,2,Warranty,1,2026-12-09,40,361
+RO-U010183,D4,V1192,Clutch replacement,engine,315,lift,1,Wear & scheduled,1,2026-12-09,30,600
+RO-U010184,D4,V1565,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,63,600
+RO-U010185,D4,V0996,Clutch replacement,engine,240,lift,1,Wear & scheduled,1,2026-12-09,7,600
+RO-U010186,D4,V0539,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,1,2026-12-09,153,482
+RO-U010187,D4,V0123,General inspection,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,57,565
+RO-U010188,D4,V1133,Alternator replacement,electrical,105,general|lift,3,Breakdown (road call),1,2026-12-09,192,417
+RO-U010189,D4,V1822,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,63,408
+RO-U010190,D5,V0372,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,9,463
+RO-U010191,D5,V0093,Front brake pads,brakes,75,lift,1,Wear & scheduled,1,2026-12-09,218,600
+RO-U010192,D5,V1854,Alternator replacement,electrical,135,general|lift,3,Breakdown (road call),1,2026-12-09,49,379
+RO-U010193,D5,V0369,Oil service,general,30,general|lift,2,Fleet / management request,1,2026-12-09,96,304
+RO-U010194,D5,V0959,Front brake pads,brakes,120,lift,1,Wear & scheduled,1,2026-12-09,180,600
+RO-U010195,D5,V0990,Wiper replacement,general,15,general|lift,1,Wear & scheduled,1,2026-12-09,8,516
+RO-U010196,D5,V1787,General inspection,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,233,600
+RO-U010197,D5,V1748,Front brake pads,brakes,105,lift,3,Breakdown (road call),1,2026-12-09,123,337
+RO-U010198,D5,V0871,AC compressor,ac,165,general|lift,2,Accident / damage,1,2026-12-09,221,600
+RO-U010199,D5,V1159,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,1,2026-12-09,43,447
+RO-U010200,D5,V1626,Oil service,general,60,general|lift,1,Wear & scheduled,1,2026-12-09,288,600
+RO-U010201,D5,V1971,Front brake pads,brakes,135,lift,1,Wear & scheduled,1,2026-12-09,11,499
+RO-U010202,D5,V1726,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,1,2026-12-09,21,414
+RO-U010203,D5,V1871,AC gas refill,ac,45,general,1,Wear & scheduled,1,2026-12-09,223,600
+RO-U010204,D5,V1857,Alternator replacement,electrical,210,general|lift,3,Breakdown (road call),1,2026-12-09,16,347
+RO-U010205,D5,V1775,AC compressor,ac,180,general|lift,1,Wear & scheduled,1,2026-12-09,244,600
+RO-U010206,D5,V0187,Oil service,general,45,general|lift,1,Wear & scheduled,1,2026-12-09,232,600
+RO-U010207,D5,V0554,Front brake pads,brakes,60,lift,1,Wear & scheduled,1,2026-12-09,64,415
+RO-U010208,D5,V0786,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,1,2026-12-09,258,600
+RO-U010209,D5,V0971,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,1,2026-12-09,55,518
+RO-U010210,D5,V1844,Timing belt replacement,engine,225,lift,1,Wear & scheduled,1,2026-12-09,182,600
+RO-U010211,D5,V1336,AC compressor,ac,150,general|lift,1,Wear & scheduled,1,2026-12-09,289,600
+RO-U010212,D1,V0273,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,2,2026-12-10,1,532
+RO-U010213,D1,V0831,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,198,600
+RO-U010214,D1,V1579,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,2,2026-12-10,27,436
+RO-U010215,D1,V1019,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,62,397
+RO-U010216,D1,V0597,Oil service,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,35,470
+RO-U010217,D1,V1975,Engine tune-up,engine,165,general|lift,3,Breakdown (road call),2,2026-12-10,9,388
+RO-U010218,D1,V1590,AC gas refill,ac,45,general,1,Wear & scheduled,2,2026-12-10,134,600
+RO-U010219,D1,V1701,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,2,2026-12-10,36,600
+RO-U010220,D1,V1892,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,2,2026-12-10,133,600
+RO-U010221,D1,V0422,Alternator replacement,electrical,150,general|lift,3,Breakdown (road call),2,2026-12-10,66,441
+RO-U010222,D1,V1587,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,36,556
+RO-U010223,D1,V1603,AC compressor,ac,135,general|lift,3,Breakdown (road call),2,2026-12-10,228,542
+RO-U010224,D1,V0866,Engine tune-up,engine,135,general|lift,2,Accident / damage,2,2026-12-10,9,398
+RO-U010225,D1,V0289,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,2,2026-12-10,78,426
+RO-U010226,D1,V1789,Clutch replacement,engine,210,lift,1,Wear & scheduled,2,2026-12-10,42,600
+RO-U010227,D1,V0673,Oil service,general,45,general|lift,2,Accident / damage,2,2026-12-10,41,245
+RO-U010228,D1,V1534,AC gas refill,ac,45,general,1,Wear & scheduled,2,2026-12-10,286,600
+RO-U010229,D1,V0334,Brake disc replacement,brakes,165,lift,1,Wear & scheduled,2,2026-12-10,22,600
+RO-U010230,D1,V0324,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,4,356
+RO-U010231,D1,V0268,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,167,600
+RO-U010232,D1,V1166,Battery replacement,electrical,60,general|lift,2,Accident / damage,2,2026-12-10,272,595
+RO-U010233,D1,V1979,Clutch replacement,engine,240,lift,3,Breakdown (road call),2,2026-12-10,162,525
+RO-U010234,D1,V0668,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,2,2026-12-10,45,429
+RO-U010235,D1,V1884,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,8,405
+RO-U010236,D1,V1237,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,2,2026-12-10,23,346
+RO-U010237,D1,V1063,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,2,2026-12-10,38,379
+RO-U010238,D1,V0440,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,55,450
+RO-U010239,D1,V0649,Wheel alignment,alignment,45,alignment,2,Fleet / management request,2,2026-12-10,33,433
+RO-U010240,D1,V0680,General inspection,general,90,general|lift,1,Wear & scheduled,2,2026-12-10,59,466
+RO-U010241,D1,V0388,General inspection,general,90,general|lift,1,Wear & scheduled,2,2026-12-10,135,600
+RO-U010242,D1,V0618,AC compressor,ac,165,general|lift,1,Wear & scheduled,2,2026-12-10,167,600
+RO-U010243,D1,V0734,Timing belt replacement,engine,300,lift,3,Breakdown (road call),2,2026-12-10,189,600
+RO-U010244,D1,V0944,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,4,542
+RO-U010245,D1,V0747,Front brake pads,brakes,60,lift,1,Wear & scheduled,2,2026-12-10,83,484
+RO-U010246,D1,V1360,AC gas refill,ac,60,general,1,Wear & scheduled,2,2026-12-10,105,469
+RO-U010247,D1,V1779,Front brake pads,brakes,75,lift,3,Breakdown (road call),2,2026-12-10,161,391
+RO-U010248,D1,V1125,Front brake pads,brakes,120,lift,3,Breakdown (road call),2,2026-12-10,81,401
+RO-U010249,D1,V0675,Front brake pads,brakes,120,lift,1,Wear & scheduled,2,2026-12-10,180,600
+RO-U010250,D1,V0511,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,2,2026-12-10,16,404
+RO-U010251,D1,V0061,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,2,2026-12-10,60,560
+RO-U010252,D1,V0646,Oil service,general,45,general|lift,2,Accident / damage,2,2026-12-10,25,363
+RO-U010253,D1,V0675,Front brake pads,brakes,75,lift,2,Accident / damage,2,2026-12-10,240,598
+RO-U010254,D1,V1998,Front strut replacement,suspension,195,lift,1,Wear & scheduled,2,2026-12-10,200,600
+RO-U010255,D1,V1214,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,94,566
+RO-U010256,D1,V1101,AC gas refill,ac,75,general,1,Wear & scheduled,2,2026-12-10,55,447
+RO-U010257,D1,V1657,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,13,600
+RO-U010258,D1,V0581,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,2,2026-12-10,269,600
+RO-U010259,D1,V0842,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,7,497
+RO-U010260,D1,V0249,AC gas refill,ac,60,general,1,Wear & scheduled,2,2026-12-10,103,600
+RO-U010261,D1,V1603,Alternator replacement,electrical,195,general|lift,1,Wear & scheduled,2,2026-12-10,34,600
+RO-U010262,D2,V1149,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),2,2026-12-10,56,297
+RO-U010263,D2,V1896,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,2,2026-12-10,233,600
+RO-U010264,D2,V0426,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,209,584
+RO-U010265,D2,V0529,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,2,2026-12-10,141,579
+RO-U010266,D2,V1749,Clutch replacement,engine,240,lift,1,Wear & scheduled,2,2026-12-10,297,600
+RO-U010267,D2,V0221,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,31,533
+RO-U010268,D2,V0454,Front strut replacement,suspension,135,lift,1,Wear & scheduled,2,2026-12-10,279,600
+RO-U010269,D2,V1174,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,190,600
+RO-U010270,D2,V0480,Brake disc replacement,brakes,165,lift,1,Wear & scheduled,2,2026-12-10,44,546
+RO-U010271,D2,V1077,Front brake pads,brakes,75,lift,3,Breakdown (road call),2,2026-12-10,58,289
+RO-U010272,D2,V0188,AC compressor,ac,150,general|lift,1,Wear & scheduled,2,2026-12-10,48,515
+RO-U010273,D2,V0017,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,189,546
+RO-U010274,D2,V1480,Front brake pads,brakes,75,lift,1,Wear & scheduled,2,2026-12-10,33,450
+RO-U010275,D2,V1561,AC gas refill,ac,45,general,1,Wear & scheduled,2,2026-12-10,8,489
+RO-U010276,D2,V1218,Front strut replacement,suspension,135,lift,3,Breakdown (road call),2,2026-12-10,169,441
+RO-U010277,D2,V1619,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,196,600
+RO-U010278,D2,V1722,General inspection,general,45,general|lift,2,Recall,2,2026-12-10,103,310
+RO-U010279,D2,V1266,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,2,2026-12-10,43,445
+RO-U010280,D2,V0822,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,2,2026-12-10,9,419
+RO-U010281,D2,V0986,Front brake pads,brakes,75,lift,1,Wear & scheduled,2,2026-12-10,109,515
+RO-U010282,D2,V1349,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),2,2026-12-10,150,414
+RO-U010283,D2,V1973,Clutch replacement,engine,285,lift,2,Accident / damage,2,2026-12-10,287,600
+RO-U010284,D2,V1073,AC compressor,ac,180,general|lift,1,Wear & scheduled,2,2026-12-10,57,600
+RO-U010285,D2,V0542,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,2,2026-12-10,43,356
+RO-U010286,D2,V0602,Oil service,general,60,general|lift,2,Warranty,2,2026-12-10,48,373
+RO-U010287,D2,V0105,Front brake pads,brakes,75,lift,1,Wear & scheduled,2,2026-12-10,166,600
+RO-U010288,D2,V1054,Front strut replacement,suspension,180,lift,1,Wear & scheduled,2,2026-12-10,125,600
+RO-U010289,D2,V0661,Front brake pads,brakes,60,lift,1,Wear & scheduled,2,2026-12-10,17,428
+RO-U010290,D2,V0777,AC gas refill,ac,60,general,2,Accident / damage,2,2026-12-10,24,245
+RO-U010291,D2,V1431,Timing belt replacement,engine,195,lift,1,Wear & scheduled,2,2026-12-10,7,600
+RO-U010292,D2,V0009,Wiper replacement,general,15,general|lift,2,Fleet / management request,2,2026-12-10,42,406
+RO-U010293,D2,V0891,General inspection,general,75,general|lift,1,Wear & scheduled,2,2026-12-10,207,594
+RO-U010294,D2,V0708,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,159,505
+RO-U010295,D2,V0448,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,50,577
+RO-U010296,D2,V0017,AC gas refill,ac,90,general,2,Fleet / management request,2,2026-12-10,57,423
+RO-U010297,D2,V0400,AC gas refill,ac,45,general,2,Accident / damage,2,2026-12-10,52,265
+RO-U010298,D3,V1114,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,196,600
+RO-U010299,D3,V1662,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),2,2026-12-10,22,187
+RO-U010300,D3,V1888,Engine tune-up,engine,135,general|lift,2,Accident / damage,2,2026-12-10,13,456
+RO-U010301,D3,V0735,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,2,2026-12-10,19,556
+RO-U010302,D3,V1446,AC gas refill,ac,75,general,1,Wear & scheduled,2,2026-12-10,156,489
+RO-U010303,D3,V1850,Oil service,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,162,479
+RO-U010304,D3,V0535,Front brake pads,brakes,90,lift,2,Warranty,2,2026-12-10,55,359
+RO-U010305,D3,V0731,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,40,341
+RO-U010306,D3,V0077,Battery replacement,electrical,30,general|lift,3,Breakdown (road call),2,2026-12-10,222,441
+RO-U010307,D3,V1167,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,2,2026-12-10,85,523
+RO-U010308,D3,V1643,AC gas refill,ac,90,general,3,Breakdown (road call),2,2026-12-10,25,279
+RO-U010309,D3,V1827,Front strut replacement,suspension,150,lift,1,Wear & scheduled,2,2026-12-10,2,544
+RO-U010310,D3,V1904,Timing belt replacement,engine,150,lift,1,Wear & scheduled,2,2026-12-10,4,600
+RO-U010311,D3,V0993,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,18,296
+RO-U010312,D3,V1792,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,56,459
+RO-U010313,D3,V0161,Front brake pads,brakes,75,lift,1,Wear & scheduled,2,2026-12-10,199,600
+RO-U010314,D3,V0551,Oil service,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,201,600
+RO-U010315,D3,V0735,AC gas refill,ac,60,general,1,Wear & scheduled,2,2026-12-10,253,600
+RO-U010316,D3,V0548,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,280,600
+RO-U010317,D3,V1976,Front strut replacement,suspension,135,lift,1,Wear & scheduled,2,2026-12-10,40,528
+RO-U010318,D3,V0132,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,2,2026-12-10,61,596
+RO-U010319,D3,V0470,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,2,2026-12-10,25,563
+RO-U010320,D3,V0608,General inspection,general,75,general|lift,2,Accident / damage,2,2026-12-10,286,600
+RO-U010321,D3,V0968,Front brake pads,brakes,60,lift,1,Wear & scheduled,2,2026-12-10,80,388
+RO-U010322,D3,V1532,Clutch replacement,engine,300,lift,1,Wear & scheduled,2,2026-12-10,19,591
+RO-U010323,D3,V1650,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,198,600
+RO-U010324,D3,V0884,Timing belt replacement,engine,375,lift,1,Wear & scheduled,2,2026-12-10,1,600
+RO-U010325,D3,V0001,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,2,2026-12-10,40,442
+RO-U010326,D3,V0933,AC compressor,ac,180,general|lift,1,Wear & scheduled,2,2026-12-10,259,600
+RO-U010327,D3,V0933,Front strut replacement,suspension,135,lift,2,Accident / damage,2,2026-12-10,51,393
+RO-U010328,D3,V1164,Wheel alignment,alignment,45,alignment,2,Accident / damage,2,2026-12-10,260,600
+RO-U010329,D3,V0470,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,2,2026-12-10,47,530
+RO-U010330,D3,V1219,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,201,600
+RO-U010331,D3,V1569,Clutch replacement,engine,225,lift,1,Wear & scheduled,2,2026-12-10,193,600
+RO-U010332,D3,V1751,Clutch replacement,engine,375,lift,1,Wear & scheduled,2,2026-12-10,55,600
+RO-U010333,D3,V1043,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,45,360
+RO-U010334,D3,V0297,Wiper replacement,general,30,general|lift,1,Wear & scheduled,2,2026-12-10,261,600
+RO-U010335,D4,V1936,Front strut replacement,suspension,105,lift,2,Recall,2,2026-12-10,240,538
+RO-U010336,D4,V0089,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,2,2026-12-10,237,600
+RO-U010337,D4,V1208,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,4,420
+RO-U010338,D4,V0520,Front strut replacement,suspension,165,lift,2,Recall,2,2026-12-10,137,458
+RO-U010339,D4,V1906,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,29,334
+RO-U010340,D4,V1679,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,124,600
+RO-U010341,D4,V1964,AC gas refill,ac,75,general,1,Wear & scheduled,2,2026-12-10,72,600
+RO-U010342,D4,V0949,Front strut replacement,suspension,120,lift,1,Wear & scheduled,2,2026-12-10,45,600
+RO-U010343,D4,V1186,Front strut replacement,suspension,195,lift,1,Wear & scheduled,2,2026-12-10,27,600
+RO-U010344,D4,V0541,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,2,2026-12-10,217,600
+RO-U010345,D4,V0728,Alternator replacement,electrical,120,general|lift,3,Breakdown (road call),2,2026-12-10,159,405
+RO-U010346,D4,V0377,AC gas refill,ac,60,general,1,Wear & scheduled,2,2026-12-10,207,600
+RO-U010347,D4,V1644,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),2,2026-12-10,172,402
+RO-U010348,D4,V1968,Front brake pads,brakes,105,lift,1,Wear & scheduled,2,2026-12-10,33,600
+RO-U010349,D4,V1878,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,9,466
+RO-U010350,D4,V1362,Engine tune-up,engine,135,general|lift,2,Accident / damage,2,2026-12-10,233,600
+RO-U010351,D4,V1863,General inspection,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,37,573
+RO-U010352,D4,V1186,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,272,600
+RO-U010353,D4,V1644,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,2,2026-12-10,244,600
+RO-U010354,D4,V1207,Wiper replacement,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,161,600
+RO-U010355,D4,V1310,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,2,2026-12-10,53,600
+RO-U010356,D5,V1440,Front strut replacement,suspension,150,lift,2,Accident / damage,2,2026-12-10,74,460
+RO-U010357,D5,V0797,Oil service,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,294,600
+RO-U010358,D5,V0741,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,2,2026-12-10,41,600
+RO-U010359,D5,V1230,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,2,2026-12-10,248,600
+RO-U010360,D5,V1753,Battery replacement,electrical,30,general|lift,2,Warranty,2,2026-12-10,104,455
+RO-U010361,D5,V0402,General inspection,general,60,general|lift,1,Wear & scheduled,2,2026-12-10,3,484
+RO-U010362,D5,V0660,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,2,2026-12-10,22,587
+RO-U010363,D5,V1091,AC gas refill,ac,45,general,1,Wear & scheduled,2,2026-12-10,1,582
+RO-U010364,D5,V0821,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,2,2026-12-10,178,600
+RO-U010365,D5,V0660,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,2,2026-12-10,242,600
+RO-U010366,D5,V0169,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,2,2026-12-10,23,575
+RO-U010367,D5,V1213,Front brake pads,brakes,75,lift,1,Wear & scheduled,2,2026-12-10,270,600
+RO-U010368,D5,V1233,General inspection,general,75,general|lift,1,Wear & scheduled,2,2026-12-10,41,600
+RO-U010369,D5,V0606,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,2,2026-12-10,140,568
+RO-U010370,D5,V0235,Alternator replacement,electrical,210,general|lift,2,Accident / damage,2,2026-12-10,10,522
+RO-U010371,D5,V1886,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,2,2026-12-10,243,600
+RO-U010372,D5,V0584,AC gas refill,ac,45,general,1,Wear & scheduled,2,2026-12-10,287,600
+RO-U010373,D5,V1891,Front brake pads,brakes,90,lift,1,Wear & scheduled,2,2026-12-10,34,471
+RO-U010374,D5,V0147,Front brake pads,brakes,120,lift,1,Wear & scheduled,2,2026-12-10,19,566
+RO-U010375,D5,V0369,Front brake pads,brakes,60,lift,1,Wear & scheduled,2,2026-12-10,102,566
+RO-U010376,D5,V0863,Front strut replacement,suspension,180,lift,1,Wear & scheduled,2,2026-12-10,213,600
+RO-U010377,D5,V0299,Oil service,general,45,general|lift,1,Wear & scheduled,2,2026-12-10,47,566
+RO-U010378,D5,V0018,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,2,2026-12-10,63,600
+RO-U010379,D1,V1038,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,202,600
+RO-U010380,D1,V1667,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,3,2026-12-11,198,600
+RO-U010381,D1,V1718,Front strut replacement,suspension,135,lift,1,Wear & scheduled,3,2026-12-11,163,600
+RO-U010382,D1,V0962,Front brake pads,brakes,90,lift,1,Wear & scheduled,3,2026-12-11,15,395
+RO-U010383,D1,V1920,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,1,295
+RO-U010384,D1,V0776,AC gas refill,ac,75,general,1,Wear & scheduled,3,2026-12-11,14,403
+RO-U010385,D1,V1595,Oil service,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,251,600
+RO-U010386,D1,V0267,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,78,387
+RO-U010387,D1,V1424,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,3,2026-12-11,15,584
+RO-U010388,D1,V0736,Timing belt replacement,engine,270,lift,1,Wear & scheduled,3,2026-12-11,169,600
+RO-U010389,D1,V0651,Battery replacement,electrical,45,general|lift,2,Accident / damage,3,2026-12-11,30,406
+RO-U010390,D1,V1052,General inspection,general,45,general|lift,2,Fleet / management request,3,2026-12-11,26,290
+RO-U010391,D1,V1596,Front brake pads,brakes,135,lift,1,Wear & scheduled,3,2026-12-11,240,600
+RO-U010392,D1,V1525,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,3,2026-12-11,255,565
+RO-U010393,D1,V1385,AC compressor,ac,150,general|lift,3,Breakdown (road call),3,2026-12-11,27,309
+RO-U010394,D1,V1063,General inspection,general,60,general|lift,2,Accident / damage,3,2026-12-11,35,354
+RO-U010395,D1,V0690,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,3,2026-12-11,1,590
+RO-U010396,D1,V0811,AC gas refill,ac,60,general,1,Wear & scheduled,3,2026-12-11,277,600
+RO-U010397,D1,V1253,Front brake pads,brakes,60,lift,3,Breakdown (road call),3,2026-12-11,81,357
+RO-U010398,D1,V0929,AC gas refill,ac,60,general,1,Wear & scheduled,3,2026-12-11,40,456
+RO-U010399,D1,V0530,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,3,2026-12-11,57,433
+RO-U010400,D1,V0212,Oil service,general,45,general|lift,2,Accident / damage,3,2026-12-11,41,386
+RO-U010401,D1,V1166,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,3,2026-12-11,38,493
+RO-U010402,D1,V0543,Oil service,general,75,general|lift,1,Wear & scheduled,3,2026-12-11,92,473
+RO-U010403,D1,V1736,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,3,2026-12-11,37,577
+RO-U010404,D1,V1011,Front brake pads,brakes,75,lift,1,Wear & scheduled,3,2026-12-11,44,496
+RO-U010405,D1,V0099,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,127,600
+RO-U010406,D1,V0290,Front strut replacement,suspension,120,lift,1,Wear & scheduled,3,2026-12-11,52,600
+RO-U010407,D1,V1789,AC compressor,ac,165,general|lift,1,Wear & scheduled,3,2026-12-11,41,517
+RO-U010408,D1,V0815,Wiper replacement,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,71,567
+RO-U010409,D1,V1764,General inspection,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,19,516
+RO-U010410,D1,V0828,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,20,429
+RO-U010411,D1,V1974,General inspection,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,262,600
+RO-U010412,D1,V0951,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,18,432
+RO-U010413,D1,V1108,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,3,2026-12-11,252,600
+RO-U010414,D1,V1995,Front brake pads,brakes,90,lift,3,Breakdown (road call),3,2026-12-11,9,239
+RO-U010415,D1,V1375,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,3,2026-12-11,7,555
+RO-U010416,D1,V0352,Oil service,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,45,599
+RO-U010417,D1,V0360,AC compressor,ac,330,general|lift,1,Wear & scheduled,3,2026-12-11,277,600
+RO-U010418,D1,V0046,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),3,2026-12-11,53,209
+RO-U010419,D1,V0295,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,8,418
+RO-U010420,D1,V0866,Front brake pads,brakes,90,lift,2,Accident / damage,3,2026-12-11,35,430
+RO-U010421,D1,V1933,General inspection,general,45,general|lift,2,Accident / damage,3,2026-12-11,19,257
+RO-U010422,D1,V1225,Clutch replacement,engine,165,lift,3,Breakdown (road call),3,2026-12-11,33,348
+RO-U010423,D1,V0199,AC compressor,ac,210,general|lift,3,Breakdown (road call),3,2026-12-11,75,446
+RO-U010424,D2,V1149,Oil service,general,75,general|lift,1,Wear & scheduled,3,2026-12-11,20,580
+RO-U010425,D2,V0496,Oil service,general,45,general|lift,2,Recall,3,2026-12-11,50,450
+RO-U010426,D2,V1930,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,3,2026-12-11,235,600
+RO-U010427,D2,V1649,Oil service,general,30,general|lift,2,Fleet / management request,3,2026-12-11,96,297
+RO-U010428,D2,V1290,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,3,2026-12-11,74,363
+RO-U010429,D2,V0216,Wiper replacement,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,293,600
+RO-U010430,D2,V0589,Brake disc replacement,brakes,105,lift,2,Accident / damage,3,2026-12-11,111,461
+RO-U010431,D2,V0041,Front brake pads,brakes,105,lift,2,Warranty,3,2026-12-11,163,539
+RO-U010432,D2,V1231,Timing belt replacement,engine,165,lift,1,Wear & scheduled,3,2026-12-11,72,478
+RO-U010433,D2,V1673,Engine tune-up,engine,150,general|lift,3,Breakdown (road call),3,2026-12-11,124,368
+RO-U010434,D2,V1060,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,3,2026-12-11,170,600
+RO-U010435,D2,V1955,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,3,2026-12-11,91,567
+RO-U010436,D2,V0067,AC compressor,ac,195,general|lift,1,Wear & scheduled,3,2026-12-11,281,600
+RO-U010437,D2,V0760,Oil service,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,21,322
+RO-U010438,D2,V1051,General inspection,general,75,general|lift,1,Wear & scheduled,3,2026-12-11,6,519
+RO-U010439,D2,V1373,Clutch replacement,engine,210,lift,1,Wear & scheduled,3,2026-12-11,41,582
+RO-U010440,D2,V1184,Oil service,general,45,general|lift,2,Accident / damage,3,2026-12-11,190,514
+RO-U010441,D2,V0552,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,3,2026-12-11,7,590
+RO-U010442,D2,V0749,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,3,2026-12-11,35,419
+RO-U010443,D2,V0800,Front strut replacement,suspension,120,lift,1,Wear & scheduled,3,2026-12-11,124,600
+RO-U010444,D2,V1291,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,1,325
+RO-U010445,D2,V0691,General inspection,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,38,407
+RO-U010446,D2,V0243,Timing belt replacement,engine,150,lift,1,Wear & scheduled,3,2026-12-11,77,600
+RO-U010447,D2,V0772,AC gas refill,ac,60,general,1,Wear & scheduled,3,2026-12-11,10,418
+RO-U010448,D2,V1028,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,240,600
+RO-U010449,D2,V0409,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,3,2026-12-11,120,600
+RO-U010450,D2,V1638,AC gas refill,ac,45,general,2,Accident / damage,3,2026-12-11,154,384
+RO-U010451,D2,V1351,Wiper replacement,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,10,383
+RO-U010452,D2,V0458,Alternator replacement,electrical,180,general|lift,1,Wear & scheduled,3,2026-12-11,43,600
+RO-U010453,D2,V0300,Front brake pads,brakes,135,lift,1,Wear & scheduled,3,2026-12-11,29,599
+RO-U010454,D2,V0528,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,3,2026-12-11,11,356
+RO-U010455,D2,V0188,Front brake pads,brakes,60,lift,1,Wear & scheduled,3,2026-12-11,1,437
+RO-U010456,D3,V0637,Oil service,general,45,general|lift,2,Accident / damage,3,2026-12-11,66,292
+RO-U010457,D3,V0150,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,179,600
+RO-U010458,D3,V1780,Oil service,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,52,598
+RO-U010459,D3,V1446,Front brake pads,brakes,165,lift,1,Wear & scheduled,3,2026-12-11,93,600
+RO-U010460,D3,V0558,AC gas refill,ac,105,general,1,Wear & scheduled,3,2026-12-11,85,533
+RO-U010461,D3,V1724,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,12,366
+RO-U010462,D3,V1112,AC gas refill,ac,45,general,1,Wear & scheduled,3,2026-12-11,28,555
+RO-U010463,D3,V1350,AC gas refill,ac,45,general,1,Wear & scheduled,3,2026-12-11,262,600
+RO-U010464,D3,V1442,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,3,2026-12-11,254,600
+RO-U010465,D3,V0854,AC gas refill,ac,75,general,1,Wear & scheduled,3,2026-12-11,30,540
+RO-U010466,D3,V1665,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,55,382
+RO-U010467,D3,V0030,AC compressor,ac,120,general|lift,3,Breakdown (road call),3,2026-12-11,41,397
+RO-U010468,D3,V1463,Oil service,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,41,532
+RO-U010469,D3,V0732,Front strut replacement,suspension,135,lift,3,Breakdown (road call),3,2026-12-11,84,389
+RO-U010470,D3,V1025,Alternator replacement,electrical,105,general|lift,3,Breakdown (road call),3,2026-12-11,38,274
+RO-U010471,D3,V1629,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,35,498
+RO-U010472,D3,V0192,Alternator replacement,electrical,120,general|lift,3,Breakdown (road call),3,2026-12-11,23,285
+RO-U010473,D3,V1502,Wiper replacement,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,23,335
+RO-U010474,D3,V0081,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,3,2026-12-11,4,471
+RO-U010475,D3,V1784,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,3,2026-12-11,178,529
+RO-U010476,D3,V0374,Front brake pads,brakes,120,lift,2,Accident / damage,3,2026-12-11,39,390
+RO-U010477,D3,V1518,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,41,520
+RO-U010478,D3,V1650,General inspection,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,284,600
+RO-U010479,D3,V1439,Front strut replacement,suspension,105,lift,1,Wear & scheduled,3,2026-12-11,31,595
+RO-U010480,D3,V0149,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,3,2026-12-11,28,515
+RO-U010481,D3,V1016,Oil service,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,9,372
+RO-U010482,D3,V1468,Oil service,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,114,514
+RO-U010483,D3,V0620,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,3,2026-12-11,33,600
+RO-U010484,D3,V0185,AC compressor,ac,210,general|lift,1,Wear & scheduled,3,2026-12-11,3,473
+RO-U010485,D3,V1455,Front brake pads,brakes,90,lift,1,Wear & scheduled,3,2026-12-11,34,367
+RO-U010486,D3,V0091,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,3,2026-12-11,39,600
+RO-U010487,D3,V1265,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,220,600
+RO-U010488,D3,V1650,General inspection,general,105,general|lift,1,Wear & scheduled,3,2026-12-11,25,375
+RO-U010489,D3,V0614,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,3,2026-12-11,48,600
+RO-U010490,D3,V1425,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,65,600
+RO-U010491,D4,V1898,Engine tune-up,engine,195,general|lift,2,Warranty,3,2026-12-11,201,600
+RO-U010492,D4,V1898,Front strut replacement,suspension,225,lift,1,Wear & scheduled,3,2026-12-11,51,600
+RO-U010493,D4,V0728,Wheel alignment,alignment,45,alignment,2,Recall,3,2026-12-11,48,403
+RO-U010494,D4,V1003,AC compressor,ac,255,general|lift,3,Breakdown (road call),3,2026-12-11,1,472
+RO-U010495,D4,V0108,Clutch replacement,engine,195,lift,1,Wear & scheduled,3,2026-12-11,191,600
+RO-U010496,D4,V1836,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,3,2026-12-11,120,486
+RO-U010497,D4,V0544,Engine tune-up,engine,165,general|lift,2,Recall,3,2026-12-11,123,600
+RO-U010498,D4,V1382,Front strut replacement,suspension,105,lift,1,Wear & scheduled,3,2026-12-11,60,447
+RO-U010499,D4,V1426,Wiper replacement,general,45,general|lift,2,Accident / damage,3,2026-12-11,51,414
+RO-U010500,D4,V1434,Brake disc replacement,brakes,195,lift,2,Accident / damage,3,2026-12-11,50,531
+RO-U010501,D4,V1102,Oil service,general,75,general|lift,1,Wear & scheduled,3,2026-12-11,139,600
+RO-U010502,D4,V1085,Battery replacement,electrical,45,general|lift,2,Accident / damage,3,2026-12-11,125,334
+RO-U010503,D4,V1459,Front brake pads,brakes,135,lift,2,Fleet / management request,3,2026-12-11,104,598
+RO-U010504,D4,V1382,AC gas refill,ac,60,general,3,Breakdown (road call),3,2026-12-11,171,372
+RO-U010505,D4,V1082,Engine tune-up,engine,120,general|lift,3,Breakdown (road call),3,2026-12-11,64,281
+RO-U010506,D4,V0463,Front strut replacement,suspension,165,lift,2,Warranty,3,2026-12-11,101,490
+RO-U010507,D4,V1192,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,163,596
+RO-U010508,D4,V1365,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,88,600
+RO-U010509,D4,V0473,Wiper replacement,general,15,general|lift,2,Fleet / management request,3,2026-12-11,210,544
+RO-U010510,D4,V0034,Engine tune-up,engine,180,general|lift,1,Wear & scheduled,3,2026-12-11,118,600
+RO-U010511,D4,V0052,General inspection,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,91,522
+RO-U010512,D5,V0990,Oil service,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,23,494
+RO-U010513,D5,V0474,Wheel alignment,alignment,45,alignment,2,Accident / damage,3,2026-12-11,106,329
+RO-U010514,D5,V1162,General inspection,general,60,general|lift,1,Wear & scheduled,3,2026-12-11,2,583
+RO-U010515,D5,V0797,Oil service,general,45,general|lift,1,Wear & scheduled,3,2026-12-11,0,509
+RO-U010516,D5,V0527,AC gas refill,ac,45,general,2,Accident / damage,3,2026-12-11,160,371
+RO-U010517,D5,V1177,AC compressor,ac,195,general|lift,2,Accident / damage,3,2026-12-11,7,381
+RO-U010518,D5,V0286,Timing belt replacement,engine,195,lift,3,Breakdown (road call),3,2026-12-11,237,598
+RO-U010519,D5,V0119,Front strut replacement,suspension,120,lift,1,Wear & scheduled,3,2026-12-11,97,600
+RO-U010520,D5,V1162,Front brake pads,brakes,90,lift,1,Wear & scheduled,3,2026-12-11,53,577
+RO-U010521,D5,V1055,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,3,2026-12-11,27,510
+RO-U010522,D5,V1379,Front brake pads,brakes,105,lift,1,Wear & scheduled,3,2026-12-11,5,580
+RO-U010523,D5,V0826,Front strut replacement,suspension,180,lift,1,Wear & scheduled,3,2026-12-11,0,600
+RO-U010524,D5,V0555,Wheel alignment,alignment,105,alignment,1,Wear & scheduled,3,2026-12-11,81,600
+RO-U010525,D5,V1456,Wheel alignment,alignment,105,alignment,1,Wear & scheduled,3,2026-12-11,38,596
+RO-U010526,D5,V0383,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,3,2026-12-11,26,336
+RO-U010527,D5,V1865,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,3,2026-12-11,124,600
+RO-U010528,D5,V0922,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,3,2026-12-11,56,541
+RO-U010529,D5,V0610,Front strut replacement,suspension,210,lift,3,Breakdown (road call),3,2026-12-11,41,426
+RO-U010530,D5,V1726,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,3,2026-12-11,19,304
+RO-U010531,D5,V1743,Wiper replacement,general,30,general|lift,1,Wear & scheduled,3,2026-12-11,45,379
+RO-U010532,D5,V0909,Front strut replacement,suspension,105,lift,3,Breakdown (road call),3,2026-12-11,183,439
+RO-U010533,D5,V1239,Clutch replacement,engine,180,lift,1,Wear & scheduled,3,2026-12-11,8,600
+RO-U010534,D1,V0410,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),4,2026-12-14,18,333
+RO-U010535,D1,V1509,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,4,2026-12-14,53,600
+RO-U010536,D1,V0358,Front brake pads,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,246,600
+RO-U010537,D1,V0907,General inspection,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,107,600
+RO-U010538,D1,V1994,Clutch replacement,engine,315,lift,1,Wear & scheduled,4,2026-12-14,141,600
+RO-U010539,D1,V1214,Oil service,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,36,475
+RO-U010540,D1,V0568,Oil service,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,13,491
+RO-U010541,D1,V0662,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,58,517
+RO-U010542,D1,V0695,AC compressor,ac,165,general|lift,1,Wear & scheduled,4,2026-12-14,58,600
+RO-U010543,D1,V0133,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,4,2026-12-14,178,600
+RO-U010544,D1,V1022,Wiper replacement,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,36,515
+RO-U010545,D1,V0422,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),4,2026-12-14,155,481
+RO-U010546,D1,V0502,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,0,526
+RO-U010547,D1,V0656,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,2,415
+RO-U010548,D1,V1509,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,0,317
+RO-U010549,D1,V1782,General inspection,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,33,391
+RO-U010550,D1,V0991,Front strut replacement,suspension,240,lift,1,Wear & scheduled,4,2026-12-14,80,600
+RO-U010551,D1,V1842,AC gas refill,ac,75,general,1,Wear & scheduled,4,2026-12-14,281,600
+RO-U010552,D1,V0353,Engine tune-up,engine,150,general|lift,2,Accident / damage,4,2026-12-14,17,450
+RO-U010553,D1,V0512,Timing belt replacement,engine,300,lift,1,Wear & scheduled,4,2026-12-14,253,600
+RO-U010554,D1,V0155,Clutch replacement,engine,165,lift,2,Accident / damage,4,2026-12-14,200,546
+RO-U010555,D1,V0324,Engine tune-up,engine,240,general|lift,1,Wear & scheduled,4,2026-12-14,10,600
+RO-U010556,D1,V1809,AC gas refill,ac,60,general,1,Wear & scheduled,4,2026-12-14,263,600
+RO-U010557,D1,V1797,Clutch replacement,engine,360,lift,3,Breakdown (road call),4,2026-12-14,74,600
+RO-U010558,D1,V1108,Clutch replacement,engine,255,lift,1,Wear & scheduled,4,2026-12-14,21,600
+RO-U010559,D1,V0348,Oil service,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,42,379
+RO-U010560,D1,V0176,Front brake pads,brakes,60,lift,2,Accident / damage,4,2026-12-14,251,600
+RO-U010561,D1,V0309,AC gas refill,ac,75,general,1,Wear & scheduled,4,2026-12-14,3,451
+RO-U010562,D1,V1769,Clutch replacement,engine,165,lift,1,Wear & scheduled,4,2026-12-14,153,600
+RO-U010563,D1,V1097,Clutch replacement,engine,210,lift,3,Breakdown (road call),4,2026-12-14,9,381
+RO-U010564,D1,V1708,General inspection,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,94,428
+RO-U010565,D1,V1454,Front brake pads,brakes,75,lift,3,Breakdown (road call),4,2026-12-14,6,312
+RO-U010566,D1,V0742,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,27,384
+RO-U010567,D1,V0042,AC gas refill,ac,75,general,3,Breakdown (road call),4,2026-12-14,35,254
+RO-U010568,D1,V0074,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,204,600
+RO-U010569,D1,V0380,Wheel alignment,alignment,45,alignment,2,Warranty,4,2026-12-14,227,538
+RO-U010570,D1,V1737,Front brake pads,brakes,135,lift,1,Wear & scheduled,4,2026-12-14,23,494
+RO-U010571,D1,V1285,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,4,2026-12-14,7,456
+RO-U010572,D1,V0943,AC gas refill,ac,105,general,3,Breakdown (road call),4,2026-12-14,207,540
+RO-U010573,D1,V0075,Front brake pads,brakes,75,lift,1,Wear & scheduled,4,2026-12-14,60,574
+RO-U010574,D1,V0831,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,4,2026-12-14,28,490
+RO-U010575,D1,V1671,AC compressor,ac,195,general|lift,1,Wear & scheduled,4,2026-12-14,160,600
+RO-U010576,D1,V1312,Timing belt replacement,engine,375,lift,1,Wear & scheduled,4,2026-12-14,10,600
+RO-U010577,D1,V0247,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,4,2026-12-14,5,487
+RO-U010578,D1,V0412,Engine tune-up,engine,255,general|lift,1,Wear & scheduled,4,2026-12-14,59,600
+RO-U010579,D1,V0215,Brake disc replacement,brakes,195,lift,1,Wear & scheduled,4,2026-12-14,219,600
+RO-U010580,D1,V0509,Front brake pads,brakes,105,lift,1,Wear & scheduled,4,2026-12-14,292,600
+RO-U010581,D1,V0249,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,244,600
+RO-U010582,D1,V0416,Front brake pads,brakes,105,lift,3,Breakdown (road call),4,2026-12-14,37,365
+RO-U010583,D1,V1452,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,4,2026-12-14,32,399
+RO-U010584,D1,V0360,Engine tune-up,engine,165,general|lift,3,Breakdown (road call),4,2026-12-14,245,533
+RO-U010585,D1,V0576,Front strut replacement,suspension,120,lift,1,Wear & scheduled,4,2026-12-14,45,600
+RO-U010586,D1,V1995,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,57,523
+RO-U010587,D2,V0970,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,46,427
+RO-U010588,D2,V1318,AC compressor,ac,180,general|lift,2,Accident / damage,4,2026-12-14,103,521
+RO-U010589,D2,V0970,General inspection,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,45,600
+RO-U010590,D2,V1273,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,4,2026-12-14,25,500
+RO-U010591,D2,V0599,AC gas refill,ac,90,general,1,Wear & scheduled,4,2026-12-14,192,600
+RO-U010592,D2,V0106,General inspection,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,29,565
+RO-U010593,D2,V0670,Front brake pads,brakes,105,lift,1,Wear & scheduled,4,2026-12-14,156,600
+RO-U010594,D2,V1675,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,4,2026-12-14,286,600
+RO-U010595,D2,V0050,Front brake pads,brakes,105,lift,3,Breakdown (road call),4,2026-12-14,133,423
+RO-U010596,D2,V1838,Oil service,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,14,483
+RO-U010597,D2,V1064,Front strut replacement,suspension,180,lift,1,Wear & scheduled,4,2026-12-14,60,600
+RO-U010598,D2,V1014,Oil service,general,30,general|lift,2,Accident / damage,4,2026-12-14,122,404
+RO-U010599,D2,V1156,Front strut replacement,suspension,105,lift,1,Wear & scheduled,4,2026-12-14,5,581
+RO-U010600,D2,V0873,Front strut replacement,suspension,105,lift,1,Wear & scheduled,4,2026-12-14,11,438
+RO-U010601,D2,V1151,Front brake pads,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,30,481
+RO-U010602,D2,V0977,Front brake pads,brakes,135,lift,1,Wear & scheduled,4,2026-12-14,218,600
+RO-U010603,D2,V1127,AC gas refill,ac,90,general,1,Wear & scheduled,4,2026-12-14,222,600
+RO-U010604,D2,V0060,Timing belt replacement,engine,195,lift,1,Wear & scheduled,4,2026-12-14,107,599
+RO-U010605,D2,V0491,Timing belt replacement,engine,255,lift,2,Accident / damage,4,2026-12-14,123,571
+RO-U010606,D2,V1911,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,55,374
+RO-U010607,D2,V1758,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,4,2026-12-14,116,600
+RO-U010608,D2,V1264,Clutch replacement,engine,165,lift,3,Breakdown (road call),4,2026-12-14,31,339
+RO-U010609,D2,V1798,Brake disc replacement,brakes,180,lift,2,Fleet / management request,4,2026-12-14,60,599
+RO-U010610,D2,V1349,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,146,439
+RO-U010611,D2,V0387,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,36,409
+RO-U010612,D2,V1508,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,4,2026-12-14,264,600
+RO-U010613,D2,V1733,AC gas refill,ac,45,general,3,Breakdown (road call),4,2026-12-14,29,221
+RO-U010614,D2,V1311,Clutch replacement,engine,435,lift,3,Breakdown (road call),4,2026-12-14,10,600
+RO-U010615,D2,V0902,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,281,600
+RO-U010616,D2,V1941,General inspection,general,90,general|lift,1,Wear & scheduled,4,2026-12-14,146,600
+RO-U010617,D2,V0687,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,19,394
+RO-U010618,D2,V1376,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,100,583
+RO-U010619,D3,V1334,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,4,2026-12-14,254,600
+RO-U010620,D3,V0278,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,4,2026-12-14,47,600
+RO-U010621,D3,V1852,AC gas refill,ac,60,general,1,Wear & scheduled,4,2026-12-14,105,589
+RO-U010622,D3,V1821,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,51,414
+RO-U010623,D3,V1573,Oil service,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,282,600
+RO-U010624,D3,V1511,AC gas refill,ac,60,general,2,Accident / damage,4,2026-12-14,210,498
+RO-U010625,D3,V1639,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,13,598
+RO-U010626,D3,V0091,Battery replacement,electrical,45,general|lift,2,Fleet / management request,4,2026-12-14,55,337
+RO-U010627,D3,V0278,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,217,600
+RO-U010628,D3,V0732,Timing belt replacement,engine,240,lift,1,Wear & scheduled,4,2026-12-14,45,593
+RO-U010629,D3,V1429,AC gas refill,ac,60,general,1,Wear & scheduled,4,2026-12-14,241,600
+RO-U010630,D3,V0303,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),4,2026-12-14,158,422
+RO-U010631,D3,V1374,Front brake pads,brakes,105,lift,1,Wear & scheduled,4,2026-12-14,8,367
+RO-U010632,D3,V0143,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,4,2026-12-14,146,600
+RO-U010633,D3,V1621,Oil service,general,75,general|lift,2,Accident / damage,4,2026-12-14,76,483
+RO-U010634,D3,V1734,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,4,2026-12-14,162,600
+RO-U010635,D3,V1913,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,155,551
+RO-U010636,D3,V1888,Oil service,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,176,600
+RO-U010637,D3,V0301,Front strut replacement,suspension,180,lift,1,Wear & scheduled,4,2026-12-14,259,600
+RO-U010638,D3,V1066,General inspection,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,243,600
+RO-U010639,D3,V0752,Front brake pads,brakes,60,lift,1,Wear & scheduled,4,2026-12-14,218,600
+RO-U010640,D3,V1134,AC gas refill,ac,45,general,1,Wear & scheduled,4,2026-12-14,1,322
+RO-U010641,D3,V0535,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,4,2026-12-14,282,600
+RO-U010642,D3,V0933,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,4,2026-12-14,125,600
+RO-U010643,D3,V0280,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,4,2026-12-14,52,478
+RO-U010644,D3,V0993,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,201,586
+RO-U010645,D3,V0053,Front brake pads,brakes,135,lift,1,Wear & scheduled,4,2026-12-14,100,600
+RO-U010646,D3,V0870,Timing belt replacement,engine,180,lift,3,Breakdown (road call),4,2026-12-14,45,388
+RO-U010647,D3,V1656,Front brake pads,brakes,105,lift,1,Wear & scheduled,4,2026-12-14,3,427
+RO-U010648,D3,V0193,Oil service,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,36,424
+RO-U010649,D3,V0150,Wiper replacement,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,34,522
+RO-U010650,D3,V1335,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,4,2026-12-14,15,600
+RO-U010651,D3,V1518,AC compressor,ac,330,general|lift,1,Wear & scheduled,4,2026-12-14,281,600
+RO-U010652,D3,V0795,Front brake pads,brakes,90,lift,1,Wear & scheduled,4,2026-12-14,34,588
+RO-U010653,D4,V1150,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,4,2026-12-14,161,600
+RO-U010654,D4,V0464,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,25,396
+RO-U010655,D4,V1010,Front strut replacement,suspension,135,lift,1,Wear & scheduled,4,2026-12-14,4,412
+RO-U010656,D4,V1059,Front brake pads,brakes,90,lift,1,Wear & scheduled,4,2026-12-14,45,600
+RO-U010657,D4,V0251,Brake disc replacement,brakes,135,lift,3,Breakdown (road call),4,2026-12-14,282,600
+RO-U010658,D4,V0984,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,4,2026-12-14,52,600
+RO-U010659,D4,V0634,Oil service,general,45,general|lift,2,Fleet / management request,4,2026-12-14,97,443
+RO-U010660,D4,V1617,Wiper replacement,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,97,448
+RO-U010661,D4,V1826,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,4,2026-12-14,180,600
+RO-U010662,D4,V1279,Wiper replacement,general,30,general|lift,1,Wear & scheduled,4,2026-12-14,1,529
+RO-U010663,D4,V0233,Front brake pads,brakes,60,lift,1,Wear & scheduled,4,2026-12-14,210,600
+RO-U010664,D4,V0728,Timing belt replacement,engine,300,lift,1,Wear & scheduled,4,2026-12-14,217,600
+RO-U010665,D4,V0835,Front brake pads,brakes,60,lift,1,Wear & scheduled,4,2026-12-14,168,600
+RO-U010666,D4,V1815,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,4,2026-12-14,35,501
+RO-U010667,D4,V0875,AC gas refill,ac,90,general,3,Breakdown (road call),4,2026-12-14,14,276
+RO-U010668,D4,V1316,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,86,600
+RO-U010669,D4,V1274,Battery replacement,electrical,30,general|lift,2,Recall,4,2026-12-14,126,323
+RO-U010670,D4,V0598,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,4,2026-12-14,120,420
+RO-U010671,D4,V0703,General inspection,general,75,general|lift,1,Wear & scheduled,4,2026-12-14,53,571
+RO-U010672,D4,V1320,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,4,2026-12-14,120,600
+RO-U010673,D4,V0703,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,14,426
+RO-U010674,D4,V0189,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,4,2026-12-14,25,452
+RO-U010675,D4,V1666,Front brake pads,brakes,75,lift,3,Breakdown (road call),4,2026-12-14,4,243
+RO-U010676,D5,V0601,AC gas refill,ac,60,general,3,Breakdown (road call),4,2026-12-14,34,296
+RO-U010677,D5,V0821,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,4,2026-12-14,56,533
+RO-U010678,D5,V0601,Front brake pads,brakes,120,lift,1,Wear & scheduled,4,2026-12-14,200,600
+RO-U010679,D5,V1934,Battery replacement,electrical,45,general|lift,2,Accident / damage,4,2026-12-14,4,386
+RO-U010680,D5,V0039,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,4,2026-12-14,166,600
+RO-U010681,D5,V1830,Timing belt replacement,engine,165,lift,3,Breakdown (road call),4,2026-12-14,254,600
+RO-U010682,D5,V1296,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,265,600
+RO-U010683,D5,V0156,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,4,2026-12-14,3,560
+RO-U010684,D5,V0299,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,4,2026-12-14,9,339
+RO-U010685,D5,V1121,Oil service,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,236,600
+RO-U010686,D5,V0750,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,4,2026-12-14,42,514
+RO-U010687,D5,V0204,Front brake pads,brakes,90,lift,2,Recall,4,2026-12-14,149,491
+RO-U010688,D5,V1372,Front brake pads,brakes,60,lift,2,Fleet / management request,4,2026-12-14,136,414
+RO-U010689,D5,V1882,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),4,2026-12-14,277,476
+RO-U010690,D5,V1992,Wiper replacement,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,28,349
+RO-U010691,D5,V0613,AC gas refill,ac,45,general,2,Fleet / management request,4,2026-12-14,294,600
+RO-U010692,D5,V0639,General inspection,general,45,general|lift,1,Wear & scheduled,4,2026-12-14,45,509
+RO-U010693,D5,V1692,AC gas refill,ac,45,general,1,Wear & scheduled,4,2026-12-14,260,600
+RO-U010694,D5,V1626,General inspection,general,60,general|lift,1,Wear & scheduled,4,2026-12-14,22,431
+RO-U010695,D5,V1626,Battery replacement,electrical,45,general|lift,2,Accident / damage,4,2026-12-14,16,416
+RO-U010696,D5,V0003,General inspection,general,105,general|lift,2,Accident / damage,4,2026-12-14,2,464
+RO-U010697,D5,V1654,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,4,2026-12-14,128,536
+RO-U010698,D5,V0959,Wiper replacement,general,15,general|lift,1,Wear & scheduled,4,2026-12-14,7,416
+RO-U010699,D1,V0289,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),5,2026-12-15,219,501
+RO-U010700,D1,V0273,Oil service,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,34,364
+RO-U010701,D1,V1553,General inspection,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,178,521
+RO-U010702,D1,V1951,Engine tune-up,engine,120,general|lift,3,Breakdown (road call),5,2026-12-15,185,513
+RO-U010703,D1,V0834,AC gas refill,ac,45,general,1,Wear & scheduled,5,2026-12-15,34,473
+RO-U010704,D1,V1842,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,5,2026-12-15,51,456
+RO-U010705,D1,V0191,Front brake pads,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,4,505
+RO-U010706,D1,V0393,Front brake pads,brakes,60,lift,2,Accident / damage,5,2026-12-15,54,374
+RO-U010707,D1,V0547,Front strut replacement,suspension,105,lift,3,Breakdown (road call),5,2026-12-15,68,406
+RO-U010708,D1,V1779,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,5,2026-12-15,28,600
+RO-U010709,D1,V0287,Engine tune-up,engine,105,general|lift,2,Accident / damage,5,2026-12-15,28,437
+RO-U010710,D1,V0078,Front brake pads,brakes,135,lift,1,Wear & scheduled,5,2026-12-15,26,405
+RO-U010711,D1,V1227,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,5,2026-12-15,37,560
+RO-U010712,D1,V0680,Timing belt replacement,engine,225,lift,1,Wear & scheduled,5,2026-12-15,103,600
+RO-U010713,D1,V0231,Front strut replacement,suspension,150,lift,3,Breakdown (road call),5,2026-12-15,151,423
+RO-U010714,D1,V0197,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,222,578
+RO-U010715,D1,V0228,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,5,2026-12-15,22,600
+RO-U010716,D1,V0577,Timing belt replacement,engine,285,lift,1,Wear & scheduled,5,2026-12-15,188,600
+RO-U010717,D1,V1975,Engine tune-up,engine,225,general|lift,1,Wear & scheduled,5,2026-12-15,250,600
+RO-U010718,D1,V0042,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,5,2026-12-15,4,444
+RO-U010719,D1,V0490,Front brake pads,brakes,120,lift,1,Wear & scheduled,5,2026-12-15,32,456
+RO-U010720,D1,V0078,Engine tune-up,engine,210,general|lift,1,Wear & scheduled,5,2026-12-15,116,600
+RO-U010721,D1,V0087,Front brake pads,brakes,60,lift,1,Wear & scheduled,5,2026-12-15,30,352
+RO-U010722,D1,V1740,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,53,449
+RO-U010723,D1,V1696,Timing belt replacement,engine,210,lift,1,Wear & scheduled,5,2026-12-15,2,600
+RO-U010724,D1,V0432,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,5,2026-12-15,28,600
+RO-U010725,D1,V1952,Wiper replacement,general,15,general|lift,2,Accident / damage,5,2026-12-15,295,522
+RO-U010726,D1,V1873,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,69,600
+RO-U010727,D1,V0899,AC gas refill,ac,75,general,1,Wear & scheduled,5,2026-12-15,299,600
+RO-U010728,D1,V0155,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,5,2026-12-15,21,372
+RO-U010729,D1,V1527,Front brake pads,brakes,90,lift,2,Accident / damage,5,2026-12-15,45,420
+RO-U010730,D1,V1228,Engine tune-up,engine,210,general|lift,2,Accident / damage,5,2026-12-15,87,559
+RO-U010731,D1,V1965,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,5,2026-12-15,290,600
+RO-U010732,D1,V1398,Front brake pads,brakes,75,lift,1,Wear & scheduled,5,2026-12-15,247,600
+RO-U010733,D1,V1345,General inspection,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,41,578
+RO-U010734,D1,V0860,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,0,485
+RO-U010735,D1,V1701,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,5,2026-12-15,28,459
+RO-U010736,D1,V1474,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,99,407
+RO-U010737,D1,V0815,General inspection,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,28,392
+RO-U010738,D1,V0295,AC gas refill,ac,45,general,2,Accident / damage,5,2026-12-15,60,447
+RO-U010739,D1,V1080,Oil service,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,166,600
+RO-U010740,D1,V0656,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,182,600
+RO-U010741,D1,V0900,Front strut replacement,suspension,120,lift,2,Accident / damage,5,2026-12-15,193,600
+RO-U010742,D1,V1918,General inspection,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,147,600
+RO-U010743,D1,V1873,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,26,408
+RO-U010744,D1,V0087,Wiper replacement,general,15,general|lift,1,Wear & scheduled,5,2026-12-15,4,445
+RO-U010745,D1,V0899,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,28,530
+RO-U010746,D1,V1597,Front brake pads,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,96,470
+RO-U010747,D1,V1148,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,212,564
+RO-U010748,D1,V0762,AC gas refill,ac,45,general,3,Breakdown (road call),5,2026-12-15,138,307
+RO-U010749,D1,V0350,Battery replacement,electrical,30,general|lift,2,Accident / damage,5,2026-12-15,32,322
+RO-U010750,D1,V0914,General inspection,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,51,531
+RO-U010751,D2,V1498,AC gas refill,ac,60,general,3,Breakdown (road call),5,2026-12-15,22,242
+RO-U010752,D2,V1399,Front brake pads,brakes,135,lift,1,Wear & scheduled,5,2026-12-15,174,565
+RO-U010753,D2,V1363,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,177,600
+RO-U010754,D2,V0140,Wiper replacement,general,15,general|lift,1,Wear & scheduled,5,2026-12-15,60,426
+RO-U010755,D2,V1561,AC gas refill,ac,60,general,1,Wear & scheduled,5,2026-12-15,129,600
+RO-U010756,D2,V1890,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,19,525
+RO-U010757,D2,V0376,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,5,2026-12-15,80,600
+RO-U010758,D2,V0017,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,5,2026-12-15,99,440
+RO-U010759,D2,V1513,Brake disc replacement,brakes,120,lift,3,Breakdown (road call),5,2026-12-15,61,317
+RO-U010760,D2,V1466,General inspection,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,57,384
+RO-U010761,D2,V1943,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,19,393
+RO-U010762,D2,V0384,Front strut replacement,suspension,195,lift,1,Wear & scheduled,5,2026-12-15,94,600
+RO-U010763,D2,V0059,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,5,2026-12-15,53,600
+RO-U010764,D2,V1326,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,5,2026-12-15,22,435
+RO-U010765,D2,V1070,AC gas refill,ac,45,general,2,Accident / damage,5,2026-12-15,12,328
+RO-U010766,D2,V1504,AC compressor,ac,210,general|lift,1,Wear & scheduled,5,2026-12-15,10,592
+RO-U010767,D2,V0171,AC gas refill,ac,45,general,2,Recall,5,2026-12-15,160,540
+RO-U010768,D2,V1786,Alternator replacement,electrical,195,general|lift,1,Wear & scheduled,5,2026-12-15,37,600
+RO-U010769,D2,V0443,Front brake pads,brakes,60,lift,1,Wear & scheduled,5,2026-12-15,229,600
+RO-U010770,D2,V0153,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,3,408
+RO-U010771,D2,V1340,Timing belt replacement,engine,225,lift,1,Wear & scheduled,5,2026-12-15,258,600
+RO-U010772,D2,V0623,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,5,2026-12-15,266,600
+RO-U010773,D2,V1291,Front brake pads,brakes,135,lift,3,Breakdown (road call),5,2026-12-15,60,362
+RO-U010774,D2,V1798,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,50,563
+RO-U010775,D2,V0714,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,5,2026-12-15,7,546
+RO-U010776,D2,V1729,Front brake pads,brakes,90,lift,3,Breakdown (road call),5,2026-12-15,43,321
+RO-U010777,D2,V0024,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,16,395
+RO-U010778,D2,V1363,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,5,2026-12-15,278,600
+RO-U010779,D2,V1802,Clutch replacement,engine,225,lift,1,Wear & scheduled,5,2026-12-15,36,545
+RO-U010780,D2,V1151,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,5,2026-12-15,32,600
+RO-U010781,D2,V1327,General inspection,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,54,499
+RO-U010782,D2,V1351,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,17,424
+RO-U010783,D2,V1064,Oil service,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,54,327
+RO-U010784,D2,V0657,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,43,503
+RO-U010785,D2,V0105,Front brake pads,brakes,90,lift,3,Breakdown (road call),5,2026-12-15,11,307
+RO-U010786,D3,V1628,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,263,600
+RO-U010787,D3,V1573,AC gas refill,ac,60,general,1,Wear & scheduled,5,2026-12-15,60,600
+RO-U010788,D3,V0202,Front strut replacement,suspension,105,lift,1,Wear & scheduled,5,2026-12-15,13,600
+RO-U010789,D3,V1005,AC gas refill,ac,75,general,1,Wear & scheduled,5,2026-12-15,48,563
+RO-U010790,D3,V0152,Battery replacement,electrical,30,general|lift,3,Breakdown (road call),5,2026-12-15,4,190
+RO-U010791,D3,V0146,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,5,2026-12-15,290,600
+RO-U010792,D3,V0933,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,87,464
+RO-U010793,D3,V1795,General inspection,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,18,574
+RO-U010794,D3,V0202,Front brake pads,brakes,105,lift,2,Accident / damage,5,2026-12-15,232,598
+RO-U010795,D3,V1810,AC compressor,ac,300,general|lift,1,Wear & scheduled,5,2026-12-15,35,600
+RO-U010796,D3,V0193,AC gas refill,ac,60,general,3,Breakdown (road call),5,2026-12-15,29,254
+RO-U010797,D3,V1612,Engine tune-up,engine,255,general|lift,1,Wear & scheduled,5,2026-12-15,82,600
+RO-U010798,D3,V0729,Front brake pads,brakes,75,lift,3,Breakdown (road call),5,2026-12-15,122,369
+RO-U010799,D3,V1074,Front brake pads,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,226,600
+RO-U010800,D3,V0479,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,5,2026-12-15,46,493
+RO-U010801,D3,V0706,Front brake pads,brakes,90,lift,2,Accident / damage,5,2026-12-15,89,510
+RO-U010802,D3,V1249,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,21,566
+RO-U010803,D3,V1907,Front brake pads,brakes,120,lift,1,Wear & scheduled,5,2026-12-15,48,600
+RO-U010804,D3,V1956,Front brake pads,brakes,120,lift,1,Wear & scheduled,5,2026-12-15,48,542
+RO-U010805,D3,V1532,Timing belt replacement,engine,150,lift,1,Wear & scheduled,5,2026-12-15,39,600
+RO-U010806,D3,V1270,Brake disc replacement,brakes,180,lift,1,Wear & scheduled,5,2026-12-15,25,572
+RO-U010807,D3,V1611,Battery replacement,electrical,45,general|lift,2,Recall,5,2026-12-15,11,254
+RO-U010808,D3,V0033,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,5,2026-12-15,92,600
+RO-U010809,D3,V1494,Clutch replacement,engine,270,lift,3,Breakdown (road call),5,2026-12-15,220,600
+RO-U010810,D3,V1633,Front strut replacement,suspension,180,lift,1,Wear & scheduled,5,2026-12-15,42,600
+RO-U010811,D3,V0406,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,52,469
+RO-U010812,D3,V0415,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,3,350
+RO-U010813,D3,V0021,Front strut replacement,suspension,180,lift,1,Wear & scheduled,5,2026-12-15,63,547
+RO-U010814,D3,V0068,Engine tune-up,engine,270,general|lift,1,Wear & scheduled,5,2026-12-15,7,600
+RO-U010815,D3,V0143,Front strut replacement,suspension,165,lift,1,Wear & scheduled,5,2026-12-15,212,600
+RO-U010816,D3,V1272,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,37,484
+RO-U010817,D3,V0070,Oil service,general,45,general|lift,2,Accident / damage,5,2026-12-15,23,251
+RO-U010818,D3,V1112,Timing belt replacement,engine,225,lift,3,Breakdown (road call),5,2026-12-15,161,600
+RO-U010819,D3,V0901,Brake disc replacement,brakes,165,lift,1,Wear & scheduled,5,2026-12-15,128,600
+RO-U010820,D3,V0807,Clutch replacement,engine,195,lift,1,Wear & scheduled,5,2026-12-15,104,600
+RO-U010821,D4,V0049,Clutch replacement,engine,165,lift,1,Wear & scheduled,5,2026-12-15,292,600
+RO-U010822,D4,V0904,AC compressor,ac,225,general|lift,1,Wear & scheduled,5,2026-12-15,45,600
+RO-U010823,D4,V0615,Wiper replacement,general,15,general|lift,1,Wear & scheduled,5,2026-12-15,295,600
+RO-U010824,D4,V1007,Front brake pads,brakes,105,lift,1,Wear & scheduled,5,2026-12-15,45,513
+RO-U010825,D4,V0049,Brake disc replacement,brakes,210,lift,1,Wear & scheduled,5,2026-12-15,97,600
+RO-U010826,D4,V1274,Front brake pads,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,245,600
+RO-U010827,D4,V1929,Clutch replacement,engine,270,lift,1,Wear & scheduled,5,2026-12-15,226,600
+RO-U010828,D4,V1131,Front brake pads,brakes,90,lift,1,Wear & scheduled,5,2026-12-15,25,429
+RO-U010829,D4,V1192,Front brake pads,brakes,105,lift,2,Accident / damage,5,2026-12-15,28,350
+RO-U010830,D4,V0835,Front strut replacement,suspension,210,lift,1,Wear & scheduled,5,2026-12-15,8,580
+RO-U010831,D4,V1453,Front brake pads,brakes,75,lift,3,Breakdown (road call),5,2026-12-15,137,448
+RO-U010832,D4,V1745,AC gas refill,ac,75,general,1,Wear & scheduled,5,2026-12-15,13,392
+RO-U010833,D4,V1939,Front brake pads,brakes,75,lift,3,Breakdown (road call),5,2026-12-15,129,414
+RO-U010834,D4,V1150,AC gas refill,ac,60,general,1,Wear & scheduled,5,2026-12-15,131,600
+RO-U010835,D4,V0793,Front brake pads,brakes,75,lift,1,Wear & scheduled,5,2026-12-15,103,600
+RO-U010836,D4,V0745,Oil service,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,49,376
+RO-U010837,D4,V0994,Oil service,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,42,534
+RO-U010838,D4,V0251,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,5,2026-12-15,50,476
+RO-U010839,D4,V0107,Front brake pads,brakes,135,lift,1,Wear & scheduled,5,2026-12-15,47,600
+RO-U010840,D4,V1906,Battery replacement,electrical,60,general|lift,2,Accident / damage,5,2026-12-15,50,424
+RO-U010841,D4,V0569,Front brake pads,brakes,75,lift,1,Wear & scheduled,5,2026-12-15,92,506
+RO-U010842,D4,V0127,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,16,465
+RO-U010843,D4,V1082,Front strut replacement,suspension,135,lift,1,Wear & scheduled,5,2026-12-15,46,527
+RO-U010844,D4,V0008,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,5,2026-12-15,34,556
+RO-U010845,D4,V1697,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,5,2026-12-15,10,525
+RO-U010846,D5,V0167,Engine tune-up,engine,120,general|lift,2,Warranty,5,2026-12-15,14,387
+RO-U010847,D5,V0679,AC gas refill,ac,45,general,1,Wear & scheduled,5,2026-12-15,293,579
+RO-U010848,D5,V0976,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,5,513
+RO-U010849,D5,V1711,Oil service,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,9,574
+RO-U010850,D5,V0555,Alternator replacement,electrical,120,general|lift,3,Breakdown (road call),5,2026-12-15,218,450
+RO-U010851,D5,V1339,Front strut replacement,suspension,270,lift,1,Wear & scheduled,5,2026-12-15,12,567
+RO-U010852,D5,V1686,Wiper replacement,general,30,general|lift,1,Wear & scheduled,5,2026-12-15,16,319
+RO-U010853,D5,V1258,Engine tune-up,engine,225,general|lift,1,Wear & scheduled,5,2026-12-15,169,600
+RO-U010854,D5,V1626,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,5,2026-12-15,153,600
+RO-U010855,D5,V0003,Front brake pads,brakes,75,lift,2,Accident / damage,5,2026-12-15,54,360
+RO-U010856,D5,V1992,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,5,2026-12-15,180,600
+RO-U010857,D5,V1346,General inspection,general,75,general|lift,1,Wear & scheduled,5,2026-12-15,37,362
+RO-U010858,D5,V0018,General inspection,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,260,600
+RO-U010859,D5,V0778,Brake disc replacement,brakes,90,lift,2,Accident / damage,5,2026-12-15,153,393
+RO-U010860,D5,V1488,Front strut replacement,suspension,195,lift,3,Breakdown (road call),5,2026-12-15,3,379
+RO-U010861,D5,V1024,Oil service,general,45,general|lift,1,Wear & scheduled,5,2026-12-15,193,506
+RO-U010862,D5,V1814,General inspection,general,60,general|lift,1,Wear & scheduled,5,2026-12-15,38,525
+RO-U010863,D5,V0397,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,5,2026-12-15,45,600
+RO-U010864,D5,V1672,AC gas refill,ac,45,general,1,Wear & scheduled,5,2026-12-15,44,401
+RO-U010865,D5,V0942,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,5,2026-12-15,240,600
+RO-U010866,D5,V1379,AC compressor,ac,240,general|lift,1,Wear & scheduled,5,2026-12-15,0,577
+RO-U010867,D5,V1787,General inspection,general,105,general|lift,2,Accident / damage,5,2026-12-15,206,600
+RO-U010868,D1,V0502,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,6,2026-12-16,12,600
+RO-U010869,D1,V1903,Clutch replacement,engine,345,lift,1,Wear & scheduled,6,2026-12-16,263,600
+RO-U010870,D1,V0646,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,210,600
+RO-U010871,D1,V1471,General inspection,general,90,general|lift,1,Wear & scheduled,6,2026-12-16,97,600
+RO-U010872,D1,V1217,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,6,2026-12-16,43,462
+RO-U010873,D1,V1823,Alternator replacement,electrical,165,general|lift,2,Recall,6,2026-12-16,38,466
+RO-U010874,D1,V1670,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,6,2026-12-16,141,600
+RO-U010875,D1,V1414,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,46,373
+RO-U010876,D1,V0472,Front strut replacement,suspension,150,lift,3,Breakdown (road call),6,2026-12-16,209,558
+RO-U010877,D1,V0087,Clutch replacement,engine,225,lift,2,Accident / damage,6,2026-12-16,56,600
+RO-U010878,D1,V0671,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,151,503
+RO-U010879,D1,V1689,Brake disc replacement,brakes,165,lift,3,Breakdown (road call),6,2026-12-16,1,309
+RO-U010880,D1,V0553,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,6,2026-12-16,58,570
+RO-U010881,D1,V0010,Front brake pads,brakes,75,lift,2,Accident / damage,6,2026-12-16,132,400
+RO-U010882,D1,V0027,Timing belt replacement,engine,315,lift,1,Wear & scheduled,6,2026-12-16,185,600
+RO-U010883,D1,V0096,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,244,600
+RO-U010884,D1,V0864,Clutch replacement,engine,240,lift,3,Breakdown (road call),6,2026-12-16,180,548
+RO-U010885,D1,V0240,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,6,2026-12-16,51,600
+RO-U010886,D1,V0459,AC gas refill,ac,45,general,1,Wear & scheduled,6,2026-12-16,5,547
+RO-U010887,D1,V0320,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,6,2026-12-16,118,600
+RO-U010888,D1,V1038,Front brake pads,brakes,105,lift,3,Breakdown (road call),6,2026-12-16,16,234
+RO-U010889,D1,V1123,Front strut replacement,suspension,225,lift,1,Wear & scheduled,6,2026-12-16,202,600
+RO-U010890,D1,V1603,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,107,600
+RO-U010891,D1,V0381,Timing belt replacement,engine,195,lift,2,Accident / damage,6,2026-12-16,13,561
+RO-U010892,D1,V1951,General inspection,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,11,426
+RO-U010893,D1,V1414,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,291,600
+RO-U010894,D1,V0864,Wiper replacement,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,13,544
+RO-U010895,D1,V1315,Timing belt replacement,engine,270,lift,3,Breakdown (road call),6,2026-12-16,18,444
+RO-U010896,D1,V1196,AC gas refill,ac,60,general,3,Breakdown (road call),6,2026-12-16,206,388
+RO-U010897,D1,V1538,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,41,560
+RO-U010898,D1,V1452,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,50,444
+RO-U010899,D1,V0991,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,17,459
+RO-U010900,D1,V1704,Oil service,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,0,477
+RO-U010901,D1,V1421,Front brake pads,brakes,120,lift,1,Wear & scheduled,6,2026-12-16,189,600
+RO-U010902,D1,V0767,AC gas refill,ac,60,general,3,Breakdown (road call),6,2026-12-16,107,265
+RO-U010903,D1,V1581,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,6,2026-12-16,32,386
+RO-U010904,D1,V1874,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,6,2026-12-16,55,600
+RO-U010905,D1,V1049,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,43,362
+RO-U010906,D1,V1567,AC gas refill,ac,45,general,2,Accident / damage,6,2026-12-16,29,365
+RO-U010907,D1,V0899,General inspection,general,90,general|lift,1,Wear & scheduled,6,2026-12-16,41,600
+RO-U010908,D1,V1635,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,181,600
+RO-U010909,D1,V0579,Oil service,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,38,446
+RO-U010910,D1,V0960,Engine tune-up,engine,120,general|lift,3,Breakdown (road call),6,2026-12-16,2,330
+RO-U010911,D1,V0643,Engine tune-up,engine,165,general|lift,3,Breakdown (road call),6,2026-12-16,48,343
+RO-U010912,D1,V1505,General inspection,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,197,577
+RO-U010913,D1,V0355,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,6,2026-12-16,254,600
+RO-U010914,D1,V0530,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,6,2026-12-16,14,435
+RO-U010915,D1,V1588,Front brake pads,brakes,60,lift,3,Breakdown (road call),6,2026-12-16,22,301
+RO-U010916,D1,V0316,General inspection,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,70,362
+RO-U010917,D1,V1240,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,155,534
+RO-U010918,D1,V0031,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,6,2026-12-16,21,600
+RO-U010919,D1,V1742,Oil service,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,255,600
+RO-U010920,D1,V1953,Clutch replacement,engine,435,lift,1,Wear & scheduled,6,2026-12-16,171,600
+RO-U010921,D1,V1933,AC gas refill,ac,60,general,1,Wear & scheduled,6,2026-12-16,53,445
+RO-U010922,D1,V0102,Timing belt replacement,engine,165,lift,2,Fleet / management request,6,2026-12-16,134,463
+RO-U010923,D1,V0866,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,197,519
+RO-U010924,D2,V0384,Front brake pads,brakes,105,lift,1,Wear & scheduled,6,2026-12-16,35,459
+RO-U010925,D2,V0376,Engine tune-up,engine,225,general|lift,1,Wear & scheduled,6,2026-12-16,146,600
+RO-U010926,D2,V0040,Brake disc replacement,brakes,150,lift,2,Accident / damage,6,2026-12-16,36,452
+RO-U010927,D2,V0769,Front brake pads,brakes,105,lift,1,Wear & scheduled,6,2026-12-16,41,434
+RO-U010928,D2,V0508,Clutch replacement,engine,210,lift,1,Wear & scheduled,6,2026-12-16,29,600
+RO-U010929,D2,V1542,AC gas refill,ac,105,general,3,Breakdown (road call),6,2026-12-16,170,380
+RO-U010930,D2,V1771,Front brake pads,brakes,165,lift,1,Wear & scheduled,6,2026-12-16,68,534
+RO-U010931,D2,V1838,General inspection,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,179,511
+RO-U010932,D2,V0970,Front brake pads,brakes,75,lift,1,Wear & scheduled,6,2026-12-16,30,497
+RO-U010933,D2,V1727,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,6,2026-12-16,27,600
+RO-U010934,D2,V0769,AC gas refill,ac,60,general,1,Wear & scheduled,6,2026-12-16,147,472
+RO-U010935,D2,V0830,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,44,472
+RO-U010936,D2,V1896,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),6,2026-12-16,270,483
+RO-U010937,D2,V0812,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,6,2026-12-16,49,600
+RO-U010938,D2,V1326,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,6,2026-12-16,60,600
+RO-U010939,D2,V0812,Front strut replacement,suspension,120,lift,3,Breakdown (road call),6,2026-12-16,29,319
+RO-U010940,D2,V1911,Clutch replacement,engine,165,lift,1,Wear & scheduled,6,2026-12-16,32,459
+RO-U010941,D2,V0529,AC gas refill,ac,45,general,3,Breakdown (road call),6,2026-12-16,53,298
+RO-U010942,D2,V0852,Engine tune-up,engine,270,general|lift,1,Wear & scheduled,6,2026-12-16,36,600
+RO-U010943,D2,V0819,Front strut replacement,suspension,240,lift,1,Wear & scheduled,6,2026-12-16,55,600
+RO-U010944,D2,V1729,Front brake pads,brakes,60,lift,1,Wear & scheduled,6,2026-12-16,13,485
+RO-U010945,D2,V0219,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,25,369
+RO-U010946,D2,V0296,General inspection,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,33,532
+RO-U010947,D2,V0669,Oil service,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,49,600
+RO-U010948,D2,V1982,Battery replacement,electrical,30,general|lift,3,Breakdown (road call),6,2026-12-16,60,246
+RO-U010949,D2,V1218,Front strut replacement,suspension,135,lift,1,Wear & scheduled,6,2026-12-16,272,600
+RO-U010950,D2,V0924,Wiper replacement,general,15,general|lift,1,Wear & scheduled,6,2026-12-16,127,423
+RO-U010951,D2,V0939,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,48,540
+RO-U010952,D2,V1396,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,107,600
+RO-U010953,D2,V0874,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,72,600
+RO-U010954,D2,V1327,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,6,2026-12-16,43,600
+RO-U010955,D2,V1096,Front strut replacement,suspension,120,lift,3,Breakdown (road call),6,2026-12-16,40,320
+RO-U010956,D2,V1073,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,19,472
+RO-U010957,D2,V0822,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,25,600
+RO-U010958,D2,V1521,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,6,2026-12-16,170,600
+RO-U010959,D2,V0891,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),6,2026-12-16,23,292
+RO-U010960,D3,V0744,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,0,581
+RO-U010961,D3,V0877,Wheel alignment,alignment,45,alignment,2,Accident / damage,6,2026-12-16,37,409
+RO-U010962,D3,V0608,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,6,2026-12-16,183,600
+RO-U010963,D3,V1071,General inspection,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,53,513
+RO-U010964,D3,V0394,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,103,600
+RO-U010965,D3,V0995,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,253,600
+RO-U010966,D3,V1354,General inspection,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,151,528
+RO-U010967,D3,V0765,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,6,2026-12-16,12,360
+RO-U010968,D3,V0608,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,5,551
+RO-U010969,D3,V0030,Front brake pads,brakes,75,lift,1,Wear & scheduled,6,2026-12-16,16,529
+RO-U010970,D3,V0101,Front brake pads,brakes,60,lift,1,Wear & scheduled,6,2026-12-16,59,600
+RO-U010971,D3,V1137,Battery replacement,electrical,45,general|lift,2,Accident / damage,6,2026-12-16,4,301
+RO-U010972,D3,V0858,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,6,2026-12-16,38,587
+RO-U010973,D3,V1234,Battery replacement,electrical,45,general|lift,2,Accident / damage,6,2026-12-16,280,492
+RO-U010974,D3,V1493,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,35,542
+RO-U010975,D3,V1956,Wheel alignment,alignment,60,alignment,2,Accident / damage,6,2026-12-16,15,352
+RO-U010976,D3,V0394,AC gas refill,ac,90,general,3,Breakdown (road call),6,2026-12-16,20,206
+RO-U010977,D3,V1265,General inspection,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,4,307
+RO-U010978,D3,V1562,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,61,503
+RO-U010979,D3,V0314,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,171,450
+RO-U010980,D3,V0964,Oil service,general,45,general|lift,2,Accident / damage,6,2026-12-16,3,321
+RO-U010981,D3,V0291,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,17,523
+RO-U010982,D3,V1409,AC compressor,ac,180,general|lift,1,Wear & scheduled,6,2026-12-16,84,506
+RO-U010983,D3,V1834,Oil service,general,45,general|lift,2,Fleet / management request,6,2026-12-16,44,437
+RO-U010984,D3,V0470,General inspection,general,75,general|lift,2,Accident / damage,6,2026-12-16,32,430
+RO-U010985,D3,V1530,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,187,534
+RO-U010986,D3,V1856,Front brake pads,brakes,105,lift,2,Accident / damage,6,2026-12-16,259,597
+RO-U010987,D3,V1455,Brake disc replacement,brakes,180,lift,1,Wear & scheduled,6,2026-12-16,60,574
+RO-U010988,D3,V0297,General inspection,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,43,421
+RO-U010989,D3,V0374,Front strut replacement,suspension,135,lift,3,Breakdown (road call),6,2026-12-16,161,390
+RO-U010990,D3,V1260,Timing belt replacement,engine,210,lift,2,Accident / damage,6,2026-12-16,131,594
+RO-U010991,D3,V1219,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),6,2026-12-16,3,252
+RO-U010992,D3,V1880,Timing belt replacement,engine,210,lift,1,Wear & scheduled,6,2026-12-16,223,600
+RO-U010993,D3,V1956,Timing belt replacement,engine,150,lift,1,Wear & scheduled,6,2026-12-16,28,550
+RO-U010994,D4,V0086,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,285,600
+RO-U010995,D4,V0564,General inspection,general,90,general|lift,1,Wear & scheduled,6,2026-12-16,28,475
+RO-U010996,D4,V0386,Front brake pads,brakes,90,lift,2,Accident / damage,6,2026-12-16,152,587
+RO-U010997,D4,V1510,Front brake pads,brakes,75,lift,3,Breakdown (road call),6,2026-12-16,46,259
+RO-U010998,D4,V1535,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,6,2026-12-16,110,505
+RO-U010999,D4,V0034,AC compressor,ac,120,general|lift,3,Breakdown (road call),6,2026-12-16,259,571
+RO-U011000,D4,V1150,Front brake pads,brakes,75,lift,1,Wear & scheduled,6,2026-12-16,26,600
+RO-U011001,D4,V0377,Front strut replacement,suspension,135,lift,1,Wear & scheduled,6,2026-12-16,23,489
+RO-U011002,D4,V1478,Clutch replacement,engine,270,lift,1,Wear & scheduled,6,2026-12-16,46,600
+RO-U011003,D4,V1486,Oil service,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,166,600
+RO-U011004,D4,V0994,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,6,2026-12-16,39,513
+RO-U011005,D4,V1147,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,102,600
+RO-U011006,D4,V0647,Oil service,general,45,general|lift,2,Accident / damage,6,2026-12-16,50,288
+RO-U011007,D4,V1362,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,6,2026-12-16,170,504
+RO-U011008,D4,V0200,Alternator replacement,electrical,135,general|lift,1,Wear & scheduled,6,2026-12-16,109,512
+RO-U011009,D4,V0025,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,6,2026-12-16,44,424
+RO-U011010,D4,V0242,Front brake pads,brakes,75,lift,1,Wear & scheduled,6,2026-12-16,58,562
+RO-U011011,D4,V0377,General inspection,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,210,600
+RO-U011012,D4,V1337,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,240,600
+RO-U011013,D4,V1362,AC gas refill,ac,60,general,2,Accident / damage,6,2026-12-16,73,302
+RO-U011014,D4,V0835,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,56,600
+RO-U011015,D4,V1131,AC gas refill,ac,45,general,3,Breakdown (road call),6,2026-12-16,33,257
+RO-U011016,D4,V0025,AC compressor,ac,225,general|lift,1,Wear & scheduled,6,2026-12-16,102,600
+RO-U011017,D4,V0333,Alternator replacement,electrical,105,general|lift,3,Breakdown (road call),6,2026-12-16,14,348
+RO-U011018,D5,V1748,Oil service,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,52,446
+RO-U011019,D5,V1031,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,6,2026-12-16,103,440
+RO-U011020,D5,V0037,Front brake pads,brakes,75,lift,1,Wear & scheduled,6,2026-12-16,0,430
+RO-U011021,D5,V1989,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,6,2026-12-16,43,486
+RO-U011022,D5,V1182,Alternator replacement,electrical,150,general|lift,1,Wear & scheduled,6,2026-12-16,149,600
+RO-U011023,D5,V0156,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,70,425
+RO-U011024,D5,V1203,Alternator replacement,electrical,105,general|lift,1,Wear & scheduled,6,2026-12-16,206,558
+RO-U011025,D5,V0903,Oil service,general,60,general|lift,1,Wear & scheduled,6,2026-12-16,159,578
+RO-U011026,D5,V1963,Front brake pads,brakes,90,lift,1,Wear & scheduled,6,2026-12-16,28,455
+RO-U011027,D5,V1523,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,6,2026-12-16,222,600
+RO-U011028,D5,V1785,Front brake pads,brakes,75,lift,3,Breakdown (road call),6,2026-12-16,250,517
+RO-U011029,D5,V1182,General inspection,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,105,600
+RO-U011030,D5,V1244,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,6,2026-12-16,75,461
+RO-U011031,D5,V0489,Engine tune-up,engine,180,general|lift,1,Wear & scheduled,6,2026-12-16,285,600
+RO-U011032,D5,V0922,Wheel alignment,alignment,75,alignment,2,Accident / damage,6,2026-12-16,42,274
+RO-U011033,D5,V1035,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,6,2026-12-16,101,600
+RO-U011034,D5,V1843,Front strut replacement,suspension,270,lift,3,Breakdown (road call),6,2026-12-16,25,504
+RO-U011035,D5,V0922,Engine tune-up,engine,180,general|lift,1,Wear & scheduled,6,2026-12-16,201,600
+RO-U011036,D5,V1393,Wiper replacement,general,30,general|lift,1,Wear & scheduled,6,2026-12-16,59,523
+RO-U011037,D5,V0204,Wiper replacement,general,45,general|lift,1,Wear & scheduled,6,2026-12-16,9,454
+RO-U011038,D5,V1111,Oil service,general,75,general|lift,1,Wear & scheduled,6,2026-12-16,42,383
+RO-U011039,D5,V0922,Timing belt replacement,engine,240,lift,3,Breakdown (road call),6,2026-12-16,78,499
+RO-U011040,D5,V1158,Front brake pads,brakes,60,lift,3,Breakdown (road call),6,2026-12-16,66,321
+RO-U011041,D1,V0790,Engine tune-up,engine,120,general|lift,3,Breakdown (road call),7,2026-12-17,38,268
+RO-U011042,D1,V1545,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,7,2026-12-17,36,350
+RO-U011043,D1,V0264,Wiper replacement,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,94,394
+RO-U011044,D1,V0279,Front brake pads,brakes,60,lift,1,Wear & scheduled,7,2026-12-17,61,441
+RO-U011045,D1,V0618,Clutch replacement,engine,270,lift,1,Wear & scheduled,7,2026-12-17,30,600
+RO-U011046,D1,V1193,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,38,481
+RO-U011047,D1,V1768,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,7,2026-12-17,48,574
+RO-U011048,D1,V1791,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,7,2026-12-17,34,485
+RO-U011049,D1,V0338,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,126,550
+RO-U011050,D1,V1052,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,7,2026-12-17,202,589
+RO-U011051,D1,V0002,Oil service,general,30,general|lift,2,Accident / damage,7,2026-12-17,46,341
+RO-U011052,D1,V0168,Wiper replacement,general,30,general|lift,2,Accident / damage,7,2026-12-17,4,272
+RO-U011053,D1,V0943,Clutch replacement,engine,240,lift,3,Breakdown (road call),7,2026-12-17,24,481
+RO-U011054,D1,V1900,Front brake pads,brakes,120,lift,1,Wear & scheduled,7,2026-12-17,14,600
+RO-U011055,D1,V1415,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,7,2026-12-17,57,400
+RO-U011056,D1,V0526,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,7,2026-12-17,180,600
+RO-U011057,D1,V0316,Wiper replacement,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,14,419
+RO-U011058,D1,V0743,Wiper replacement,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,96,545
+RO-U011059,D1,V1277,Oil service,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,8,590
+RO-U011060,D1,V1329,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,25,598
+RO-U011061,D1,V1635,Front brake pads,brakes,75,lift,1,Wear & scheduled,7,2026-12-17,148,580
+RO-U011062,D1,V0227,AC gas refill,ac,75,general,1,Wear & scheduled,7,2026-12-17,207,600
+RO-U011063,D1,V0177,AC gas refill,ac,45,general,1,Wear & scheduled,7,2026-12-17,87,394
+RO-U011064,D1,V1610,General inspection,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,27,600
+RO-U011065,D1,V1690,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,10,384
+RO-U011066,D1,V1949,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,29,540
+RO-U011067,D1,V0547,Oil service,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,50,517
+RO-U011068,D1,V1918,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,7,2026-12-17,222,600
+RO-U011069,D1,V1813,Wiper replacement,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,30,387
+RO-U011070,D1,V0832,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,47,558
+RO-U011071,D1,V0581,AC gas refill,ac,75,general,3,Breakdown (road call),7,2026-12-17,200,377
+RO-U011072,D1,V0553,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,7,2026-12-17,27,600
+RO-U011073,D1,V0197,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,268,600
+RO-U011074,D1,V0162,General inspection,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,207,600
+RO-U011075,D1,V1744,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,7,2026-12-17,141,532
+RO-U011076,D1,V0827,General inspection,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,212,600
+RO-U011077,D1,V0886,Front brake pads,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,295,600
+RO-U011078,D1,V0509,Front brake pads,brakes,60,lift,1,Wear & scheduled,7,2026-12-17,2,537
+RO-U011079,D1,V1818,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,7,2026-12-17,226,600
+RO-U011080,D1,V1690,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,7,2026-12-17,176,600
+RO-U011081,D1,V1962,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,7,2026-12-17,27,578
+RO-U011082,D1,V0289,AC gas refill,ac,60,general,2,Accident / damage,7,2026-12-17,270,576
+RO-U011083,D1,V1284,Timing belt replacement,engine,210,lift,1,Wear & scheduled,7,2026-12-17,288,600
+RO-U011084,D1,V0930,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,7,2026-12-17,51,549
+RO-U011085,D1,V0290,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,278,600
+RO-U011086,D1,V1553,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,214,600
+RO-U011087,D1,V1301,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,148,533
+RO-U011088,D1,V1476,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,269,600
+RO-U011089,D1,V1282,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,7,2026-12-17,91,560
+RO-U011090,D1,V0926,AC compressor,ac,240,general|lift,1,Wear & scheduled,7,2026-12-17,22,600
+RO-U011091,D1,V1189,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,206,501
+RO-U011092,D1,V0591,Front strut replacement,suspension,270,lift,2,Fleet / management request,7,2026-12-17,59,527
+RO-U011093,D2,V1373,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,210,600
+RO-U011094,D2,V0221,Wiper replacement,general,15,general|lift,2,Accident / damage,7,2026-12-17,164,501
+RO-U011095,D2,V1254,General inspection,general,45,general|lift,2,Fleet / management request,7,2026-12-17,23,328
+RO-U011096,D2,V0552,Wiper replacement,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,9,492
+RO-U011097,D2,V1966,Front brake pads,brakes,165,lift,2,Fleet / management request,7,2026-12-17,28,373
+RO-U011098,D2,V0430,Wheel alignment,alignment,75,alignment,2,Accident / damage,7,2026-12-17,160,535
+RO-U011099,D2,V1786,Engine tune-up,engine,120,general|lift,2,Accident / damage,7,2026-12-17,53,429
+RO-U011100,D2,V1165,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,57,600
+RO-U011101,D2,V1825,Clutch replacement,engine,180,lift,1,Wear & scheduled,7,2026-12-17,30,578
+RO-U011102,D2,V0261,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,7,2026-12-17,4,600
+RO-U011103,D2,V0924,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,181,600
+RO-U011104,D2,V1649,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,7,2026-12-17,90,600
+RO-U011105,D2,V1431,General inspection,general,45,general|lift,2,Accident / damage,7,2026-12-17,11,403
+RO-U011106,D2,V1458,Engine tune-up,engine,120,general|lift,2,Fleet / management request,7,2026-12-17,108,439
+RO-U011107,D2,V1377,Engine tune-up,engine,165,general|lift,3,Breakdown (road call),7,2026-12-17,166,467
+RO-U011108,D2,V0491,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,116,491
+RO-U011109,D2,V1472,Front strut replacement,suspension,240,lift,2,Accident / damage,7,2026-12-17,56,481
+RO-U011110,D2,V0438,AC gas refill,ac,90,general,3,Breakdown (road call),7,2026-12-17,271,529
+RO-U011111,D2,V0889,Front strut replacement,suspension,135,lift,3,Breakdown (road call),7,2026-12-17,9,337
+RO-U011112,D2,V0796,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,43,384
+RO-U011113,D2,V0514,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,7,2026-12-17,196,600
+RO-U011114,D2,V0578,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,41,600
+RO-U011115,D2,V1349,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,7,2026-12-17,284,600
+RO-U011116,D2,V1517,Oil service,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,2,530
+RO-U011117,D2,V0785,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,7,2026-12-17,198,600
+RO-U011118,D2,V0139,AC gas refill,ac,105,general,3,Breakdown (road call),7,2026-12-17,66,333
+RO-U011119,D2,V1729,Front strut replacement,suspension,210,lift,1,Wear & scheduled,7,2026-12-17,40,527
+RO-U011120,D2,V0588,Front brake pads,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,105,539
+RO-U011121,D2,V0471,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,7,2026-12-17,16,374
+RO-U011122,D2,V1940,AC gas refill,ac,60,general,1,Wear & scheduled,7,2026-12-17,9,311
+RO-U011123,D2,V0708,Front strut replacement,suspension,150,lift,1,Wear & scheduled,7,2026-12-17,3,600
+RO-U011124,D2,V1542,Front strut replacement,suspension,120,lift,1,Wear & scheduled,7,2026-12-17,10,565
+RO-U011125,D2,V0250,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,7,2026-12-17,10,600
+RO-U011126,D2,V0898,Wiper replacement,general,30,general|lift,2,Fleet / management request,7,2026-12-17,154,543
+RO-U011127,D2,V1555,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,7,2026-12-17,33,487
+RO-U011128,D2,V1377,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,7,2026-12-17,33,600
+RO-U011129,D2,V1558,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,48,581
+RO-U011130,D3,V0077,Timing belt replacement,engine,165,lift,1,Wear & scheduled,7,2026-12-17,246,600
+RO-U011131,D3,V1139,Front brake pads,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,297,600
+RO-U011132,D3,V0479,Front brake pads,brakes,60,lift,1,Wear & scheduled,7,2026-12-17,13,453
+RO-U011133,D3,V0392,AC gas refill,ac,75,general,1,Wear & scheduled,7,2026-12-17,57,600
+RO-U011134,D3,V1879,General inspection,general,45,general|lift,2,Accident / damage,7,2026-12-17,16,223
+RO-U011135,D3,V1034,AC compressor,ac,195,general|lift,1,Wear & scheduled,7,2026-12-17,7,600
+RO-U011136,D3,V1348,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,282,600
+RO-U011137,D3,V0202,Brake disc replacement,brakes,210,lift,1,Wear & scheduled,7,2026-12-17,39,597
+RO-U011138,D3,V1511,Brake disc replacement,brakes,120,lift,3,Breakdown (road call),7,2026-12-17,42,316
+RO-U011139,D3,V0150,Front strut replacement,suspension,135,lift,1,Wear & scheduled,7,2026-12-17,5,420
+RO-U011140,D3,V0283,Clutch replacement,engine,225,lift,3,Breakdown (road call),7,2026-12-17,1,423
+RO-U011141,D3,V1734,Front brake pads,brakes,120,lift,1,Wear & scheduled,7,2026-12-17,103,523
+RO-U011142,D3,V1866,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,9,409
+RO-U011143,D3,V0841,Front brake pads,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,52,445
+RO-U011144,D3,V1879,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,7,2026-12-17,200,573
+RO-U011145,D3,V1958,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,6,373
+RO-U011146,D3,V0885,General inspection,general,45,general|lift,2,Warranty,7,2026-12-17,12,334
+RO-U011147,D3,V1477,Timing belt replacement,engine,270,lift,1,Wear & scheduled,7,2026-12-17,90,600
+RO-U011148,D3,V1395,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,7,2026-12-17,173,600
+RO-U011149,D3,V1573,General inspection,general,90,general|lift,1,Wear & scheduled,7,2026-12-17,60,557
+RO-U011150,D3,V0905,Front strut replacement,suspension,210,lift,1,Wear & scheduled,7,2026-12-17,134,600
+RO-U011151,D3,V1847,Front brake pads,brakes,75,lift,1,Wear & scheduled,7,2026-12-17,217,585
+RO-U011152,D3,V0968,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,7,2026-12-17,26,526
+RO-U011153,D3,V0712,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,7,2026-12-17,8,426
+RO-U011154,D3,V1395,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,7,2026-12-17,152,600
+RO-U011155,D3,V0567,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,7,2026-12-17,39,534
+RO-U011156,D3,V0447,Wheel alignment,alignment,60,alignment,2,Accident / damage,7,2026-12-17,40,268
+RO-U011157,D3,V1511,Front brake pads,brakes,60,lift,1,Wear & scheduled,7,2026-12-17,206,536
+RO-U011158,D3,V1880,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,143,600
+RO-U011159,D3,V0016,Engine tune-up,engine,180,general|lift,1,Wear & scheduled,7,2026-12-17,45,600
+RO-U011160,D3,V0033,AC gas refill,ac,45,general,1,Wear & scheduled,7,2026-12-17,132,517
+RO-U011161,D3,V0449,Front brake pads,brakes,165,lift,1,Wear & scheduled,7,2026-12-17,104,600
+RO-U011162,D3,V0850,Brake disc replacement,brakes,120,lift,3,Breakdown (road call),7,2026-12-17,23,312
+RO-U011163,D3,V0045,Front strut replacement,suspension,105,lift,1,Wear & scheduled,7,2026-12-17,132,576
+RO-U011164,D3,V0144,Clutch replacement,engine,255,lift,2,Accident / damage,7,2026-12-17,7,527
+RO-U011165,D3,V1662,Front brake pads,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,44,565
+RO-U011166,D3,V0373,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,51,365
+RO-U011167,D3,V0026,Front brake pads,brakes,75,lift,1,Wear & scheduled,7,2026-12-17,9,487
+RO-U011168,D4,V1202,Brake disc replacement,brakes,90,lift,2,Accident / damage,7,2026-12-17,8,285
+RO-U011169,D4,V0375,Battery replacement,electrical,75,general|lift,1,Wear & scheduled,7,2026-12-17,31,433
+RO-U011170,D4,V0780,Oil service,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,1,512
+RO-U011171,D4,V1460,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,7,2026-12-17,250,600
+RO-U011172,D4,V0118,Front brake pads,brakes,90,lift,2,Recall,7,2026-12-17,121,439
+RO-U011173,D4,V1460,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,15,588
+RO-U011174,D4,V1295,AC compressor,ac,180,general|lift,1,Wear & scheduled,7,2026-12-17,43,600
+RO-U011175,D4,V1584,Clutch replacement,engine,210,lift,2,Accident / damage,7,2026-12-17,46,543
+RO-U011176,D4,V1279,General inspection,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,100,434
+RO-U011177,D4,V1102,Timing belt replacement,engine,150,lift,1,Wear & scheduled,7,2026-12-17,16,466
+RO-U011178,D4,V0849,Oil service,general,30,general|lift,1,Wear & scheduled,7,2026-12-17,282,600
+RO-U011179,D4,V0322,Front brake pads,brakes,60,lift,1,Wear & scheduled,7,2026-12-17,220,600
+RO-U011180,D4,V0062,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,57,367
+RO-U011181,D4,V1510,Timing belt replacement,engine,150,lift,1,Wear & scheduled,7,2026-12-17,159,600
+RO-U011182,D4,V1186,Engine tune-up,engine,135,general|lift,3,Breakdown (road call),7,2026-12-17,37,398
+RO-U011183,D4,V0217,Front strut replacement,suspension,225,lift,1,Wear & scheduled,7,2026-12-17,31,600
+RO-U011184,D4,V0270,AC compressor,ac,240,general|lift,1,Wear & scheduled,7,2026-12-17,257,600
+RO-U011185,D4,V0849,Clutch replacement,engine,270,lift,1,Wear & scheduled,7,2026-12-17,12,600
+RO-U011186,D4,V1413,AC gas refill,ac,60,general,1,Wear & scheduled,7,2026-12-17,48,450
+RO-U011187,D4,V1550,AC gas refill,ac,60,general,1,Wear & scheduled,7,2026-12-17,176,600
+RO-U011188,D4,V0994,Alternator replacement,electrical,150,general|lift,2,Accident / damage,7,2026-12-17,61,517
+RO-U011189,D4,V1269,Oil service,general,75,general|lift,1,Wear & scheduled,7,2026-12-17,49,425
+RO-U011190,D4,V1469,Clutch replacement,engine,240,lift,1,Wear & scheduled,7,2026-12-17,46,600
+RO-U011191,D5,V0299,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,7,2026-12-17,174,600
+RO-U011192,D5,V1654,Clutch replacement,engine,165,lift,1,Wear & scheduled,7,2026-12-17,253,600
+RO-U011193,D5,V0187,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,7,2026-12-17,21,600
+RO-U011194,D5,V1120,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,93,423
+RO-U011195,D5,V1162,AC gas refill,ac,60,general,3,Breakdown (road call),7,2026-12-17,189,426
+RO-U011196,D5,V1233,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,52,389
+RO-U011197,D5,V0478,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,7,2026-12-17,52,474
+RO-U011198,D5,V0235,AC gas refill,ac,45,general,2,Accident / damage,7,2026-12-17,6,276
+RO-U011199,D5,V1960,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,7,2026-12-17,27,347
+RO-U011200,D5,V1159,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,31,513
+RO-U011201,D5,V1344,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,7,2026-12-17,50,600
+RO-U011202,D5,V1891,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,34,600
+RO-U011203,D5,V0035,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,7,2026-12-17,8,384
+RO-U011204,D5,V1785,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,17,581
+RO-U011205,D5,V1730,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,7,2026-12-17,107,403
+RO-U011206,D5,V1571,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,7,2026-12-17,109,600
+RO-U011207,D5,V1830,AC gas refill,ac,60,general,1,Wear & scheduled,7,2026-12-17,51,528
+RO-U011208,D5,V0286,Wiper replacement,general,15,general|lift,1,Wear & scheduled,7,2026-12-17,11,286
+RO-U011209,D5,V1296,Oil service,general,60,general|lift,1,Wear & scheduled,7,2026-12-17,230,539
+RO-U011210,D5,V0613,Engine tune-up,engine,135,general|lift,3,Breakdown (road call),7,2026-12-17,282,525
+RO-U011211,D5,V0260,AC gas refill,ac,60,general,1,Wear & scheduled,7,2026-12-17,15,328
+RO-U011212,D5,V1653,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,7,2026-12-17,282,600
+RO-U011213,D5,V0779,Oil service,general,45,general|lift,1,Wear & scheduled,7,2026-12-17,160,600
+RO-U011214,D1,V1676,Front strut replacement,suspension,180,lift,1,Wear & scheduled,8,2026-12-18,10,600
+RO-U011215,D1,V0099,General inspection,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,44,459
+RO-U011216,D1,V1736,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,274,600
+RO-U011217,D1,V0229,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,8,2026-12-18,147,597
+RO-U011218,D1,V0666,Front brake pads,brakes,120,lift,3,Breakdown (road call),8,2026-12-18,6,357
+RO-U011219,D1,V0226,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),8,2026-12-18,163,385
+RO-U011220,D1,V1832,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,8,2026-12-18,254,600
+RO-U011221,D1,V1793,Brake disc replacement,brakes,195,lift,1,Wear & scheduled,8,2026-12-18,145,600
+RO-U011222,D1,V0618,Timing belt replacement,engine,150,lift,2,Warranty,8,2026-12-18,297,600
+RO-U011223,D1,V0907,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,8,2026-12-18,36,376
+RO-U011224,D1,V1952,AC compressor,ac,210,general|lift,1,Wear & scheduled,8,2026-12-18,20,512
+RO-U011225,D1,V0456,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,49,368
+RO-U011226,D1,V0120,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,8,2026-12-18,42,444
+RO-U011227,D1,V1578,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),8,2026-12-18,40,274
+RO-U011228,D1,V0241,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,8,2026-12-18,284,568
+RO-U011229,D1,V0643,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,109,600
+RO-U011230,D1,V1659,Alternator replacement,electrical,150,general|lift,2,Fleet / management request,8,2026-12-18,38,408
+RO-U011231,D1,V1533,General inspection,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,46,533
+RO-U011232,D1,V1205,Front brake pads,brakes,105,lift,3,Breakdown (road call),8,2026-12-18,13,344
+RO-U011233,D1,V1185,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,8,2026-12-18,20,597
+RO-U011234,D1,V0754,Brake disc replacement,brakes,90,lift,2,Fleet / management request,8,2026-12-18,14,294
+RO-U011235,D1,V1267,Timing belt replacement,engine,240,lift,2,Accident / damage,8,2026-12-18,277,600
+RO-U011236,D1,V0177,AC gas refill,ac,90,general,1,Wear & scheduled,8,2026-12-18,288,600
+RO-U011237,D1,V0743,General inspection,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,134,600
+RO-U011238,D1,V1445,General inspection,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,13,577
+RO-U011239,D1,V1108,Engine tune-up,engine,210,general|lift,1,Wear & scheduled,8,2026-12-18,172,600
+RO-U011240,D1,V0502,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,8,2026-12-18,6,433
+RO-U011241,D1,V0116,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,40,334
+RO-U011242,D1,V1166,Wiper replacement,general,30,general|lift,1,Wear & scheduled,8,2026-12-18,215,599
+RO-U011243,D1,V0876,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,48,443
+RO-U011244,D1,V1285,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,143,600
+RO-U011245,D1,V1597,General inspection,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,76,381
+RO-U011246,D1,V1329,AC compressor,ac,225,general|lift,1,Wear & scheduled,8,2026-12-18,196,600
+RO-U011247,D1,V0734,General inspection,general,90,general|lift,1,Wear & scheduled,8,2026-12-18,45,384
+RO-U011248,D1,V1804,Oil service,general,30,general|lift,2,Recall,8,2026-12-18,48,398
+RO-U011249,D1,V1974,Engine tune-up,engine,255,general|lift,1,Wear & scheduled,8,2026-12-18,185,600
+RO-U011250,D1,V1450,Front brake pads,brakes,120,lift,2,Accident / damage,8,2026-12-18,17,484
+RO-U011251,D1,V1590,Front brake pads,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,257,600
+RO-U011252,D1,V0651,Oil service,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,228,600
+RO-U011253,D1,V1093,Front brake pads,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,111,600
+RO-U011254,D1,V1531,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,8,2026-12-18,250,600
+RO-U011255,D1,V0355,Front strut replacement,suspension,165,lift,3,Breakdown (road call),8,2026-12-18,28,322
+RO-U011256,D1,V0190,Clutch replacement,engine,210,lift,1,Wear & scheduled,8,2026-12-18,34,600
+RO-U011257,D1,V0226,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,8,2026-12-18,24,599
+RO-U011258,D1,V1708,Clutch replacement,engine,255,lift,3,Breakdown (road call),8,2026-12-18,250,600
+RO-U011259,D1,V0734,Front brake pads,brakes,60,lift,1,Wear & scheduled,8,2026-12-18,59,408
+RO-U011260,D1,V1668,Timing belt replacement,engine,270,lift,1,Wear & scheduled,8,2026-12-18,221,600
+RO-U011261,D2,V1802,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,8,2026-12-18,41,498
+RO-U011262,D2,V0755,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,8,2026-12-18,244,600
+RO-U011263,D2,V1895,Oil service,general,45,general|lift,2,Accident / damage,8,2026-12-18,93,307
+RO-U011264,D2,V0542,Clutch replacement,engine,300,lift,1,Wear & scheduled,8,2026-12-18,60,600
+RO-U011265,D2,V0708,Wiper replacement,general,30,general|lift,1,Wear & scheduled,8,2026-12-18,60,485
+RO-U011266,D2,V0501,Clutch replacement,engine,225,lift,2,Accident / damage,8,2026-12-18,0,536
+RO-U011267,D2,V1149,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,8,2026-12-18,140,598
+RO-U011268,D2,V1645,Front brake pads,brakes,90,lift,2,Accident / damage,8,2026-12-18,22,394
+RO-U011269,D2,V1373,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,8,2026-12-18,70,439
+RO-U011270,D2,V1658,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,166,600
+RO-U011271,D2,V1363,General inspection,general,90,general|lift,1,Wear & scheduled,8,2026-12-18,188,600
+RO-U011272,D2,V1311,Front brake pads,brakes,90,lift,1,Wear & scheduled,8,2026-12-18,59,600
+RO-U011273,D2,V0688,Wiper replacement,general,30,general|lift,1,Wear & scheduled,8,2026-12-18,145,600
+RO-U011274,D2,V1895,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,8,2026-12-18,286,600
+RO-U011275,D2,V0497,General inspection,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,205,600
+RO-U011276,D2,V0852,Clutch replacement,engine,300,lift,1,Wear & scheduled,8,2026-12-18,34,600
+RO-U011277,D2,V0705,Front brake pads,brakes,120,lift,1,Wear & scheduled,8,2026-12-18,166,600
+RO-U011278,D2,V0851,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,8,2026-12-18,169,578
+RO-U011279,D2,V0713,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,8,2026-12-18,5,600
+RO-U011280,D2,V0306,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,8,2026-12-18,47,600
+RO-U011281,D2,V0872,Front brake pads,brakes,60,lift,1,Wear & scheduled,8,2026-12-18,43,505
+RO-U011282,D2,V1972,Oil service,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,128,600
+RO-U011283,D2,V0592,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,8,2026-12-18,1,600
+RO-U011284,D2,V1915,AC gas refill,ac,75,general,2,Accident / damage,8,2026-12-18,91,366
+RO-U011285,D2,V1143,Front brake pads,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,14,578
+RO-U011286,D2,V0654,Front brake pads,brakes,60,lift,2,Accident / damage,8,2026-12-18,238,542
+RO-U011287,D2,V1675,AC gas refill,ac,60,general,1,Wear & scheduled,8,2026-12-18,2,458
+RO-U011288,D2,V0451,General inspection,general,60,general|lift,2,Accident / damage,8,2026-12-18,29,442
+RO-U011289,D2,V0659,Battery replacement,electrical,45,general|lift,3,Breakdown (road call),8,2026-12-18,50,304
+RO-U011290,D2,V0934,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,87,542
+RO-U011291,D2,V1212,General inspection,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,11,343
+RO-U011292,D2,V1212,General inspection,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,43,406
+RO-U011293,D2,V1014,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,8,2026-12-18,36,579
+RO-U011294,D2,V0552,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,8,2026-12-18,11,377
+RO-U011295,D3,V0981,Front brake pads,brakes,135,lift,1,Wear & scheduled,8,2026-12-18,7,600
+RO-U011296,D3,V0030,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,8,2026-12-18,3,377
+RO-U011297,D3,V1576,Front strut replacement,suspension,105,lift,3,Breakdown (road call),8,2026-12-18,78,334
+RO-U011298,D3,V0202,Front strut replacement,suspension,105,lift,2,Recall,8,2026-12-18,130,484
+RO-U011299,D3,V0631,Front brake pads,brakes,60,lift,1,Wear & scheduled,8,2026-12-18,114,560
+RO-U011300,D3,V1335,Oil service,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,287,600
+RO-U011301,D3,V1321,Battery replacement,electrical,45,general|lift,2,Accident / damage,8,2026-12-18,220,557
+RO-U011302,D3,V1270,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,8,2026-12-18,3,600
+RO-U011303,D3,V0435,Oil service,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,32,355
+RO-U011304,D3,V1629,Front brake pads,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,83,438
+RO-U011305,D3,V1044,Brake disc replacement,brakes,90,lift,2,Accident / damage,8,2026-12-18,13,455
+RO-U011306,D3,V1573,Brake disc replacement,brakes,180,lift,1,Wear & scheduled,8,2026-12-18,51,600
+RO-U011307,D3,V0038,General inspection,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,255,600
+RO-U011308,D3,V0453,AC gas refill,ac,45,general,1,Wear & scheduled,8,2026-12-18,112,463
+RO-U011309,D3,V0479,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,8,2026-12-18,135,478
+RO-U011310,D3,V1780,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),8,2026-12-18,134,416
+RO-U011311,D3,V0351,Clutch replacement,engine,195,lift,2,Accident / damage,8,2026-12-18,265,600
+RO-U011312,D3,V0148,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,8,2026-12-18,187,600
+RO-U011313,D3,V1334,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,89,600
+RO-U011314,D3,V0551,Engine tune-up,engine,165,general|lift,3,Breakdown (road call),8,2026-12-18,100,380
+RO-U011315,D3,V1384,General inspection,general,90,general|lift,1,Wear & scheduled,8,2026-12-18,182,600
+RO-U011316,D3,V0799,Front brake pads,brakes,165,lift,3,Breakdown (road call),8,2026-12-18,32,383
+RO-U011317,D3,V1537,Engine tune-up,engine,150,general|lift,3,Breakdown (road call),8,2026-12-18,98,372
+RO-U011318,D3,V0051,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),8,2026-12-18,193,405
+RO-U011319,D3,V0427,General inspection,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,5,307
+RO-U011320,D3,V1537,Battery replacement,electrical,30,general|lift,2,Accident / damage,8,2026-12-18,2,382
+RO-U011321,D3,V0303,Battery replacement,electrical,75,general|lift,3,Breakdown (road call),8,2026-12-18,23,330
+RO-U011322,D3,V0993,Front brake pads,brakes,60,lift,1,Wear & scheduled,8,2026-12-18,43,351
+RO-U011323,D3,V0431,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),8,2026-12-18,43,319
+RO-U011324,D3,V1380,Front strut replacement,suspension,105,lift,1,Wear & scheduled,8,2026-12-18,58,528
+RO-U011325,D4,V0052,Alternator replacement,electrical,90,general|lift,2,Accident / damage,8,2026-12-18,23,456
+RO-U011326,D4,V1478,Oil service,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,235,600
+RO-U011327,D4,V0985,Oil service,general,30,general|lift,1,Wear & scheduled,8,2026-12-18,24,396
+RO-U011328,D4,V1059,Front strut replacement,suspension,120,lift,1,Wear & scheduled,8,2026-12-18,151,600
+RO-U011329,D4,V0127,General inspection,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,267,600
+RO-U011330,D4,V0999,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,8,2026-12-18,4,524
+RO-U011331,D4,V0704,Front brake pads,brakes,90,lift,1,Wear & scheduled,8,2026-12-18,36,600
+RO-U011332,D4,V0999,AC gas refill,ac,45,general,1,Wear & scheduled,8,2026-12-18,141,600
+RO-U011333,D4,V0123,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,99,600
+RO-U011334,D4,V0632,Front strut replacement,suspension,210,lift,1,Wear & scheduled,8,2026-12-18,59,586
+RO-U011335,D4,V1878,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,8,2026-12-18,185,600
+RO-U011336,D4,V0704,Oil service,general,45,general|lift,2,Accident / damage,8,2026-12-18,45,320
+RO-U011337,D4,V1256,Oil service,general,45,general|lift,1,Wear & scheduled,8,2026-12-18,53,600
+RO-U011338,D4,V0615,Oil service,general,30,general|lift,1,Wear & scheduled,8,2026-12-18,54,465
+RO-U011339,D4,V1012,Front strut replacement,suspension,120,lift,1,Wear & scheduled,8,2026-12-18,202,600
+RO-U011340,D4,V1984,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,198,568
+RO-U011341,D4,V0994,Front strut replacement,suspension,150,lift,3,Breakdown (road call),8,2026-12-18,29,275
+RO-U011342,D4,V0103,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),8,2026-12-18,33,317
+RO-U011343,D4,V1630,Front brake pads,brakes,90,lift,1,Wear & scheduled,8,2026-12-18,4,561
+RO-U011344,D4,V1697,General inspection,general,75,general|lift,1,Wear & scheduled,8,2026-12-18,48,419
+RO-U011345,D4,V1745,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,204,600
+RO-U011346,D5,V0584,Clutch replacement,engine,195,lift,1,Wear & scheduled,8,2026-12-18,3,600
+RO-U011347,D5,V0246,Alternator replacement,electrical,90,general|lift,2,Accident / damage,8,2026-12-18,15,363
+RO-U011348,D5,V1465,Front brake pads,brakes,60,lift,2,Fleet / management request,8,2026-12-18,9,388
+RO-U011349,D5,V1490,AC gas refill,ac,90,general,2,Fleet / management request,8,2026-12-18,123,539
+RO-U011350,D5,V1091,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,229,600
+RO-U011351,D5,V1488,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,8,2026-12-18,300,600
+RO-U011352,D5,V0821,Oil service,general,60,general|lift,1,Wear & scheduled,8,2026-12-18,208,600
+RO-U011353,D5,V1765,Front brake pads,brakes,75,lift,1,Wear & scheduled,8,2026-12-18,0,562
+RO-U011354,D5,V1937,Timing belt replacement,engine,225,lift,1,Wear & scheduled,8,2026-12-18,57,576
+RO-U011355,D5,V1368,AC gas refill,ac,60,general,1,Wear & scheduled,8,2026-12-18,215,600
+RO-U011356,D5,V0555,Front brake pads,brakes,120,lift,1,Wear & scheduled,8,2026-12-18,33,548
+RO-U011357,D5,V0005,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,8,2026-12-18,22,600
+RO-U011358,D5,V0853,AC gas refill,ac,60,general,1,Wear & scheduled,8,2026-12-18,55,459
+RO-U011359,D5,V0938,AC compressor,ac,285,general|lift,1,Wear & scheduled,8,2026-12-18,16,576
+RO-U011360,D5,V1211,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,8,2026-12-18,41,511
+RO-U011361,D5,V0871,Wiper replacement,general,30,general|lift,2,Accident / damage,8,2026-12-18,261,443
+RO-U011362,D5,V1492,AC compressor,ac,165,general|lift,1,Wear & scheduled,8,2026-12-18,120,600
+RO-U011363,D5,V0369,Front brake pads,brakes,90,lift,1,Wear & scheduled,8,2026-12-18,17,599
+RO-U011364,D5,V0337,Brake disc replacement,brakes,105,lift,1,Wear & scheduled,8,2026-12-18,45,556
+RO-U011365,D1,V1592,AC compressor,ac,195,general|lift,3,Breakdown (road call),9,2026-12-21,32,423
+RO-U011366,D1,V1948,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,9,2026-12-21,177,600
+RO-U011367,D1,V0308,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,9,2026-12-21,5,414
+RO-U011368,D1,V1189,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,11,415
+RO-U011369,D1,V0562,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,254,600
+RO-U011370,D1,V0168,General inspection,general,60,general|lift,2,Accident / damage,9,2026-12-21,150,446
+RO-U011371,D1,V0868,Alternator replacement,electrical,120,general|lift,1,Wear & scheduled,9,2026-12-21,51,600
+RO-U011372,D1,V1200,Oil service,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,292,600
+RO-U011373,D1,V1756,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,9,2026-12-21,17,600
+RO-U011374,D1,V1217,Front strut replacement,suspension,225,lift,1,Wear & scheduled,9,2026-12-21,285,600
+RO-U011375,D1,V0960,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,27,575
+RO-U011376,D1,V0733,Battery replacement,electrical,60,general|lift,1,Wear & scheduled,9,2026-12-21,10,401
+RO-U011377,D1,V1764,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,9,2026-12-21,220,600
+RO-U011378,D1,V0815,AC gas refill,ac,105,general,1,Wear & scheduled,9,2026-12-21,42,520
+RO-U011379,D1,V0930,AC gas refill,ac,90,general,1,Wear & scheduled,9,2026-12-21,53,560
+RO-U011380,D1,V0695,General inspection,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,26,504
+RO-U011381,D1,V0162,General inspection,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,174,470
+RO-U011382,D1,V1414,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,9,2026-12-21,49,570
+RO-U011383,D1,V1981,AC gas refill,ac,45,general,1,Wear & scheduled,9,2026-12-21,18,474
+RO-U011384,D1,V1006,Timing belt replacement,engine,150,lift,1,Wear & scheduled,9,2026-12-21,1,560
+RO-U011385,D1,V0457,General inspection,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,2,406
+RO-U011386,D1,V0668,Front brake pads,brakes,60,lift,1,Wear & scheduled,9,2026-12-21,3,515
+RO-U011387,D1,V1191,Wheel alignment,alignment,45,alignment,2,Accident / damage,9,2026-12-21,171,570
+RO-U011388,D1,V1022,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,9,2026-12-21,212,600
+RO-U011389,D1,V0353,Clutch replacement,engine,195,lift,1,Wear & scheduled,9,2026-12-21,27,563
+RO-U011390,D1,V0845,Alternator replacement,electrical,135,general|lift,2,Accident / damage,9,2026-12-21,5,346
+RO-U011391,D1,V0618,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,26,358
+RO-U011392,D1,V1799,Front brake pads,brakes,165,lift,1,Wear & scheduled,9,2026-12-21,262,600
+RO-U011393,D1,V0433,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,25,299
+RO-U011394,D1,V1474,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,43,328
+RO-U011395,D1,V1949,Front strut replacement,suspension,150,lift,1,Wear & scheduled,9,2026-12-21,67,600
+RO-U011396,D1,V1026,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,262,600
+RO-U011397,D1,V1375,Front brake pads,brakes,90,lift,1,Wear & scheduled,9,2026-12-21,63,600
+RO-U011398,D1,V0636,Brake disc replacement,brakes,120,lift,1,Wear & scheduled,9,2026-12-21,45,521
+RO-U011399,D1,V1068,Oil service,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,258,600
+RO-U011400,D1,V1123,Oil service,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,110,600
+RO-U011401,D1,V1381,General inspection,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,253,600
+RO-U011402,D1,V1246,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,9,2026-12-21,115,600
+RO-U011403,D1,V1987,Front brake pads,brakes,105,lift,1,Wear & scheduled,9,2026-12-21,2,495
+RO-U011404,D1,V1885,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,50,401
+RO-U011405,D1,V1566,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,29,353
+RO-U011406,D1,V1566,Front brake pads,brakes,105,lift,3,Breakdown (road call),9,2026-12-21,35,290
+RO-U011407,D1,V0973,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),9,2026-12-21,20,281
+RO-U011408,D1,V1039,General inspection,general,60,general|lift,1,Wear & scheduled,9,2026-12-21,104,600
+RO-U011409,D1,V1115,AC gas refill,ac,45,general,2,Fleet / management request,9,2026-12-21,214,430
+RO-U011410,D1,V0690,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,9,2026-12-21,98,600
+RO-U011411,D1,V0511,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,143,600
+RO-U011412,D2,V0445,Front strut replacement,suspension,105,lift,2,Accident / damage,9,2026-12-21,60,422
+RO-U011413,D2,V1231,Clutch replacement,engine,315,lift,1,Wear & scheduled,9,2026-12-21,20,600
+RO-U011414,D2,V0769,AC compressor,ac,120,general|lift,1,Wear & scheduled,9,2026-12-21,259,600
+RO-U011415,D2,V1140,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,49,540
+RO-U011416,D2,V1484,Oil service,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,25,312
+RO-U011417,D2,V0677,AC gas refill,ac,45,general,1,Wear & scheduled,9,2026-12-21,259,582
+RO-U011418,D2,V0659,Alternator replacement,electrical,90,general|lift,1,Wear & scheduled,9,2026-12-21,47,600
+RO-U011419,D2,V0036,Front brake pads,brakes,120,lift,1,Wear & scheduled,9,2026-12-21,36,562
+RO-U011420,D2,V0928,Wiper replacement,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,136,496
+RO-U011421,D2,V1276,Wheel alignment,alignment,45,alignment,2,Accident / damage,9,2026-12-21,229,463
+RO-U011422,D2,V1238,Engine tune-up,engine,120,general|lift,1,Wear & scheduled,9,2026-12-21,2,552
+RO-U011423,D2,V0477,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,67,599
+RO-U011424,D2,V0851,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,9,2026-12-21,237,600
+RO-U011425,D2,V1412,Clutch replacement,engine,225,lift,1,Wear & scheduled,9,2026-12-21,130,600
+RO-U011426,D2,V1747,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,55,546
+RO-U011427,D2,V1739,AC gas refill,ac,45,general,2,Fleet / management request,9,2026-12-21,189,548
+RO-U011428,D2,V1245,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,9,2026-12-21,211,600
+RO-U011429,D2,V1487,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,236,600
+RO-U011430,D2,V0894,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,9,2026-12-21,168,525
+RO-U011431,D2,V1218,Brake disc replacement,brakes,90,lift,3,Breakdown (road call),9,2026-12-21,45,367
+RO-U011432,D2,V0173,Front strut replacement,suspension,195,lift,1,Wear & scheduled,9,2026-12-21,40,600
+RO-U011433,D2,V1600,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,40,551
+RO-U011434,D2,V0607,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,34,443
+RO-U011435,D2,V1433,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,11,588
+RO-U011436,D2,V1710,Wheel alignment,alignment,45,alignment,2,Accident / damage,9,2026-12-21,159,437
+RO-U011437,D2,V1642,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,163,508
+RO-U011438,D2,V0080,AC compressor,ac,135,general|lift,1,Wear & scheduled,9,2026-12-21,283,600
+RO-U011439,D2,V1215,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,122,500
+RO-U011440,D2,V1868,Engine tune-up,engine,135,general|lift,1,Wear & scheduled,9,2026-12-21,133,585
+RO-U011441,D2,V1399,Engine tune-up,engine,195,general|lift,1,Wear & scheduled,9,2026-12-21,96,600
+RO-U011442,D2,V0243,Engine tune-up,engine,210,general|lift,3,Breakdown (road call),9,2026-12-21,283,600
+RO-U011443,D3,V1482,AC gas refill,ac,60,general,1,Wear & scheduled,9,2026-12-21,210,600
+RO-U011444,D3,V0076,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,190,502
+RO-U011445,D3,V1569,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,9,2026-12-21,26,430
+RO-U011446,D3,V1751,Clutch replacement,engine,300,lift,2,Accident / damage,9,2026-12-21,286,600
+RO-U011447,D3,V1005,Front brake pads,brakes,75,lift,1,Wear & scheduled,9,2026-12-21,198,600
+RO-U011448,D3,V0884,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,5,514
+RO-U011449,D3,V0877,General inspection,general,60,general|lift,1,Wear & scheduled,9,2026-12-21,13,497
+RO-U011450,D3,V0641,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,9,2026-12-21,256,600
+RO-U011451,D3,V1482,Oil service,general,60,general|lift,1,Wear & scheduled,9,2026-12-21,286,600
+RO-U011452,D3,V1796,Engine tune-up,engine,165,general|lift,1,Wear & scheduled,9,2026-12-21,135,600
+RO-U011453,D3,V0995,General inspection,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,27,393
+RO-U011454,D3,V1781,Engine tune-up,engine,105,general|lift,2,Fleet / management request,9,2026-12-21,297,600
+RO-U011455,D3,V1342,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,9,2026-12-21,11,378
+RO-U011456,D3,V1848,Brake disc replacement,brakes,90,lift,1,Wear & scheduled,9,2026-12-21,44,434
+RO-U011457,D3,V1224,Battery replacement,electrical,60,general|lift,3,Breakdown (road call),9,2026-12-21,139,401
+RO-U011458,D3,V0394,Engine tune-up,engine,255,general|lift,3,Breakdown (road call),9,2026-12-21,125,473
+RO-U011459,D3,V0559,AC gas refill,ac,75,general,2,Fleet / management request,9,2026-12-21,203,516
+RO-U011460,D3,V1665,Oil service,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,29,386
+RO-U011461,D3,V0136,AC gas refill,ac,75,general,3,Breakdown (road call),9,2026-12-21,267,556
+RO-U011462,D3,V1313,Front brake pads,brakes,60,lift,1,Wear & scheduled,9,2026-12-21,260,600
+RO-U011463,D3,V1173,AC gas refill,ac,45,general,1,Wear & scheduled,9,2026-12-21,59,405
+RO-U011464,D3,V1270,Front brake pads,brakes,60,lift,1,Wear & scheduled,9,2026-12-21,155,600
+RO-U011465,D3,V1358,Wiper replacement,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,0,445
+RO-U011466,D3,V1016,Front brake pads,brakes,90,lift,1,Wear & scheduled,9,2026-12-21,250,600
+RO-U011467,D3,V1088,Front brake pads,brakes,90,lift,3,Breakdown (road call),9,2026-12-21,145,362
+RO-U011468,D3,V1650,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,182,600
+RO-U011469,D3,V0081,Alternator replacement,electrical,180,general|lift,1,Wear & scheduled,9,2026-12-21,107,600
+RO-U011470,D3,V0390,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,15,509
+RO-U011471,D3,V1354,Brake disc replacement,brakes,135,lift,1,Wear & scheduled,9,2026-12-21,220,600
+RO-U011472,D3,V0470,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,54,419
+RO-U011473,D3,V1574,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),9,2026-12-21,237,524
+RO-U011474,D3,V1260,Wiper replacement,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,7,577
+RO-U011475,D3,V1976,Clutch replacement,engine,330,lift,1,Wear & scheduled,9,2026-12-21,116,600
+RO-U011476,D3,V0877,Timing belt replacement,engine,330,lift,3,Breakdown (road call),9,2026-12-21,252,600
+RO-U011477,D3,V0152,Clutch replacement,engine,285,lift,1,Wear & scheduled,9,2026-12-21,254,600
+RO-U011478,D3,V1559,Front strut replacement,suspension,165,lift,3,Breakdown (road call),9,2026-12-21,18,273
+RO-U011479,D3,V0653,Front brake pads,brakes,150,lift,1,Wear & scheduled,9,2026-12-21,122,600
+RO-U011480,D4,V1721,Brake disc replacement,brakes,150,lift,1,Wear & scheduled,9,2026-12-21,38,488
+RO-U011481,D4,V0647,Engine tune-up,engine,105,general|lift,3,Breakdown (road call),9,2026-12-21,249,468
+RO-U011482,D4,V1007,Wiper replacement,general,30,general|lift,2,Warranty,9,2026-12-21,125,350
+RO-U011483,D4,V1723,Brake disc replacement,brakes,150,lift,2,Accident / damage,9,2026-12-21,153,527
+RO-U011484,D4,V1003,Engine tune-up,engine,255,general|lift,2,Recall,9,2026-12-21,34,545
+RO-U011485,D4,V0999,Front brake pads,brakes,60,lift,2,Warranty,9,2026-12-21,253,600
+RO-U011486,D4,V0424,AC gas refill,ac,105,general,2,Accident / damage,9,2026-12-21,223,600
+RO-U011487,D4,V1413,General inspection,general,105,general|lift,1,Wear & scheduled,9,2026-12-21,246,600
+RO-U011488,D4,V0600,Alternator replacement,electrical,90,general|lift,3,Breakdown (road call),9,2026-12-21,23,317
+RO-U011489,D4,V1925,AC gas refill,ac,60,general,1,Wear & scheduled,9,2026-12-21,298,600
+RO-U011490,D4,V0342,AC gas refill,ac,90,general,1,Wear & scheduled,9,2026-12-21,56,499
+RO-U011491,D4,V1216,Brake disc replacement,brakes,135,lift,2,Accident / damage,9,2026-12-21,147,600
+RO-U011492,D4,V0020,Wheel alignment,alignment,60,alignment,1,Wear & scheduled,9,2026-12-21,261,598
+RO-U011493,D4,V1278,Front strut replacement,suspension,105,lift,1,Wear & scheduled,9,2026-12-21,10,432
+RO-U011494,D4,V1630,Engine tune-up,engine,105,general|lift,1,Wear & scheduled,9,2026-12-21,36,426
+RO-U011495,D4,V0332,Battery replacement,electrical,45,general|lift,1,Wear & scheduled,9,2026-12-21,13,569
+RO-U011496,D4,V0773,Front strut replacement,suspension,120,lift,1,Wear & scheduled,9,2026-12-21,4,539
+RO-U011497,D4,V1150,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,129,600
+RO-U011498,D4,V1010,Front strut replacement,suspension,105,lift,1,Wear & scheduled,9,2026-12-21,279,600
+RO-U011499,D4,V0808,AC gas refill,ac,60,general,1,Wear & scheduled,9,2026-12-21,0,406
+RO-U011500,D4,V0510,AC gas refill,ac,75,general,1,Wear & scheduled,9,2026-12-21,51,416
+RO-U011501,D4,V0593,Wiper replacement,general,30,general|lift,1,Wear & scheduled,9,2026-12-21,8,493
+RO-U011502,D4,V0089,AC gas refill,ac,45,general,1,Wear & scheduled,9,2026-12-21,142,600
+RO-U011503,D5,V0210,AC compressor,ac,300,general|lift,1,Wear & scheduled,9,2026-12-21,59,600
+RO-U011504,D5,V1891,Front strut replacement,suspension,135,lift,1,Wear & scheduled,9,2026-12-21,241,600
+RO-U011505,D5,V0847,AC gas refill,ac,75,general,1,Wear & scheduled,9,2026-12-21,135,600
+RO-U011506,D5,V0971,AC gas refill,ac,90,general,1,Wear & scheduled,9,2026-12-21,47,466
+RO-U011507,D5,V1811,Front strut replacement,suspension,270,lift,1,Wear & scheduled,9,2026-12-21,31,600
+RO-U011508,D5,V0797,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,51,500
+RO-U011509,D5,V0237,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,207,600
+RO-U011510,D5,V1624,Clutch replacement,engine,165,lift,2,Accident / damage,9,2026-12-21,209,600
+RO-U011511,D5,V1512,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,281,562
+RO-U011512,D5,V0584,Wheel alignment,alignment,90,alignment,1,Wear & scheduled,9,2026-12-21,119,498
+RO-U011513,D5,V0679,General inspection,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,0,564
+RO-U011514,D5,V1626,Engine tune-up,engine,150,general|lift,1,Wear & scheduled,9,2026-12-21,34,575
+RO-U011515,D5,V0816,Wheel alignment,alignment,75,alignment,1,Wear & scheduled,9,2026-12-21,43,450
+RO-U011516,D5,V1113,Battery replacement,electrical,30,general|lift,1,Wear & scheduled,9,2026-12-21,44,351
+RO-U011517,D5,V0210,Front strut replacement,suspension,210,lift,2,Fleet / management request,9,2026-12-21,1,571
+RO-U011518,D5,V0343,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,299,600
+RO-U011519,D5,V0717,General inspection,general,105,general|lift,1,Wear & scheduled,9,2026-12-21,33,600
+RO-U011520,D5,V0186,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,242,600
+RO-U011521,D5,V0125,Oil service,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,212,600
+RO-U011522,D5,V0104,Wheel alignment,alignment,45,alignment,1,Wear & scheduled,9,2026-12-21,24,353
+RO-U011523,D5,V1523,Wiper replacement,general,45,general|lift,1,Wear & scheduled,9,2026-12-21,290,600
+RO-U011524,D5,V1844,Oil service,general,75,general|lift,1,Wear & scheduled,9,2026-12-21,13,584

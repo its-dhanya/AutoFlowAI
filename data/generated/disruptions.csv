@@ -1,0 +1,228 @@
+disruption_id,period,dealer_id,type,target_id,day_index,date,start_min,duration_min,cause,surprise
+X00001,history,D2,tech_absent,D2-T01,-60,2026-09-15,0,600,Training,1
+X00002,history,D1,tech_absent,D1-T12,-59,2026-09-16,0,600,Family emergency,0
+X00003,history,D3,tech_absent,D3-T07,-59,2026-09-16,0,600,Training,0
+X00004,history,D1,tech_absent,D1-T10,-58,2026-09-17,0,600,Sick leave,1
+X00005,history,D1,bay_down,D1-B02,-58,2026-09-17,208,270,Compressor failure,1
+X00006,history,D2,tech_absent,D2-T06,-58,2026-09-17,0,600,Family emergency,0
+X00007,history,D3,tech_absent,D3-T10,-58,2026-09-17,0,300,Family emergency,1
+X00008,history,D1,tech_absent,D1-T13,-57,2026-09-18,0,600,Sick leave,0
+X00009,history,D3,bay_down,D3-B06,-56,2026-09-21,182,285,Lift hydraulic fault,1
+X00010,history,D1,tech_absent,D1-T07,-55,2026-09-22,0,600,Sick leave,0
+X00011,history,D5,bay_down,D5-B03,-55,2026-09-22,34,360,Compressor failure,1
+X00012,history,D2,tech_absent,D2-T07,-53,2026-09-24,0,600,Family emergency,0
+X00013,history,D3,bay_down,D3-B06,-53,2026-09-24,87,360,Equipment calibration,1
+X00014,history,D1,tech_absent,D1-T05,-52,2026-09-25,0,600,Training,1
+X00015,history,D4,bay_down,D4-B02,-52,2026-09-25,3,420,Equipment calibration,1
+X00016,history,D1,tech_absent,D1-T06,-51,2026-09-28,0,600,Family emergency,1
+X00017,history,D2,tech_absent,D2-T11,-51,2026-09-28,0,300,Family emergency,1
+X00018,history,D3,bay_down,D3-B05,-51,2026-09-28,217,450,Compressor failure,1
+X00019,history,D1,tech_absent,D1-T06,-50,2026-09-29,0,600,Training,1
+X00020,history,D5,tech_absent,D5-T07,-50,2026-09-29,0,300,Training,0
+X00021,history,D2,tech_absent,D2-T01,-49,2026-09-30,0,600,Training,0
+X00022,history,D2,tech_absent,D2-T07,-49,2026-09-30,0,600,Training,0
+X00023,history,D3,bay_down,D3-B06,-49,2026-09-30,120,240,Compressor failure,1
+X00024,history,D1,tech_absent,D1-T01,-48,2026-10-01,0,600,Family emergency,0
+X00025,history,D1,tech_absent,D1-T11,-48,2026-10-01,0,600,Sick leave,0
+X00026,history,D1,bay_down,D1-B04,-48,2026-10-01,77,60,Equipment calibration,1
+X00027,history,D2,bay_down,D2-B01,-48,2026-10-01,14,435,Compressor failure,1
+X00028,history,D1,bay_down,D1-B03,-47,2026-10-02,183,480,Equipment calibration,1
+X00029,history,D2,bay_down,D2-B01,-47,2026-10-02,244,285,Compressor failure,1
+X00030,history,D5,tech_absent,D5-T03,-47,2026-10-02,0,600,Training,0
+X00031,history,D1,tech_absent,D1-T08,-46,2026-10-05,0,600,Sick leave,0
+X00032,history,D1,tech_absent,D1-T15,-46,2026-10-05,0,300,Training,0
+X00033,history,D4,tech_absent,D4-T01,-46,2026-10-05,0,600,Family emergency,0
+X00034,history,D4,bay_down,D4-B01,-46,2026-10-05,154,315,Compressor failure,1
+X00035,history,D5,tech_absent,D5-T07,-46,2026-10-05,0,600,Training,1
+X00036,history,D5,tech_absent,D5-T01,-45,2026-10-06,0,600,Family emergency,1
+X00037,history,D1,tech_absent,D1-T01,-44,2026-10-07,0,600,Family emergency,1
+X00038,history,D1,bay_down,D1-B01,-43,2026-10-08,210,270,Equipment calibration,1
+X00039,history,D2,tech_absent,D2-T03,-43,2026-10-08,0,600,Sick leave,0
+X00040,history,D2,tech_absent,D2-T07,-43,2026-10-08,0,600,Family emergency,1
+X00041,history,D3,tech_absent,D3-T12,-43,2026-10-08,0,600,Training,0
+X00042,history,D5,tech_absent,D5-T03,-43,2026-10-08,0,300,Training,1
+X00043,history,D5,bay_down,D5-B04,-43,2026-10-08,203,405,Lift hydraulic fault,1
+X00044,history,D2,bay_down,D2-B08,-42,2026-10-09,45,345,Compressor failure,1
+X00045,history,D3,tech_absent,D3-T03,-42,2026-10-09,0,600,Training,0
+X00046,history,D4,tech_absent,D4-T01,-42,2026-10-09,0,600,Training,0
+X00047,history,D5,tech_absent,D5-T06,-42,2026-10-09,0,600,Sick leave,0
+X00048,history,D5,tech_absent,D5-T08,-42,2026-10-09,0,600,Family emergency,1
+X00049,history,D2,tech_absent,D2-T12,-41,2026-10-12,0,600,Family emergency,0
+X00050,history,D4,tech_absent,D4-T05,-41,2026-10-12,0,600,Training,0
+X00051,history,D5,tech_absent,D5-T05,-41,2026-10-12,0,600,Family emergency,0
+X00052,history,D3,tech_absent,D3-T01,-38,2026-10-15,0,600,Family emergency,1
+X00053,history,D3,tech_absent,D3-T02,-38,2026-10-15,0,600,Family emergency,1
+X00054,history,D3,tech_absent,D3-T11,-38,2026-10-15,0,600,Family emergency,0
+X00055,history,D4,tech_absent,D4-T04,-38,2026-10-15,0,600,Sick leave,0
+X00056,history,D5,tech_absent,D5-T09,-37,2026-10-16,0,300,Family emergency,1
+X00057,history,D1,tech_absent,D1-T06,-36,2026-10-19,0,600,Training,0
+X00058,history,D2,tech_absent,D2-T09,-36,2026-10-19,0,600,Sick leave,0
+X00059,history,D3,bay_down,D3-B04,-36,2026-10-19,270,330,Compressor failure,1
+X00060,history,D5,tech_absent,D5-T08,-36,2026-10-19,0,600,Sick leave,0
+X00061,history,D4,tech_absent,D4-T06,-35,2026-10-20,0,600,Sick leave,0
+X00062,history,D4,bay_down,D4-B06,-35,2026-10-20,50,240,Lift hydraulic fault,1
+X00063,history,D5,tech_absent,D5-T04,-35,2026-10-20,0,600,Sick leave,1
+X00064,history,D2,tech_absent,D2-T12,-34,2026-10-21,0,300,Sick leave,0
+X00065,history,D4,tech_absent,D4-T06,-34,2026-10-21,0,600,Training,0
+X00066,history,D5,bay_down,D5-B05,-34,2026-10-21,200,105,Equipment calibration,1
+X00067,history,D4,tech_absent,D4-T01,-32,2026-10-23,0,600,Training,0
+X00068,history,D4,tech_absent,D4-T07,-32,2026-10-23,0,600,Sick leave,1
+X00069,history,D5,tech_absent,D5-T02,-32,2026-10-23,0,600,Training,1
+X00070,history,D3,tech_absent,D3-T08,-31,2026-10-26,0,600,Training,1
+X00071,history,D1,tech_absent,D1-T11,-30,2026-10-27,0,600,Sick leave,1
+X00072,history,D3,tech_absent,D3-T05,-30,2026-10-27,0,600,Sick leave,0
+X00073,history,D4,tech_absent,D4-T01,-30,2026-10-27,0,600,Sick leave,1
+X00074,history,D1,tech_absent,D1-T10,-29,2026-10-28,0,600,Training,0
+X00075,history,D2,tech_absent,D2-T04,-29,2026-10-28,0,600,Training,0
+X00076,history,D3,tech_absent,D3-T04,-29,2026-10-28,0,600,Family emergency,0
+X00077,history,D3,tech_absent,D3-T07,-29,2026-10-28,0,600,Training,0
+X00078,history,D3,tech_absent,D3-T11,-29,2026-10-28,0,600,Family emergency,0
+X00079,history,D3,bay_down,D3-B08,-29,2026-10-28,188,60,Equipment calibration,1
+X00080,history,D1,bay_down,D1-B01,-28,2026-10-29,121,90,Lift hydraulic fault,1
+X00081,history,D1,bay_down,D1-B08,-27,2026-10-30,139,195,Compressor failure,1
+X00082,history,D3,bay_down,D3-B07,-27,2026-10-30,274,300,Compressor failure,1
+X00083,history,D4,tech_absent,D4-T09,-27,2026-10-30,0,600,Family emergency,0
+X00084,history,D5,tech_absent,D5-T10,-27,2026-10-30,0,600,Sick leave,1
+X00085,history,D1,bay_down,D1-B02,-26,2026-11-02,41,345,Compressor failure,1
+X00086,history,D2,tech_absent,D2-T07,-26,2026-11-02,0,600,Family emergency,0
+X00087,history,D1,tech_absent,D1-T04,-25,2026-11-03,0,600,Sick leave,1
+X00088,history,D3,tech_absent,D3-T02,-25,2026-11-03,0,600,Family emergency,0
+X00089,history,D4,tech_absent,D4-T09,-25,2026-11-03,0,600,Sick leave,0
+X00090,history,D3,tech_absent,D3-T10,-24,2026-11-04,0,600,Family emergency,0
+X00091,history,D1,tech_absent,D1-T15,-23,2026-11-05,0,600,Family emergency,0
+X00092,history,D1,bay_down,D1-B09,-23,2026-11-05,107,150,Lift hydraulic fault,1
+X00093,history,D2,tech_absent,D2-T07,-23,2026-11-05,0,600,Training,0
+X00094,history,D3,tech_absent,D3-T08,-23,2026-11-05,0,600,Sick leave,1
+X00095,history,D5,tech_absent,D5-T02,-23,2026-11-05,0,300,Sick leave,0
+X00096,history,D1,tech_absent,D1-T01,-22,2026-11-06,0,600,Family emergency,0
+X00097,history,D2,tech_absent,D2-T05,-22,2026-11-06,0,600,Sick leave,1
+X00098,history,D5,tech_absent,D5-T02,-22,2026-11-06,0,600,Sick leave,0
+X00099,history,D1,bay_down,D1-B04,-21,2026-11-09,41,465,Compressor failure,1
+X00100,history,D2,tech_absent,D2-T04,-21,2026-11-09,0,600,Training,1
+X00101,history,D3,bay_down,D3-B04,-21,2026-11-09,251,255,Lift hydraulic fault,1
+X00102,history,D4,tech_absent,D4-T10,-21,2026-11-09,0,600,Sick leave,1
+X00103,history,D1,tech_absent,D1-T15,-20,2026-11-10,0,600,Sick leave,0
+X00104,history,D2,tech_absent,D2-T03,-20,2026-11-10,0,600,Training,0
+X00105,history,D5,tech_absent,D5-T03,-20,2026-11-10,0,600,Sick leave,0
+X00106,history,D2,tech_absent,D2-T03,-19,2026-11-11,0,300,Sick leave,1
+X00107,history,D1,tech_absent,D1-T04,-18,2026-11-12,0,600,Family emergency,0
+X00108,history,D1,tech_absent,D1-T08,-18,2026-11-12,0,600,Sick leave,0
+X00109,history,D2,tech_absent,D2-T05,-18,2026-11-12,0,600,Training,0
+X00110,history,D2,tech_absent,D2-T08,-18,2026-11-12,0,600,Family emergency,1
+X00111,history,D4,tech_absent,D4-T08,-17,2026-11-13,0,600,Sick leave,0
+X00112,history,D2,bay_down,D2-B01,-16,2026-11-16,200,285,Lift hydraulic fault,1
+X00113,history,D5,tech_absent,D5-T06,-16,2026-11-16,0,600,Training,0
+X00114,history,D5,tech_absent,D5-T07,-16,2026-11-16,0,600,Family emergency,1
+X00115,history,D1,tech_absent,D1-T05,-15,2026-11-17,0,600,Sick leave,1
+X00116,history,D1,tech_absent,D1-T06,-15,2026-11-17,0,600,Training,0
+X00117,history,D1,bay_down,D1-B01,-14,2026-11-18,43,180,Lift hydraulic fault,1
+X00118,history,D4,tech_absent,D4-T05,-14,2026-11-18,0,600,Training,0
+X00119,history,D4,bay_down,D4-B04,-14,2026-11-18,96,345,Compressor failure,1
+X00120,history,D5,tech_absent,D5-T07,-14,2026-11-18,0,600,Family emergency,1
+X00121,history,D4,tech_absent,D4-T07,-13,2026-11-19,0,300,Family emergency,1
+X00122,history,D2,tech_absent,D2-T10,-12,2026-11-20,0,600,Family emergency,1
+X00123,history,D4,tech_absent,D4-T08,-12,2026-11-20,0,600,Sick leave,1
+X00124,history,D1,tech_absent,D1-T03,-11,2026-11-23,0,600,Sick leave,0
+X00125,history,D1,tech_absent,D1-T15,-11,2026-11-23,0,600,Training,0
+X00126,history,D2,bay_down,D2-B04,-11,2026-11-23,164,150,Lift hydraulic fault,1
+X00127,history,D5,tech_absent,D5-T07,-11,2026-11-23,0,600,Family emergency,1
+X00128,history,D1,tech_absent,D1-T11,-10,2026-11-24,0,600,Family emergency,0
+X00129,history,D5,bay_down,D5-B03,-10,2026-11-24,152,270,Compressor failure,1
+X00130,history,D2,tech_absent,D2-T03,-9,2026-11-25,0,600,Sick leave,0
+X00131,history,D3,tech_absent,D3-T07,-9,2026-11-25,0,600,Sick leave,0
+X00132,history,D4,tech_absent,D4-T08,-9,2026-11-25,0,600,Family emergency,0
+X00133,history,D2,tech_absent,D2-T02,-8,2026-11-26,0,600,Sick leave,0
+X00134,history,D4,tech_absent,D4-T07,-8,2026-11-26,0,600,Family emergency,0
+X00135,history,D5,tech_absent,D5-T03,-7,2026-11-27,0,600,Family emergency,1
+X00136,history,D3,bay_down,D3-B03,-6,2026-11-30,14,75,Compressor failure,1
+X00137,history,D4,tech_absent,D4-T04,-6,2026-11-30,0,600,Sick leave,1
+X00138,history,D5,tech_absent,D5-T04,-6,2026-11-30,0,600,Sick leave,0
+X00139,history,D2,tech_absent,D2-T12,-5,2026-12-01,0,600,Family emergency,1
+X00140,history,D4,tech_absent,D4-T09,-5,2026-12-01,0,600,Training,0
+X00141,history,D3,tech_absent,D3-T12,-4,2026-12-02,0,600,Sick leave,0
+X00142,history,D4,tech_absent,D4-T08,-4,2026-12-02,0,600,Training,1
+X00143,history,D4,tech_absent,D4-T09,-4,2026-12-02,0,300,Training,1
+X00144,history,D5,tech_absent,D5-T06,-4,2026-12-02,0,600,Sick leave,1
+X00145,history,D1,tech_absent,D1-T14,-3,2026-12-03,0,600,Training,0
+X00146,history,D5,tech_absent,D5-T04,-3,2026-12-03,0,600,Family emergency,0
+X00147,history,D1,tech_absent,D1-T07,-2,2026-12-04,0,300,Sick leave,1
+X00148,history,D3,bay_down,D3-B07,-2,2026-12-04,44,450,Compressor failure,1
+X00149,history,D3,tech_absent,D3-T07,-1,2026-12-07,0,600,Training,0
+X00150,history,D4,tech_absent,D4-T06,-1,2026-12-07,0,600,Sick leave,1
+X00151,upcoming,D1,bay_down,D1-B02,0,2026-12-08,61,105,Lift hydraulic fault,1
+X00152,upcoming,D5,tech_absent,D5-T08,0,2026-12-08,0,600,Training,0
+X00153,upcoming,D2,tech_absent,D2-T07,1,2026-12-09,0,600,Training,1
+X00154,upcoming,D5,tech_absent,D5-T04,1,2026-12-09,0,600,Training,1
+X00155,upcoming,D2,tech_absent,D2-T11,2,2026-12-10,0,600,Sick leave,0
+X00156,upcoming,D5,tech_absent,D5-T08,2,2026-12-10,0,600,Sick leave,1
+X00157,upcoming,D2,tech_absent,D2-T01,4,2026-12-14,0,600,Family emergency,1
+X00158,upcoming,D3,tech_absent,D3-T10,4,2026-12-14,0,600,Sick leave,1
+X00159,upcoming,D4,tech_absent,D4-T07,4,2026-12-14,0,600,Sick leave,1
+X00160,upcoming,D1,tech_absent,D1-T11,6,2026-12-16,0,600,Family emergency,1
+X00161,upcoming,D2,tech_absent,D2-T12,6,2026-12-16,0,600,Family emergency,1
+X00162,upcoming,D4,tech_absent,D4-T03,6,2026-12-16,0,600,Family emergency,0
+X00163,upcoming,D5,tech_absent,D5-T02,6,2026-12-16,0,600,Sick leave,1
+X00164,upcoming,D2,tech_absent,D2-T04,7,2026-12-17,0,600,Training,0
+X00165,upcoming,D2,tech_absent,D2-T08,7,2026-12-17,0,600,Sick leave,0
+X00166,upcoming,D2,tech_absent,D2-T10,7,2026-12-17,0,600,Family emergency,0
+X00167,upcoming,D3,tech_absent,D3-T01,7,2026-12-17,0,600,Training,1
+X00168,upcoming,D3,tech_absent,D3-T03,7,2026-12-17,0,300,Training,1
+X00169,upcoming,D3,tech_absent,D3-T05,7,2026-12-17,0,600,Family emergency,0
+X00170,upcoming,D3,tech_absent,D3-T08,7,2026-12-17,0,600,Sick leave,1
+X00171,upcoming,D1,tech_absent,D1-T01,8,2026-12-18,0,600,Sick leave,1
+X00172,upcoming,D1,tech_absent,D1-T10,9,2026-12-21,0,600,Sick leave,0
+X00173,upcoming,D2,tech_absent,D2-T02,9,2026-12-21,0,600,Training,0
+X00174,upcoming,D3,tech_absent,D3-T11,9,2026-12-21,0,600,Sick leave,1
+X00175,upcoming,D4,tech_absent,D4-T03,9,2026-12-21,0,600,Training,1
+X00176,upcoming,D2,part_delayed,ACG-UNI-OE,0,2026-12-08,0,2325,Wrong part shipped,1
+X00177,upcoming,D2,part_delayed,BP-BRE-OE,0,2026-12-08,0,2175,Supplier backorder,1
+X00178,upcoming,D3,part_delayed,ACG-UNI-OE,0,2026-12-08,0,2235,Wrong part shipped,1
+X00179,upcoming,D5,part_delayed,OIL-SWI-OE,0,2026-12-08,0,1485,Wrong part shipped,1
+X00180,upcoming,D1,part_delayed,BD-I20-OE,1,2026-12-09,0,3105,Transport delay,1
+X00181,upcoming,D1,part_delayed,AIR-BRE-OE,1,2026-12-09,0,1035,Supplier backorder,1
+X00182,upcoming,D3,part_delayed,BP-CRE-OE,1,2026-12-09,0,2580,Wrong part shipped,1
+X00183,upcoming,D4,part_delayed,OIL-NEX-OE,1,2026-12-09,0,4275,Wrong part shipped,1
+X00184,upcoming,D4,part_delayed,ALT-I20-OE,1,2026-12-09,0,855,Wrong part shipped,1
+X00185,upcoming,D4,part_delayed,CLT-SWI-OE,1,2026-12-09,0,2100,Supplier backorder,1
+X00186,upcoming,D2,part_delayed,BD-BRE-OE,2,2026-12-10,0,2805,Supplier backorder,1
+X00187,upcoming,D2,part_delayed,BAT-INN-OE,2,2026-12-10,0,1650,Transport delay,1
+X00188,upcoming,D3,part_delayed,OIL-SWI-OE,2,2026-12-10,0,4215,Supplier backorder,1
+X00189,upcoming,D4,part_delayed,STR-CIT-AM,2,2026-12-10,0,4080,Wrong part shipped,1
+X00190,upcoming,D4,part_delayed,BAT-INN-OE,2,2026-12-10,0,1185,Transport delay,1
+X00191,upcoming,D4,part_delayed,ALT-BAL-OE,2,2026-12-10,0,2100,Supplier backorder,1
+X00192,upcoming,D4,part_delayed,OIL-CIT-OE,2,2026-12-10,0,4065,Transport delay,1
+X00193,upcoming,D4,part_delayed,WIP-CRE-OE,2,2026-12-10,0,1245,Supplier backorder,1
+X00194,upcoming,D5,part_delayed,BAT-CRE-AM,2,2026-12-10,0,885,Wrong part shipped,1
+X00195,upcoming,D1,part_delayed,BD-BAL-OE,3,2026-12-11,0,3750,Wrong part shipped,1
+X00196,upcoming,D1,part_delayed,ACC-HIL-OE,3,2026-12-11,0,5025,Transport delay,1
+X00197,upcoming,D3,part_delayed,ACC-NEX-OE,3,2026-12-11,0,1515,Wrong part shipped,1
+X00198,upcoming,D1,part_delayed,STR-BAL-OE,4,2026-12-14,0,4500,Wrong part shipped,1
+X00199,upcoming,D2,part_delayed,BP-CIT-AM,4,2026-12-14,0,945,Supplier backorder,1
+X00200,upcoming,D2,part_delayed,ACG-UNI-OE,4,2026-12-14,0,2640,Supplier backorder,1
+X00201,upcoming,D2,part_delayed,OIL-INN-AM,4,2026-12-14,0,4710,Supplier backorder,1
+X00202,upcoming,D3,part_delayed,BP-CRE-OE,4,2026-12-14,0,1605,Supplier backorder,1
+X00203,upcoming,D4,part_delayed,BP-BRE-OE,4,2026-12-14,0,3210,Transport delay,1
+X00204,upcoming,D4,part_delayed,BAT-CIT-OE,4,2026-12-14,0,2910,Transport delay,1
+X00205,upcoming,D5,part_delayed,ACG-UNI-OE,4,2026-12-14,0,1770,Wrong part shipped,1
+X00206,upcoming,D1,part_delayed,OIL-HIL-OE,5,2026-12-15,0,4500,Transport delay,1
+X00207,upcoming,D1,part_delayed,OIL-BRE-AM,5,2026-12-15,0,1905,Supplier backorder,1
+X00208,upcoming,D3,part_delayed,BP-NEX-OE,5,2026-12-15,0,1365,Supplier backorder,1
+X00209,upcoming,D3,part_delayed,BP-SWI-OE,5,2026-12-15,0,2880,Wrong part shipped,1
+X00210,upcoming,D4,part_delayed,BAT-BRE-OE,5,2026-12-15,0,1125,Supplier backorder,1
+X00211,upcoming,D2,part_delayed,BP-CIT-OE,6,2026-12-16,0,1110,Supplier backorder,1
+X00212,upcoming,D5,part_delayed,BP-SEL-OE,6,2026-12-16,0,2070,Wrong part shipped,1
+X00213,upcoming,D1,part_delayed,CLT-CRE-OE,7,2026-12-17,0,2325,Supplier backorder,1
+X00214,upcoming,D3,part_delayed,ALT-I20-OE,7,2026-12-17,0,2460,Supplier backorder,1
+X00215,upcoming,D3,part_delayed,ACG-UNI-OE,7,2026-12-17,0,2265,Wrong part shipped,1
+X00216,upcoming,D4,part_delayed,ALT-BAL-OE,7,2026-12-17,0,4530,Transport delay,1
+X00217,upcoming,D5,part_delayed,BAT-CIT-OE,7,2026-12-17,0,1680,Transport delay,1
+X00218,upcoming,D5,part_delayed,AIR-CRE-OE,7,2026-12-17,0,4185,Supplier backorder,1
+X00219,upcoming,D1,part_delayed,BD-NEX-OE,8,2026-12-18,0,2715,Transport delay,1
+X00220,upcoming,D1,part_delayed,BP-CIT-OE,8,2026-12-18,0,3885,Wrong part shipped,1
+X00221,upcoming,D2,part_delayed,BP-SWI-OE,8,2026-12-18,0,2835,Transport delay,1
+X00222,upcoming,D3,part_delayed,CLT-NEX-OE,8,2026-12-18,0,1665,Transport delay,1
+X00223,upcoming,D4,part_delayed,STR-INN-OE,8,2026-12-18,0,4335,Supplier backorder,1
+X00224,upcoming,D5,part_delayed,BP-SEL-AM,8,2026-12-18,0,4320,Transport delay,1
+X00225,upcoming,D3,part_delayed,WIP-CIT-OE,9,2026-12-21,0,1065,Transport delay,1
+X00226,upcoming,D4,part_delayed,WIP-NEX-OE,9,2026-12-21,0,2130,Wrong part shipped,1
+X00227,upcoming,D4,part_delayed,ACG-UNI-OE,9,2026-12-21,0,1440,Wrong part shipped,1
