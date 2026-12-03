@@ -54,3 +54,18 @@ Compares first-come-first-served, a priority greedy (roughly a sensible service 
 On 7 of 9 datasets the solver reaches zero late jobs at every time limit. On the 2 hardest (100 and 150
 orders, dataset 1) results vary a lot between runs, even at 60 s, which is the main open issue.
 Full plans use 30 s and disruption replans 5 s (`orchestrator.PLAN_SECONDS` / `REPLAN_SECONDS`).
+
+## Formal verification (Microsoft Z3)
+
+The optimiser (OR-Tools CP-SAT) finds a plan; [`backend/app/verify.py`](backend/app/verify.py) independently *proves* it legal with
+Z3, a different engine and encoding. Every plan returned by `/api/recovery/plan` and every disruption replan carries a
+`verification` block, and `approve` refuses a plan Z3 cannot verify.
+
+| Check | What Z3 proves | If it fails |
+|---|---|---|
+| Schedule rules | skill match, bay type, duration, inside shift, parts ready, no technician/bay double-booking | unsat core names the exact rule and job, e.g. `skill\|RO-1003` |
+| Sourcing rules | stock exists at the source, part fits the vehicle, interchange is OEM-approved, units cover the shortage, ETAs match the transfer table, no job starts before its part arrives | names the rule, e.g. `stock\|D3\|BP-100` |
+| Deferral audit | for each deferred job, no free slot exists without moving other jobs | returns the slot (tech, bay, start) as a witness |
+
+Cost: ~15 ms on the demo, ~1.4 s for a 252-order week (4,469 rules). Tests: `tests/test_verify.py` tampers with plans and checks
+Z3 names the broken rule. Z3's Python API is not thread-safe, so verification is serialised with a lock.

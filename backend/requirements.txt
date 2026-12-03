@@ -3,3 +3,4 @@ uvicorn
 ortools
 pytest
 httpx
+z3-solver

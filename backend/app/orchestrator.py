@@ -2,7 +2,7 @@
 import copy, os, time
 from concurrent.futures import ThreadPoolExecutor
 from .data import HOME, DEALERS, seed
-from . import shortage, sourcing, scheduler, kpi
+from . import shortage, sourcing, scheduler, kpi, verify
 from .parts import avail
 
 STATE = seed()
@@ -73,8 +73,9 @@ def plan(policy, weights=None, prev=None, state=None, workers=8):
     cost = sum(l["qty"] * l["unit_price"] + l["fee"] for r in res if r["feasible"] for l in r["lines"])
     short_ros = det["blocked"]
     violations = scheduler.validate(sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
+    proof = verify.verify_plan(s, det["groups"], res, sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
     return {"policy": policy, "sourcing": res, "ready": ready, "schedule": sol["schedule"], "solver": sol,
-            "violations": violations, "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, cost,
+            "violations": violations, "verification": proof, "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, cost,
                                                           sol["solve_ms"], short_ros)}
 
 
@@ -112,6 +113,8 @@ def approve(policy, weights=None, prev=None, proposal=None):
     pl = proposal or plan(policy, weights, prev)
     if pl["violations"]:
         raise ValueError("Plan violates constraints: " + "; ".join(pl["violations"]))
+    if not pl["verification"]["verified"]:
+        raise ValueError("Z3 could not verify the plan; failed rules: " + "; ".join(pl["verification"]["failed"]))
     for r in pl["sourcing"]:
         for l in r.get("lines", []):
             k = (l["dealer"], l["part"]); s["inv"][k]["reserved"] += l["qty"]
