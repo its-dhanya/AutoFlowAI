@@ -1,10 +1,18 @@
 """Module E/F: recovery orchestration, approval, disruptions and diffing."""
-import copy, time
+import copy, os, time
+from concurrent.futures import ThreadPoolExecutor
 from .data import HOME, DEALERS, seed
 from . import shortage, sourcing, scheduler, kpi
 from .parts import avail
 
 STATE = seed()
+
+# Solver time budgets. A full plan runs rarely (morning plan, shortage recovery) and benefits from more time:
+# on hard 150-order benchmarks 30 s gives ~3-4x lower weighted lateness than 5 s (bench/quality.py).
+# Replans after a disruption start from the approved plan, so 5 s is enough. The solver stops early when it
+# proves a plan optimal, so small cases (like the demo) return instantly either way.
+PLAN_SECONDS = 30.0
+REPLAN_SECONDS = 5.0
 
 
 def reset():
@@ -46,7 +54,7 @@ def current_schedule(state=None):
     return scheduler.solve(s["ros"], s["techs"], s["bays"], ready), ready, det
 
 
-def plan(policy, weights=None, prev=None, state=None):
+def plan(policy, weights=None, prev=None, state=None, workers=8):
     s = state or STATE
     det = shortage.detect(s)
     res = [sourcing.source_group(s, g, policy, weights) for g in det["groups"]]
@@ -60,7 +68,8 @@ def plan(policy, weights=None, prev=None, state=None):
         else:
             for x in g["ros"]:
                 ready[x["ro"]] = None
-    sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev)
+    sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
+                          time_limit=REPLAN_SECONDS if prev else PLAN_SECONDS)
     cost = sum(l["qty"] * l["unit_price"] + l["fee"] for r in res if r["feasible"] for l in r["lines"])
     short_ros = det["blocked"]
     violations = scheduler.validate(sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
@@ -85,7 +94,12 @@ def baseline(state=None):
 def recovery(weights=None, prev=None):
     s = STATE
     det = shortage.detect(s)
-    plans = {p: plan(p, weights, prev) for p in sourcing.POLICIES}
+    # The three sourcing policies are independent: solve them at the same time, sharing the CPU cores.
+    # (CP-SAT runs outside Python's GIL, so threads give real parallelism here.)
+    w = max(3, (os.cpu_count() or 4) // len(sourcing.POLICIES))
+    with ThreadPoolExecutor(len(sourcing.POLICIES)) as ex:
+        futs = {p: ex.submit(plan, p, weights, prev, None, w) for p in sourcing.POLICIES}
+        plans = {p: f.result() for p, f in futs.items()}
     for p, pl in plans.items():
         others = {k: v["sourcing"][0] for k, v in plans.items() if k != p and v["sourcing"]}
         pl["explanations"] = [sourcing.explain(r, {k: (plans[k]["sourcing"][i]) for k in others})

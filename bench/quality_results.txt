@@ -1,0 +1,14 @@
+50 1 fifo: def 0 late 13 wlate 3924  greedy: def 0 late 0 wlate 0  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+50 2 fifo: def 0 late 8 wlate 3022  greedy: def 0 late 0 wlate 0  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+50 3 fifo: def 2 late 16 wlate 6241  greedy: def 0 late 0 wlate 0  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+100 1 fifo: def 5 late 25 wlate 12248  greedy: def 1 late 9 wlate 238  s5: def 0 late 9 wlate 803  s30: def 0 late 7 wlate 2185  ref: def 0 late 6 wlate 263
+100 2 fifo: def 0 late 19 wlate 7109  greedy: def 0 late 1 wlate 18  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+100 3 fifo: def 1 late 29 wlate 14289  greedy: def 0 late 0 wlate 0  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+150 1 fifo: def 6 late 45 wlate 38092  greedy: def 2 late 11 wlate 1602  s5: def 0 late 12 wlate 1591  s30: def 0 late 7 wlate 1112  ref: def 0 late 29 wlate 8963
+150 2 fifo: def 0 late 24 wlate 9738  greedy: def 0 late 7 wlate 205  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+150 3 fifo: def 4 late 43 wlate 23100  greedy: def 1 late 16 wlate 558  s5: def 0 late 0 wlate 0  s30: def 0 late 0 wlate 0  ref: def 0 late 0 wlate 0
+
+Averages (deferred / late jobs / weighted lateness)
+  50 orders    fifo:  0.7 /  12.3 /     4396   greedy:  0.0 /   0.0 /        0       s5:  0.0 /   0.0 /        0      s30:  0.0 /   0.0 /        0      ref:  0.0 /   0.0 /        0
+ 100 orders    fifo:  2.0 /  24.3 /    11215   greedy:  0.3 /   3.3 /       85       s5:  0.0 /   3.0 /      268      s30:  0.0 /   2.3 /      728      ref:  0.0 /   2.0 /       88
+ 150 orders    fifo:  3.3 /  37.3 /    23643   greedy:  1.0 /  11.3 /      788       s5:  0.0 /   4.0 /      530      s30:  0.0 /   2.3 /      371      ref:  0.0 /   9.7 /     2988
