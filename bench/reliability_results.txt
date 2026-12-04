@@ -29,3 +29,38 @@ budget 15.0s x 4 repeats, flags ['PORTFOLIO_PARALLEL=True']
   data-D1-5d  252 orders | deferred [8, 8, 9, 8] late [20, 20, 20, 20] wlate [21650, 21650, 13317, 21650] | cost mean    7147567 worst    7789317 | wall 15.4s
   data-D2-5d  173 orders | deferred [1, 1, 1, 1] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean     864000 worst     864000 | wall 14.3s
 TOTAL mean cost 8015445
+
+== Round 2 (2026-12-04). Same 6 instances, 15 s x 4. Machine was busier than round 1, so compare only within this round. ==
+
+-- A: original code (HEAD bb9a6f6). Note the walls: the greedy floor ran after the budget, so plans overran by ~1-2 s --
+budget 15.0s x 4 repeats, flags []
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [9, 8, 6, 5] wlate [465, 536, 544, 485] | cost mean        508 worst        544 | wall 15.4s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [6, 7, 6, 9] wlate [1017, 1096, 1094, 1185] | cost mean       1098 worst       1185 | wall 15.7s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.7s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.8s
+  data-D1-5d  252 orders | deferred [7, 7, 8, 7] late [11, 22, 17, 16] wlate [6915, 13105, 10687, 8272] | cost mean    6273745 worst    6922687 | wall 16.9s
+  data-D2-5d  173 orders | deferred [0, 0, 0, 0] late [0, 1, 0, 0] wlate [0, 1, 0, 0] | cost mean          0 worst          1 | wall 15.8s
+TOTAL mean cost 6275350
+
+-- B: repair pass (LNS) with 40% of the budget: REJECTED, D1 went to 8-9 deferrals (the rolling solve needs the time) --
+budget 15.0s x 4 repeats, flags []
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [6, 9, 12, 12] wlate [810, 695, 1419, 5838] | cost mean       2190 worst       5838 | wall 14.9s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [12, 11, 11, 13] wlate [1441, 1240, 1214, 1229] | cost mean       1281 worst       1441 | wall 14.9s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 9.8s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 10.2s
+  data-D1-5d  252 orders | deferred [8, 9, 8, 8] late [26, 34, 18, 28] wlate [11948, 26174, 12293, 14992] | cost mean    7144352 worst    7802174 | wall 14.9s
+  data-D2-5d  173 orders | deferred [0, 0, 0, 0] late [0, 3, 0, 0] wlate [0, 56, 0, 0] | cost mean         14 worst         56 | wall 14.9s
+TOTAL mean cost 7147837
+
+-- C: final (hint fix + greedy floor inside the budget, 4 orderings). Walls now 15.0 s; quality within noise of A --
+budget 15.0s x 4 repeats, flags []
+   gen100-s1  100 orders | deferred [0, 0, 0, 0] late [11, 7, 11, 9] wlate [1498, 767, 1064, 1057] | cost mean       1096 worst       1498 | wall 15.0s
+   gen150-s1  150 orders | deferred [0, 0, 0, 0] late [10, 10, 15, 13] wlate [1220, 1282, 1506, 1311] | cost mean       1330 worst       1506 | wall 15.0s
+   gen150-s2  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.0s
+   gen150-s3  150 orders | deferred [0, 0, 0, 0] late [0, 0, 0, 0] wlate [0, 0, 0, 0] | cost mean          0 worst          0 | wall 15.0s
+  data-D1-5d  252 orders | deferred [8, 7, 7, 8] late [28, 16, 19, 42] wlate [15018, 11297, 10127, 16556] | cost mean    6493250 worst    6928556 | wall 15.0s
+  data-D2-5d  173 orders | deferred [0, 0, 0, 0] late [0, 2, 3, 1] wlate [0, 39, 1231, 87] | cost mean        339 worst       1231 | wall 15.0s
+TOTAL mean cost 6496015
+
+D1 lower bound: with only the last day's 53 arrivals and an empty shop, CP-SAT proves >= 4 deferrals (best found 5); 3 more
+jobs spill in from day 3, so 7 is close to the floor. These are end-of-week carry-overs, not scheduling mistakes.

@@ -86,3 +86,21 @@ def test_part_delays_name_the_repair_order_and_the_part():
     lines = {(l["ro_id"], l["part_id"]) for l in ds["ro_parts"]}
     pd = [e for e in ds["disruptions"] if e["type"] == "part_delayed"]
     assert pd and all(e["target_id"] in ros and (e["target_id"], e["part_id"]) in lines for e in pd)
+
+
+def test_full_plans_respect_their_time_limit():
+    # the greedy floor used to be built after the solver had used the whole budget (+1.8 s on this week)
+    import time
+    ros, techs, bays, ready = scheduler_inputs(load(), "D1", range(0, 5), known_absences=False)
+    t0 = time.time()
+    res = S.solve(ros, techs, bays, ready, time_limit=6.0)
+    assert time.time() - t0 < 6.0 + 0.8
+    assert S.validate(res["schedule"], ros, techs, bays, ready) == []
+
+
+def test_repair_pass_keeps_plans_valid_and_never_worse():
+    ros, techs, bays, ready = scheduler_inputs(load(), "D1", range(3, 5), known_absences=False)
+    base = S._greedy_plan(ros, techs, bays, ready)
+    out, _ = S._repair(ros, techs, bays, ready, base, 3.0)
+    assert S.validate(out, ros, techs, bays, ready) == []
+    assert S.plan_cost(out, ros) <= S.plan_cost(base, ros)
