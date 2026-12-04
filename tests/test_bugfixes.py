@@ -104,3 +104,21 @@ def test_repair_pass_keeps_plans_valid_and_never_worse():
     out, _ = S._repair(ros, techs, bays, ready, base, 3.0)
     assert S.validate(out, ros, techs, bays, ready) == []
     assert S.plan_cost(out, ros) <= S.plan_cost(base, ros)
+
+
+def test_deferrals_say_why_and_end_of_week_ones_are_carry_overs():
+    ros, techs, bays, ready = scheduler_inputs(load(), "D1", range(0, 5), known_absences=False)
+    ready = dict(ready)
+    ready[ros[0]["id"]] = None                      # this one has no part source at all
+    res = S.solve(ros, techs, bays, ready, time_limit=4.0)
+    sc = res["schedule"]
+    assert sc[ros[0]["id"]]["reason"] == "waiting_parts"
+    carried = [v for v in sc.values() if v.get("reason") == "carried_over"]
+    assert carried and all(v["label"] == "Carried to next week" for v in carried)
+    assert all(v.get("reason") for v in sc.values() if v["deferred"])
+    day0 = {k: {**t, "shifts": [x for x in S.shifts(t) if x[0] < 1440], "available_until": None} for k, t in techs.items()}
+    r0 = [r for r in ros if ready[r["id"]] is not None and ready[r["id"]] < 1440]
+    one_day = S.annotate_deferrals({r["id"]: {"deferred": True} for r in r0}, r0, day0, bays, ready)
+    assert {v["label"] for v in one_day.values()} == {"Carried to tomorrow"}
+    three = S.fifo_baseline(*generate(n_ros=150, seed=1))   # the bench generator spans 3 days
+    assert {v["label"] for v in three.values() if v.get("reason") == "carried_over"} <= {"Carried to next working day"}

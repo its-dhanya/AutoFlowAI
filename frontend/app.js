@@ -80,7 +80,7 @@ function ros(){
     <td>${r.parts.map(p=>`<span class="chip">${p.qty}× ${p.part}</span>`).join('')||'<span class="mut">—</span>'}</td>
     <td>${r.skill}<span class="sub">${r.bay_types.join(' / ')}</span></td><td class="num">${r.duration} min</td><td class="num">${t(r.promised)}</td>
     <td>${pill(st[0], st[1])}</td>
-    <td>${s&&!s.deferred?`<b>${t(s.start)}–${t(s.end)}</b>${s.late?' '+pill('red','+'+s.late+' min late'):''}<span class="sub">${S.techs[s.tech].name} · ${S.bays[s.bay].name}</span>`:'<span class="mut">Not schedulable yet</span>'}</td></tr>`;}).join('')}</tbody></table></div>`;
+    <td>${s&&!s.deferred?`<b>${t(s.start)}–${t(s.end)}</b>${s.late?' '+pill('red','+'+s.late+' min late'):''}<span class="sub">${S.techs[s.tech].name} · ${S.bays[s.bay].name}</span>`:s&&s.reason=='carried_over'?pill('amb',s.label)+'<span class="sub">ready, but past closing time</span>':`<span class="mut">${s&&s.label||'Not schedulable yet'}</span>`}</td></tr>`;}).join('')}</tbody></table></div>`;
 }
 
 /* ---------- parts ---------- */
@@ -118,9 +118,12 @@ function gantt(sched){
     const absent = tc.available_until!=null ? `<div class="g-bar ghost" style="left:${tc.available_until/D*100}%;width:${(D-tc.available_until)/D*100}%"><b>Absent</b></div>` : '';
     return `<div class="g-row"><div class="g-lab">${tc.name}<small>${tc.skills.slice(0,2).join(', ')}</small></div><div class="g-track">${off.map(([a,b])=>`<div class="g-off" style="left:${a/D*100}%;width:${(b-a)/D*100}%"></div>`).join('')}${absent}${bars}</div></div>`;
   }).join('');
-  const def = Object.entries(sched).filter(([i,s])=>s.deferred).map(([i])=>i);
+  // jobs not on today's plan, grouped by why: carry-overs are normal (amber), anything else is stuck (red)
+  const groups = {};
+  Object.entries(sched).filter(([i,s])=>s.deferred).forEach(([i,s])=>{ const k = s.label||'Not scheduled'; (groups[k] = groups[k]||{carry:s.reason=='carried_over', ids:[]}).ids.push(i); });
+  const defLeg = Object.entries(groups).map(([l,g])=>`<span style="color:var(--${g.carry?'amb':'red'})">${l}: ${g.ids.join(', ')}</span>`).join('');
   return `<div class="gantt"><div class="g-in"><div class="g-head"><div></div><div class="g-axis">${axis}</div></div>${rows}</div>
-  <div class="g-leg"><span><i style="background:#be123c"></i>Urgency 3</span><span><i style="background:#4338ca"></i>Urgency 2</span><span><i style="background:#475569"></i>Urgency 1</span><span><i style="background:#f59e0b"></i>Finishes after promised time</span><span><i style="background:#e8edf3"></i>Outside shift</span>${def.length?`<span style="color:var(--red)">Deferred: ${def.join(', ')}</span>`:''}</div></div>`;
+  <div class="g-leg"><span><i style="background:#be123c"></i>Urgency 3</span><span><i style="background:#4338ca"></i>Urgency 2</span><span><i style="background:#475569"></i>Urgency 1</span><span><i style="background:#f59e0b"></i>Finishes after promised time</span><span><i style="background:#e8edf3"></i>Outside shift</span>${defLeg}</div></div>`;
 }
 
 /* ---------- recovery center ---------- */
@@ -131,7 +134,7 @@ function stepper(){
   const done = i => i < cur || (i==2 && S.approved) || (i==1 && S.approved) || i==0 && (REC||S.approved);
   return `<div class="stepper">${steps.map((s,i)=>`<div class="step ${done(i)&&i!=cur?'done':''} ${i==cur?'cur':''}"><div class="dot">${done(i)&&i!=cur?'✓':i+1}</div><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div>`;
 }
-const kvals = [['On-time completions','on_time',v=>v,1],['Late orders','late_orders',v=>v,-1],['Weighted lateness (min)','weighted_lateness',v=>v,-1],['Avg repair turnaround (min)','avg_turnaround_min',v=>v,-1],['Avg parts wait (min)','avg_parts_wait_min',v=>v,-1],['Technician utilization','tech_utilization_pct',v=>v+'%',0],['Bay utilization','bay_utilization_pct',v=>v+'%',0],['Sourcing cost','sourcing_cost',inr,-1],['Plan generation time','recovery_time_ms',v=>v+' ms',0]];
+const kvals = [['On-time completions','on_time',v=>v,1],['Late orders','late_orders',v=>v,-1],['Carried over (ready, past closing)','carried_over',v=>v??0,-1],['Weighted lateness (min)','weighted_lateness',v=>v,-1],['Avg repair turnaround (min)','avg_turnaround_min',v=>v,-1],['Avg parts wait (min)','avg_parts_wait_min',v=>v,-1],['Technician utilization','tech_utilization_pct',v=>v+'%',0],['Bay utilization','bay_utilization_pct',v=>v+'%',0],['Sourcing cost','sourcing_cost',inr,-1],['Plan generation time','recovery_time_ms',v=>v+' ms',0]];
 function kpiTable(cols){
   return `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Metric</th>${cols.map(c=>`<th class="num">${c[0]}</th>`).join('')}</tr></thead><tbody>${kvals.map(([l,k,f,dir])=>{
     const vals = cols.map(c=>c[1][k]), best = dir ? (dir>0?Math.max(...vals):Math.min(...vals)) : null;
@@ -176,8 +179,8 @@ function approved(){
 function disrupt(){
   const d = DIS, P = d.proposal;
   const f = l => l.map(x=>`<div>${x[2]}× <b>${x[1]}</b> from ${x[0]} <span class="mut">· ${x[3]} min</span></div>`).join('');
-  const lab = {tech:'technician', bay:'bay', start:'start', parts_ready:'parts ready', deferred:'deferred'};
-  const val = (k,v) => (k=='start'||k=='parts_ready') ? t(v) : v==null ? '—' : String(v);
+  const lab = {tech:'technician', bay:'bay', start:'start', parts_ready:'parts ready', deferred:'today'};
+  const val = (k,v) => (k=='start'||k=='parts_ready') ? t(v) : k=='deferred' ? (v?'carried over':'scheduled') : v==null ? '—' : String(v);
   return `<div style="height:22px"></div><div class="banner"><div class="ico">⚠</div><div style="flex:1"><b>${d.description}</b>Replanned against the approved plan, keeping unaffected jobs where they were.
     <div class="ba"><div><small>Before</small>${f(d.previous_sourcing)||'—'}</div><div><small>After replanning</small>${f(d.new_sourcing)||'—'}</div></div></div></div>
   ${sec('What changed', `<span class="pill gry">${d.changes.length} repair order${d.changes.length==1?'':'s'}</span>`)}

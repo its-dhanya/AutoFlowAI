@@ -151,6 +151,24 @@ FLOOR_TRIES = 4           # the safety-net greedy plan uses only the 4 fixed ord
                           # for 20): it exists to catch a starved solve, and every second it takes comes out of the search
 
 
+def annotate_deferrals(sched, ros, techs, bays, ready):
+    """Say *why* each job is not on this plan. Most are not failures: a job that is ready and doable but does not
+    fit before the planning horizon closes simply carries over to the next working period, as in a real workshop."""
+    by = {r["id"]: r for r in ros}
+    days = len({s // DAY for t in techs.values() for s, _ in shifts(t)})
+    carry = "Carried to tomorrow" if days <= 1 else "Carried to next week" if days >= 5 else "Carried to next working day"
+    for i, v in sched.items():
+        if not v.get("deferred") or i not in by:
+            continue
+        if ready.get(i) is None:
+            v["reason"], v["label"] = "waiting_parts", "Waiting on parts"
+        elif not eligible_techs(by[i], techs) or not eligible_bays(by[i], bays):
+            v["reason"], v["label"] = "no_qualified", "No qualified technician or bay"
+        else:
+            v["reason"], v["label"] = "carried_over", carry
+    return sched
+
+
 def plan_cost(sched, ros):
     """The scheduler's own objective on a finished plan: deferrals at DEFER_COST each plus weighted lateness."""
     by = {r["id"]: r for r in ros}
@@ -221,6 +239,7 @@ def solve(ros, techs, bays, ready, prev=None, time_limit=5.0, workers=8, determi
             sched, n = _repair(ros, techs, bays, ready, res["schedule"], left, workers)
             res = {**res, "schedule": sched, "repair": {"cost_before": before, "cost_after": plan_cost(sched, ros),
                                                         "improvements": n}}
+    annotate_deferrals(res["schedule"], ros, techs, bays, ready)
     res["solve_ms"] = int((time.time() - t0) * 1000)
     return res
 
@@ -586,7 +605,7 @@ def fifo_baseline(ros, techs, bays, ready):
         tf[tid] = bf[bid] = e
         sched[ro["id"]] = {"deferred": False, "tech": tid, "bay": bid, "start": s, "end": e,
                            "late": max(0, e - ro["promised"])}
-    return sched
+    return annotate_deferrals(sched, ros, techs, bays, ready)
 
 
 def validate(sched, ros, techs, bays, ready):

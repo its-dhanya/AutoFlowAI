@@ -12,6 +12,10 @@ def compute(sched, ros, techs, bays, ready, sourcing_cost, solve_ms, short_ros):
     n = len(ros)
     return {
         "repair_orders": n, "scheduled": len(done), "deferred": n - len(done),
+        # of the deferred: ready and doable but past closing time (a normal carry-over, not a failure) ...
+        "carried_over": sum(1 for s in sched.values() if s.get("reason") == "carried_over"),
+        # ... versus genuinely stuck
+        "waiting_parts": sum(1 for s in sched.values() if s.get("reason") == "waiting_parts"),
         "on_time": sum(1 for x in late if x == 0), "late_orders": sum(1 for x in late if x > 0),
         "total_lateness_min": sum(late),
         "weighted_lateness": sum(W[by[i]["urgency"]] * s["late"] for i, s in done),
