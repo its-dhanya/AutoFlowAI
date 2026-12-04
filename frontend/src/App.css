@@ -281,6 +281,34 @@
   font-size: 13px;
 }
 
+.control-tower-dealer-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 7px;
+  color: #6f778a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.control-tower-dealer-filter select {
+  min-width: 90px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #e1e4ec;
+  border-radius: 8px;
+  outline: none;
+  color: #31384a;
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+}
+
+.control-tower-dealer-filter select:focus {
+  border-color: #8584ff;
+  box-shadow: 0 0 0 3px rgb(133 132 255 / 13%);
+}
+
 .dashboard-button {
   display: inline-flex;
   min-height: 36px;
@@ -303,6 +331,199 @@
 .dashboard-button:hover {
   border-color: #bfc0ee;
   background: #f8f8ff;
+}
+
+.dashboard-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.live-simulator-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e8eaf1;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at top right, rgb(119 120 215 / 7%), transparent 48%),
+    #fff;
+  box-shadow: 0 2px 6px rgb(34 42 65 / 3%);
+}
+
+.live-simulator-heading,
+.live-simulator-content,
+.live-simulator-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.live-simulator-heading {
+  align-items: flex-start;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eceef3;
+}
+
+.live-simulator-heading h2 {
+  margin: 5px 0 0;
+  color: #252b3c;
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.live-simulator-heading p {
+  margin: 6px 0 0;
+  color: #7d8494;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.live-simulator-state {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.live-simulator-state > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.live-simulator-state-running {
+  color: #237b5d;
+  background: #e9f8f1;
+}
+
+.live-simulator-state-running > span {
+  background: #35a878;
+  box-shadow: 0 0 0 3px rgb(53 168 120 / 13%);
+}
+
+.live-simulator-state-paused {
+  color: #687185;
+  background: #f0f2f6;
+}
+
+.live-simulator-state-paused > span {
+  background: #8d96a8;
+}
+
+.live-simulator-state-unknown {
+  color: #a24958;
+  background: #fff0f2;
+}
+
+.live-simulator-state-loading {
+  color: #6163b5;
+  background: #f0f0ff;
+}
+
+.live-simulator-content {
+  align-items: flex-end;
+  padding: 17px 0;
+}
+
+.live-simulator-facts {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.live-simulator-facts > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-simulator-facts span {
+  color: #858c9c;
+  font-size: 10px;
+}
+
+.live-simulator-facts strong {
+  color: #353d51;
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.live-simulator-facts .live-simulator-order-id {
+  color: #5657b6;
+  font-size: 11px;
+}
+
+.live-simulator-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-simulator-actions .dashboard-button {
+  min-height: 35px;
+}
+
+.live-simulator-start {
+  color: #237b5d;
+  border-color: #cdebdc;
+}
+
+.live-simulator-start:hover:not(:disabled) {
+  border-color: #9ed7bb;
+  background: #f2fbf6;
+}
+
+.live-simulator-pause {
+  color: #606a7d;
+}
+
+.live-simulator-generate {
+  color: #4f51a4;
+  border-color: #cecff1;
+  background: #f8f8ff;
+}
+
+.live-simulator-generate:hover:not(:disabled) {
+  border-color: #b4b5e9;
+  background: #f0f0ff;
+}
+
+.live-simulator-footer {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  min-height: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #eceef3;
+  color: #858c9c;
+  font-size: 10px;
+}
+
+.live-simulator-refresh-time,
+.live-simulator-error,
+.live-simulator-success {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.live-simulator-error {
+  color: #b13f55;
+}
+
+.live-simulator-success {
+  color: #237b5d;
 }
 
 .dashboard-metrics {
@@ -2103,5 +2324,63 @@
 
   .analytics-state .dashboard-button {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .live-simulator-content {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .live-simulator-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-simulator-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-intro > div {
+    width: 100%;
+  }
+
+  .control-tower-dealer-filter {
+    justify-content: space-between;
+  }
+
+  .control-tower-dealer-filter select {
+    flex: 1;
+    max-width: 190px;
+  }
+
+  .live-simulator-panel {
+    padding: 16px;
+  }
+
+  .live-simulator-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .live-simulator-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-simulator-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-simulator-actions .dashboard-button {
+    width: 100%;
   }
 }

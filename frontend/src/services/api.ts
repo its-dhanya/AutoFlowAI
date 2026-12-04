@@ -17,6 +17,11 @@ import type {
   DisruptionResponse,
   RecoveryPlanResponse,
 } from "../types/recovery";
+import type {
+  LiveOrderResponse,
+  SimulatorStartRequest,
+  SimulatorStatus,
+} from "../types/simulator";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -59,7 +64,10 @@ export const api = {
 
   getDashboard: (dealerId: string, signal?: AbortSignal) => {
     const query = new URLSearchParams({ dealer_id: dealerId });
-    return request<DashboardResponse>(`/api/dashboard?${query}`, { signal });
+    return request<DashboardResponse>(`/api/dashboard?${query}`, {
+      signal,
+      cache: "no-store",
+    });
   },
 
   getRepairOrders: (filters: RepairOrdersQuery, signal?: AbortSignal) => {
@@ -74,8 +82,26 @@ export const api = {
     if (filters.q) query.set("q", filters.q);
     return request<RepairOrdersResponse>(`/api/repair-orders?${query}`, {
       signal,
+      cache: "no-store",
     });
   },
+
+  getSimulatorStatus: (signal?: AbortSignal) =>
+    request<SimulatorStatus>("/api/simulator/status", {
+      signal,
+      cache: "no-store",
+    }),
+
+  startSimulator: (body?: SimulatorStartRequest) =>
+    post<SimulatorStatus>("/api/simulator/start", body),
+
+  pauseSimulator: () => post<SimulatorStatus>("/api/simulator/pause"),
+
+  generateOneOrder: () =>
+    request<LiveOrderResponse>("/api/simulator/orders", {
+      method: "POST",
+      headers: { "Idempotency-Key": crypto.randomUUID() },
+    }),
 
   getInventory: (dealerId: string, partId?: string, signal?: AbortSignal) => {
     const query = new URLSearchParams({ dealer_id: dealerId });

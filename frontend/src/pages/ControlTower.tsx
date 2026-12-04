@@ -9,12 +9,13 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import DashboardMetricCard from "../components/dashboard/DashboardMetricCard";
+import LiveDataSimulator from "../components/dashboard/LiveDataSimulator";
 import { api } from "../services/api";
 import type { DashboardResponse } from "../types/dashboard";
 
-const DEALER_ID = "D1";
+const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"];
 const count = (value: number) => value.toLocaleString();
 const minutes = (value: number | null) =>
   value === null ? "Unavailable" : `${count(value)} min`;
@@ -38,15 +39,68 @@ function hasDashboardData(data: DashboardResponse) {
 }
 
 function ControlTower() {
+  const [dealerId, setDealerId] = useState("D1");
   const [state, setState] = useState<DashboardState>({ status: "loading" });
   const [requestVersion, setRequestVersion] = useState(0);
+  const [lastRefreshedAt, setLastRefreshedAt] = useState<string | null>(null);
+  const activeDealerId = useRef(dealerId);
+
+  const refreshDatabase = useCallback(
+    async (generatedOrder?: { dealerId: string; roId: string }) => {
+      const selectedDealerId = activeDealerId.current;
+      const [dashboard, repairOrders, generatedOrders] = await Promise.all([
+        api.getDashboard(selectedDealerId),
+        api.getRepairOrders(
+          { dealer_id: selectedDealerId, page: 1, page_size: 1 },
+        ),
+        generatedOrder
+          ? api.getRepairOrders(
+              {
+                dealer_id: generatedOrder.dealerId,
+                page: 1,
+                page_size: 20,
+                q: generatedOrder.roId,
+              },
+            )
+          : Promise.resolve(null),
+      ]);
+
+      if (
+        generatedOrder &&
+        !generatedOrders?.items.some(
+          (order) => order.ro_id === generatedOrder.roId,
+        )
+      ) {
+        throw new Error(
+          `Generated order ${generatedOrder.roId} was not found in refreshed Repair Orders.`,
+        );
+      }
+
+      if (selectedDealerId !== activeDealerId.current) return;
+
+      setState({ status: "success", data: dashboard });
+      setLastRefreshedAt(new Date().toISOString());
+      return repairOrders;
+    },
+    [],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
 
-    api
-      .getDashboard(DEALER_ID, controller.signal)
-      .then((data) => setState({ status: "success", data }))
+    Promise.all([
+      api.getDashboard(dealerId, controller.signal),
+      api.getRepairOrders(
+        { dealer_id: dealerId, page: 1, page_size: 1 },
+        controller.signal,
+      ),
+    ])
+      .then(([dashboard]) => {
+        if (!controller.signal.aborted) {
+          setState({ status: "success", data: dashboard });
+          setLastRefreshedAt(new Date().toISOString());
+        }
+      })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) {
           setState({
@@ -60,76 +114,123 @@ function ControlTower() {
       });
 
     return () => controller.abort();
-  }, [requestVersion]);
+  }, [dealerId, requestVersion]);
 
   const retry = () => {
     setState({ status: "loading" });
     setRequestVersion((version) => version + 1);
   };
 
-  if (state.status === "loading") {
-    return (
-      <section className="dashboard-state" role="status" aria-live="polite">
-        <LoaderCircle className="dashboard-spinner" size={24} aria-hidden="true" />
-        <span>Loading Control Tower data…</span>
-      </section>
-    );
-  }
+  const refreshAfterGeneration = async (order: {
+    dealerId: string;
+    roId: string;
+  }) => {
+    setState({ status: "loading" });
+    try {
+      await refreshDatabase(order);
+    } catch (error: unknown) {
+      setState({
+        status: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Fresh Control Tower data could not be loaded.",
+      });
+      throw error;
+    }
+  };
 
-  if (state.status === "error") {
-    return (
-      <section className="dashboard-state dashboard-state-error" role="alert">
-        <AlertTriangle size={22} aria-hidden="true" />
-        <div>
-          <h2>Dashboard data is unavailable</h2>
-          <p>{state.message}</p>
-        </div>
-        <button className="dashboard-button" onClick={retry} type="button">
-          <RefreshCw size={15} aria-hidden="true" />
-          Retry
-        </button>
-      </section>
-    );
-  }
-
-  const { data } = state;
-  if (!hasDashboardData(data)) {
-    return (
-      <section className="dashboard-state dashboard-state-empty" role="status">
-        <Boxes size={23} aria-hidden="true" />
-        <div>
-          <h2>No dashboard data for {data.dealer_id}</h2>
-          <p>The API returned no orders, inventory, resources, or history.</p>
-        </div>
-        <button className="dashboard-button" onClick={retry} type="button">
-          <RefreshCw size={15} aria-hidden="true" />
-          Refresh
-        </button>
-      </section>
-    );
-  }
+  const data = state.status === "success" ? state.data : null;
 
   return (
     <div className="control-tower">
       <div className="dashboard-intro">
         <div>
           <span className="page-eyebrow">DATABASE OVERVIEW</span>
-          <p>
-            Dealer {data.dealer_id} <span aria-hidden="true">·</span>{" "}
-            {data.dealer_name}
-          </p>
+          <label className="control-tower-dealer-filter">
+            Dealer
+            <select
+              onChange={(event) => {
+                activeDealerId.current = event.target.value;
+                setState({ status: "loading" });
+                setDealerId(event.target.value);
+              }}
+              value={dealerId}
+            >
+              {DEALER_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {id}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         <button
           className="dashboard-button"
           onClick={retry}
           type="button"
-          aria-label="Refresh dashboard data"
+          aria-label="Refresh database data"
+          disabled={state.status === "loading"}
         >
-          <RefreshCw size={15} aria-hidden="true" />
-          Refresh
+          {state.status === "loading" ? (
+            <LoaderCircle
+              className="dashboard-spinner"
+              size={15}
+              aria-hidden="true"
+            />
+          ) : (
+            <RefreshCw size={15} aria-hidden="true" />
+          )}
+          Refresh DB
         </button>
       </div>
 
+      <LiveDataSimulator
+        lastRefreshedAt={lastRefreshedAt}
+        onRefreshDb={refreshAfterGeneration}
+      />
+
+      {state.status === "loading" && (
+        <section className="dashboard-state" role="status" aria-live="polite">
+          <LoaderCircle
+            className="dashboard-spinner"
+            size={24}
+            aria-hidden="true"
+          />
+          <span>Loading fresh Control Tower data for {dealerId}…</span>
+        </section>
+      )}
+
+      {state.status === "error" && (
+        <section className="dashboard-state dashboard-state-error" role="alert">
+          <AlertTriangle size={22} aria-hidden="true" />
+          <div>
+            <h2>Dashboard data is unavailable</h2>
+            <p>{state.message}</p>
+          </div>
+          <button className="dashboard-button" onClick={retry} type="button">
+            <RefreshCw size={15} aria-hidden="true" />
+            Retry
+          </button>
+        </section>
+      )}
+
+      {data && !hasDashboardData(data) && (
+        <section className="dashboard-state dashboard-state-empty" role="status">
+          <Boxes size={23} aria-hidden="true" />
+          <div>
+            <h2>No dashboard data for {data.dealer_id}</h2>
+            <p>The API returned no orders, inventory, resources, or history.</p>
+          </div>
+          <button className="dashboard-button" onClick={retry} type="button">
+            <RefreshCw size={15} aria-hidden="true" />
+            Refresh DB
+          </button>
+        </section>
+      )}
+
+      {data && hasDashboardData(data) && (
+        <>
       <section className="dashboard-metrics" aria-label="Dashboard metrics">
         <DashboardMetricCard
           label="Repair orders"
@@ -338,6 +439,8 @@ function ControlTower() {
           </ul>
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 }

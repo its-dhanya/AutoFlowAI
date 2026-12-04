@@ -33,6 +33,94 @@ are reported separately. A part search with an order applies the summed duration
 upcoming part-delay disruptions to the transfer ETA; this is a conservative estimate and does not model
 disruption start-time overlap with an individual shipment.
 
+## Phase 1: Live repair-order simulator
+
+The simulator writes generated orders to the existing `repair_orders` and `ro_parts`
+tables. It uses the shared SQLAlchemy session factory, existing dealership/vehicle/
+part/fitment records, and service templates from seeded repair orders. It does not
+change inventory, assign resources, or alter existing rows. No migration is needed.
+
+Set `LIVE_SIMULATOR_INTERVAL_SECONDS` in `.env` to a positive interval in seconds
+(default `30`, maximum `86400`). Start FastAPI as usual:
+
+```powershell
+.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
+```
+
+Generate one order with a stable idempotency key (reuse the same key if retrying):
+
+```powershell
+Invoke-RestMethod -Method Post `
+  -Uri http://localhost:8000/api/simulator/orders `
+  -Headers @{"Idempotency-Key" = "demo-order-20261204-001"}
+```
+
+Start and pause continuous generation through the API. The optional interval
+overrides the environment value for this server process; omitting it uses the
+environment setting.
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/simulator/start `
+  -ContentType "application/json" -Body '{"interval_seconds":30}'
+Invoke-RestMethod -Method Get -Uri http://localhost:8000/api/simulator/status
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/simulator/pause
+```
+
+The API worker runs outside request handlers. A single order is inserted together
+with all its part lines in one transaction. The required `Idempotency-Key` maps to
+a stable `LIVE-` order ID, so request retries return the existing order instead of
+inserting another. Continuous generation uses a new unique key for each order.
+Generation and insertion outcomes are logged by the backend.
+
+CLI alternative (Ctrl+C pauses the CLI worker):
+
+```powershell
+.venv\Scripts\python.exe -m backend.app.simulator.cli once
+.venv\Scripts\python.exe -m backend.app.simulator.cli once --idempotency-key demo-cli-001
+.venv\Scripts\python.exe -m backend.app.simulator.cli run --interval-seconds 30
+```
+
+Example generated order and its `ro_parts` row (values are illustrative):
+
+```text
+repair_orders:
+  ro_id=LIVE-<stable-id>, dealer_id=D3, vehicle_id=V0001
+  job="Front brake pads", skill="brakes", duration_min=120
+  bay_types="lift", urgency_1to3=3, reason="Breakdown (road call)"
+  date=2026-12-04, day_index=0, arrival_min=135, promised_min=300
+
+ro_parts:
+  ro_id=LIVE-<same-stable-id>, part_id=BP-BRE-OE, qty=2
+```
+
+Confirm live records in PostgreSQL:
+
+```sql
+SELECT ro_id, dealer_id, vehicle_id, job, urgency_1to3, date,
+       arrival_min, promised_min
+FROM repair_orders
+WHERE ro_id LIKE 'LIVE-%'
+ORDER BY date DESC, arrival_min DESC;
+
+SELECT ro.ro_id, ro.dealer_id, ro.vehicle_id, ro.job,
+       rp.part_id, p.name AS part_name, rp.qty
+FROM repair_orders AS ro
+LEFT JOIN ro_parts AS rp ON rp.ro_id = ro.ro_id
+LEFT JOIN parts AS p ON p.part_id = rp.part_id
+WHERE ro.ro_id LIKE 'LIVE-%'
+ORDER BY ro.date DESC, ro.arrival_min DESC, rp.part_id;
+```
+
+The existing React Repair Orders page reads the same tables via
+`GET /api/repair-orders`. After generating an order, reload the page, enter the
+returned `dealer_id` in its Dealer ID filter, apply it, and search for the returned
+`LIVE-...` ID. The page does not auto-refresh. Focused simulator tests use isolated
+SQLite databases:
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests\test_live_simulator.py -q
+```
+
 ## Run
 ```
 ./run.sh            # creates .venv, installs deps, serves http://localhost:8000

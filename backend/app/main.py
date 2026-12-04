@@ -13,6 +13,10 @@ from . import orchestrator as O, shortage, kpi
 from .data import PARTS, DEALERS, TRANSFER, HOME, INTERCHANGE, DAY_END
 from .parts import avail
 from .api.routes.read import router as read_api_router
+from .api.routes.simulator import (
+    background_simulator,
+    router as simulator_router,
+)
 from .db.connection import (
     DatabaseUnavailableError,
     shutdown_database,
@@ -27,11 +31,12 @@ async def lifespan(_: FastAPI):
     try:
         yield
     finally:
+        background_simulator.shutdown()
         shutdown_database()
-
 
 app = FastAPI(title="AutoFlowAI", lifespan=lifespan)
 app.include_router(read_api_router)
+app.include_router(simulator_router)
 
 
 @app.exception_handler(RequestValidationError)
