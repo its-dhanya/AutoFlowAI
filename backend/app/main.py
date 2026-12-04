@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -7,8 +8,18 @@ from typing import Optional
 from . import orchestrator as O, shortage, parts, kpi
 from .data import PARTS, DEALERS, TRANSFER, HOME, INTERCHANGE, DAY_END
 from .parts import avail
+from .db.connection import shutdown_database, test_connection
 
-app = FastAPI(title="AutoFlowAI")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        yield
+    finally:
+        shutdown_database()
+
+
+app = FastAPI(title="AutoFlowAI", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -17,6 +28,15 @@ async def no_cache(request, call_next):
     if not request.url.path.startswith("/api"):
         resp.headers["Cache-Control"] = "no-store"
     return resp
+
+
+@app.get("/health/db")
+def database_health():
+    try:
+        test_connection()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Database unavailable") from exc
+    return {"status": "ok", "database": "reachable"}
 
 
 class Plan(BaseModel):

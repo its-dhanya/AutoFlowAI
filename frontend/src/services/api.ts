@@ -1,0 +1,72 @@
+import type {
+  ApproveRecoveryRequest,
+  DisruptionRequest,
+  OkResponse,
+  PlanRecoveryRequest,
+} from "../types/api";
+import type { DashboardState } from "../types/dashboard";
+import type { PartSearchResponse } from "../types/inventory";
+import type {
+  DisruptionResponse,
+  RecoveryPlanResponse,
+} from "../types/recovery";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+
+async function request<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const headers = new Headers(init.headers);
+  if (init.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers,
+  });
+
+  if (!response.ok) {
+    const details = await response.text();
+    const message = `API request failed (${response.status} ${response.statusText})`;
+    throw new Error(details ? `${message}: ${details}` : message);
+  }
+
+  return (await response.json()) as T;
+}
+
+function post<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+}
+
+/**
+ * Wrappers match existing FastAPI routes. No request is made unless a method
+ * is called; the application shell does not call this service yet.
+ */
+export const api = {
+  getDashboardState: () => request<DashboardState>("/api/state"),
+
+  searchParts: (oem: string, ro?: string) => {
+    const query = new URLSearchParams({ oem });
+    if (ro) query.set("ro", ro);
+    return request<PartSearchResponse>(`/api/parts/search?${query}`);
+  },
+
+  planRecovery: (body: PlanRecoveryRequest = {}) =>
+    post<RecoveryPlanResponse>("/api/recovery/plan", body),
+
+  approveRecovery: (body: ApproveRecoveryRequest) =>
+    post<OkResponse>("/api/recovery/approve", body),
+
+  createDisruption: (body: DisruptionRequest) =>
+    post<DisruptionResponse>("/api/disruption", body),
+
+  approveDisruption: () =>
+    post<OkResponse>("/api/disruption/approve"),
+
+  reset: () => post<OkResponse>("/api/reset"),
+};
