@@ -22,4 +22,55 @@ export interface RepairOrder {
   urgency: number;
 }
 
+export interface RepairOrderApiVehicle {
+  vehicle_id: string;
+  make: string;
+  model: string;
+  year: number;
+  mileage_km: number;
+}
+
+export interface RepairOrderApiPart {
+  part_id: string;
+  name: string;
+  qty: number;
+}
+
+export interface RepairOrderApiItem {
+  ro_id: string;
+  dealer_id: string;
+  vehicle: RepairOrderApiVehicle;
+  job: string;
+  skill: string;
+  duration_min: number;
+  bay_types: string[];
+  urgency_1to3: number;
+  reason: string;
+  day_index: number;
+  date: string;
+  arrival_min: number;
+  promised_min: number;
+  required_parts: RepairOrderApiPart[];
+}
+
+export interface RepairOrdersPagination {
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+}
+
+export interface RepairOrdersResponse {
+  items: RepairOrderApiItem[];
+  pagination: RepairOrdersPagination;
+}
+
+export interface RepairOrdersQuery {
+  dealer_id: string;
+  page: number;
+  page_size: number;
+  urgency?: number;
+  q?: string;
+}
+
 export type RepairOrderStatus = "ready" | "blocked" | "recovering";

@@ -4,8 +4,15 @@ import type {
   OkResponse,
   PlanRecoveryRequest,
 } from "../types/api";
-import type { DashboardState } from "../types/dashboard";
-import type { PartSearchResponse } from "../types/inventory";
+import type { DashboardResponse, DashboardState } from "../types/dashboard";
+import type {
+  InventoryApiResponse,
+  PartSearchResponse,
+} from "../types/inventory";
+import type {
+  RepairOrdersQuery,
+  RepairOrdersResponse,
+} from "../types/repairOrders";
 import type {
   DisruptionResponse,
   RecoveryPlanResponse,
@@ -45,15 +52,45 @@ function post<T>(path: string, body?: unknown): Promise<T> {
 
 /**
  * Wrappers match existing FastAPI routes. No request is made unless a method
- * is called; the application shell does not call this service yet.
+ * is called.
  */
 export const api = {
   getDashboardState: () => request<DashboardState>("/api/state"),
 
-  searchParts: (oem: string, ro?: string) => {
+  getDashboard: (dealerId: string, signal?: AbortSignal) => {
+    const query = new URLSearchParams({ dealer_id: dealerId });
+    return request<DashboardResponse>(`/api/dashboard?${query}`, { signal });
+  },
+
+  getRepairOrders: (filters: RepairOrdersQuery, signal?: AbortSignal) => {
+    const query = new URLSearchParams({
+      dealer_id: filters.dealer_id,
+      page: String(filters.page),
+      page_size: String(filters.page_size),
+    });
+    if (filters.urgency !== undefined) {
+      query.set("urgency", String(filters.urgency));
+    }
+    if (filters.q) query.set("q", filters.q);
+    return request<RepairOrdersResponse>(`/api/repair-orders?${query}`, {
+      signal,
+    });
+  },
+
+  getInventory: (dealerId: string, partId?: string, signal?: AbortSignal) => {
+    const query = new URLSearchParams({ dealer_id: dealerId });
+    if (partId) query.set("part_id", partId);
+    return request<InventoryApiResponse>(`/api/inventory?${query}`, {
+      signal,
+    });
+  },
+
+  searchParts: (oem: string, ro?: string, signal?: AbortSignal) => {
     const query = new URLSearchParams({ oem });
     if (ro) query.set("ro", ro);
-    return request<PartSearchResponse>(`/api/parts/search?${query}`);
+    return request<PartSearchResponse>(`/api/parts/search?${query}`, {
+      signal,
+    });
   },
 
   planRecovery: (body: PlanRecoveryRequest = {}) =>

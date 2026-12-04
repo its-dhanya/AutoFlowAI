@@ -23,6 +23,23 @@ export interface InventoryItem extends InventoryRecord {
   available: number;
 }
 
+export interface InventoryApiItem {
+  location_id: string;
+  dealer_name: string;
+  part_id: string;
+  part_name: string;
+  unit_price_inr: number;
+  on_hand: number;
+  reserved: number;
+  damaged: number;
+  reorder_point: number;
+  available: number;
+}
+
+export interface InventoryApiResponse {
+  items: InventoryApiItem[];
+}
+
 export interface PartOffer {
   dealer: string;
   dealer_name: string;

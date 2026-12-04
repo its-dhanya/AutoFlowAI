@@ -22,6 +22,41 @@ export interface RecoveryHistoryEntry {
   trigger: string;
 }
 
+export interface DashboardHistoricalKpis {
+  orders: number;
+  on_time_orders: number;
+  late_orders: number;
+  on_time_rate_pct: number | null;
+  average_turnaround_min: number | null;
+  total_lateness_min: number;
+}
+
+export interface DashboardResponse {
+  dealer_id: string;
+  dealer_name: string;
+  repair_orders: {
+    total: number;
+    urgency_1: number;
+    urgency_2: number;
+    urgency_3: number;
+  };
+  inventory: {
+    inventory_rows: number;
+    low_stock_rows: number;
+    out_of_stock_rows: number;
+  };
+  resources: {
+    technicians: number;
+    technicians_with_upcoming_absence_disruptions: number;
+    bays: number;
+    upcoming_disruptions: number;
+  };
+  historical: DashboardHistoricalKpis;
+  technician_utilization_pct: number | null;
+  bay_utilization_pct: number | null;
+  kpi_notes: string[];
+}
+
 /**
  * Mirrors the implemented GET /api/state response. Fields here are backed by
  * backend output; proposed dashboard fields are intentionally not included.

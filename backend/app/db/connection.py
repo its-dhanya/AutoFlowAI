@@ -7,6 +7,7 @@ from typing import Generator
 from dotenv import load_dotenv
 from google.cloud.sql.connector import Connector, IPTypes
 from sqlalchemy import Engine, create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 
@@ -17,6 +18,10 @@ _lock = RLock()
 _connector: Connector | None = None
 _engine: Engine | None = None
 _session_factory: sessionmaker[Session] | None = None
+
+
+class DatabaseUnavailableError(RuntimeError):
+    """Raised when a request cannot obtain or use a database session."""
 
 
 def _connection_settings() -> tuple[str, str, str, str, IPTypes]:
@@ -88,9 +93,14 @@ def get_session_factory() -> sessionmaker[Session]:
 
 def get_db() -> Generator[Session, None, None]:
     """FastAPI dependency that closes each request's session."""
-    session = get_session_factory()()
+    try:
+        session = get_session_factory()()
+    except RuntimeError as exc:
+        raise DatabaseUnavailableError("Database unavailable") from exc
     try:
         yield session
+    except SQLAlchemyError as exc:
+        raise DatabaseUnavailableError("Database unavailable") from exc
     finally:
         session.close()
 
