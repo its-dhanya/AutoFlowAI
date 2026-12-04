@@ -54,15 +54,25 @@ def _rank(cands, policy, w):
 
 
 def source_group(state, group, policy, override=None):
+    return candidates(state, group, policy, override, k=1)[0]
+
+
+def candidates(state, group, policy, override=None, k=1):
+    """The k best source combinations for one short part under a policy, best first, each as a full result.
+    An infeasible part gives a single infeasible result."""
     need = group["short_qty"]
     offers, rejected = find_offers(state, group["part"], group["vehicles"])
     cands = [{"lines": ls, "m": _metrics(ls)} for ls in _combos(offers, need)]
     if not cands:
-        return {"part": group["part"], "feasible": False, "need": need, "lines": [], "rejected": rejected,
-                "reason": f"Network supply for compatible {group['part']} is below the required {need}", "units": []}
+        return [{"part": group["part"], "feasible": False, "need": need, "lines": [], "rejected": rejected,
+                 "reason": f"Network supply for compatible {group['part']} is below the required {need}", "units": []}]
     w = _weights(policy, group["max_urgency"], override)
     ranked = _rank(cands, policy, w)
-    best = ranked[0]
+    return [_result(state, group, policy, w, ranked, j, offers, list(rejected)) for j in range(min(k, len(ranked)))]
+
+
+def _result(state, group, policy, w, ranked, j, offers, rejected):
+    need, best = group["short_qty"], ranked[j]
     chosen = {(l["dealer"], l["part"]) for l in best["lines"]}
     for o in offers:
         if (o["dealer"], o["part"]) not in chosen:
@@ -81,7 +91,7 @@ def source_group(state, group, policy, override=None):
     return {"part": group["part"], "feasible": True, "need": need, "policy": policy, "weights": w, "lines": best["lines"],
             "metrics": best["m"], "score": best["score"], "alloc": alloc, "rejected": rejected,
             "alternatives": [{"lines": [(l["dealer"], l["part"], l["qty"]) for l in c["lines"]], **c["m"], "score": c["score"]}
-                             for c in ranked[1:4]]}
+                             for c in ranked[:4] if c is not best][:3]}
 
 
 def explain(res, others):

@@ -150,6 +150,13 @@ function rec(){
   return h;
 }
 function whyText(n, p){
+  const sd = p.sourcing_decision;
+  if (sd) {   // schedule-aware: sources picked by real total cost once scheduled
+    const c = sd.chosen, row = (l, v) => `<div>${l}: <b>${inr(v.total_rs)}</b> <span class="mut">= ${inr(v.parts_rs)} parts${v.lateness_rs?' + '+inr(v.lateness_rs)+' lateness':''}</span></div>`;
+    return `<div class="tiny mut" style="margin-bottom:4px">Schedule-aware · ${sd.options_evaluated} source mix${sd.options_evaluated==1?'':'es'} scheduled and costed${sd.search=='exhaustive'?' (all of them)':''}</div>`
+      + row('This plan', c) + Object.entries(sd.versus).map(([k,v])=>row({fastest:'Fastest sources',cheapest:'Cheapest sources'}[k]||k, v)).join('')
+      + `<div class="tiny mut" style="margin-top:4px">Lateness priced at ${inr(sd.rs_per_weighted_late_min)} per minute × urgency weight (1 / 3 / 6)</div>`;
+  }
   const o = n=='cheapest' ? 'fastest' : 'cheapest', q = REC.plans[o], d = p.kpis.sourcing_cost - q.kpis.sourcing_cost, w = p.kpis.avg_parts_wait_min - q.kpis.avg_parts_wait_min, l = p.kpis.weighted_lateness - q.kpis.weighted_lateness;
   const f = (v,u,g,b) => v==0 ? '' : `<div><b style="color:var(--${v<0==g?'grn':'red'})">${v>0?'+':'−'}${u=='₹'?inr(Math.abs(v)):Math.abs(v)+u}</b> ${b}</div>`;
   return `<div class="tiny mut" style="margin-bottom:4px">Compared with ${NAME[o].toLowerCase()}</div>` + (f(d,'₹',true,'sourcing cost')+f(Math.round(w),' min',true,'average parts wait')+f(l,' pts',true,'weighted lateness') || '<div>Same outcome</div>');

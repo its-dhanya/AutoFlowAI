@@ -122,3 +122,31 @@ def test_deferrals_say_why_and_end_of_week_ones_are_carry_overs():
     assert {v["label"] for v in one_day.values()} == {"Carried to tomorrow"}
     three = S.fifo_baseline(*generate(n_ros=150, seed=1))   # the bench generator spans 3 days
     assert {v["label"] for v in three.values() if v.get("reason") == "carried_over"} <= {"Carried to next working day"}
+
+
+def test_schedule_aware_sourcing_is_never_worse_than_either_pure_policy():
+    O.reset()
+    r = O.recovery()
+    sd = r["plans"]["balanced"]["sourcing_decision"]
+    assert sd["search"] == "exhaustive" and sd["options_evaluated"] >= 2
+    for v in sd["versus"].values():
+        assert sd["chosen"]["total_rs"] <= v["total_rs"]
+    b = r["plans"]["balanced"]
+    assert b["verification"]["verified"] and b["violations"] == []
+    # the final plan's real total also beats each pure policy's real total
+    tot = lambda p: p["kpis"]["sourcing_cost"] + O.LATE_RS_PER_MIN * S.plan_cost(p["schedule"], O.STATE["ros"])
+    assert tot(b) <= min(tot(r["plans"]["fastest"]), tot(r["plans"]["cheapest"]))
+
+
+def test_schedule_aware_takes_the_cheaper_part_when_its_lateness_is_free():
+    # make the brake jobs' deadlines generous: an early brake pad buys nothing, so the cheaper slow one must win
+    O.reset()
+    for ro in O.STATE["ros"]:
+        if ro["id"] in ("RO-1003", "RO-1006"):
+            ro["promised"] = 600
+    b = O.plan("balanced")
+    f = O.plan("fastest")
+    bp = next(x for x in b["sourcing"] if x["part"] == "BP-100")
+    assert bp["metrics"]["cost"] < next(x for x in f["sourcing"] if x["part"] == "BP-100")["metrics"]["cost"]
+    assert b["kpis"]["weighted_lateness"] == f["kpis"]["weighted_lateness"]
+    O.reset()

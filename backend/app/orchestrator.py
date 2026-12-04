@@ -64,14 +64,9 @@ def check_policy(policy, weights=None):
             raise ValueError(f"weights for '{p}' must be non-negative numbers for exactly eta, cost and rel")
 
 
-def plan(policy, weights=None, prev=None, state=None, workers=8):
-    check_policy(policy, weights)
-    s = state or STATE
-    det = shortage.detect(s)
-    res = [sourcing.source_group(s, g, policy, weights) for g in det["groups"]]
+def _ready(s, det, res):
+    """Minute each RO can start: when its last sourced unit arrives (None if a part has no feasible source)."""
     ready = {r["id"]: 0 for r in s["ros"]}
-    for b in det["blocked"]:
-        ready[b] = 0
     for g, r in zip(det["groups"], res):
         if r["feasible"]:
             for a in r["alloc"]:
@@ -79,15 +74,112 @@ def plan(policy, weights=None, prev=None, state=None, workers=8):
         else:
             for x in g["ros"]:
                 ready[x["ro"]] = None
+    return ready
+
+
+def _parts_cost(res):
+    return sum(l["qty"] * l["unit_price"] + l["fee"] for r in res if r["feasible"] for l in r["lines"])
+
+
+# Schedule-aware sourcing (the "balanced" / Best trade-off plan).
+# Fastest and cheapest pick parts on arrival time or price alone, before the schedule exists. But an early part is
+# only worth paying for if a technician and bay are actually free to use it: if the brake technician is busy until
+# 14:00 anyway, the cheaper part that lands at 13:00 costs nothing in lateness. So for the trade-off plan we score
+# each candidate set of sources by what it really costs once scheduled:
+#     parts + transfer fees  +  LATE_RS_PER_MIN x weighted lateness (urgency weight 1/3/6 x minutes late)
+# and keep the cheapest. Search: the best few combinations per short part under each policy, starting from the
+# best pure strategy (all-fastest, all-cheapest or all-balanced), then improving one part at a time.
+SCHEDULE_AWARE = True
+LATE_RS_PER_MIN = 20      # ₹ per weighted late minute: an urgency-3 job one hour late ~ ₹7,200 of goodwill/loaner cost
+SA_PER_POLICY = 3         # combinations per part taken from each policy's ranking
+SA_EVAL_S = 1.0           # scheduler work budget per evaluation (deterministic, so options compare fairly)
+SA_EXHAUSTIVE = 64        # up to this many source mixes, try them all; beyond, improve one part at a time
+SA_BUDGET_S = 8.0        # total time for the search; the final plan still gets its full solve afterwards
+
+
+def _schedule_aware(s, det, weights, prev, workers):
+    t0 = time.time()
+    budget = SA_BUDGET_S if prev is None else REPLAN_SECONDS / 2   # replans must stay quick
+    pools, firsts = [], {p: [] for p in ("balanced", "fastest", "cheapest")}
+    for g in det["groups"]:
+        seen, pool = {}, []
+        for p in ("balanced", "fastest", "cheapest"):
+            for rank, c in enumerate(sourcing.candidates(s, g, p, weights, k=SA_PER_POLICY)):
+                key = tuple((l["dealer"], l["part"], l["qty"]) for l in c["lines"])
+                if key not in seen:
+                    seen[key] = len(pool)
+                    pool.append({**c, "policy": "balanced", "found_by": p})
+                if rank == 0:
+                    firsts[p].append(seen[key])   # that policy's own first choice for this part
+        pools.append(pool)
+    cache = {}
+
+    def score(pick):
+        if pick not in cache:
+            res = [pools[k][j] for k, j in enumerate(pick)]
+            ready = _ready(s, det, res)
+            sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
+                                  time_limit=SA_EVAL_S, deterministic=True)
+            late = scheduler.plan_cost(sol["schedule"], s["ros"])
+            cache[pick] = {"parts_rs": _parts_cost(res), "lateness_pts": late,
+                           "lateness_rs": LATE_RS_PER_MIN * late,
+                           "total_rs": _parts_cost(res) + LATE_RS_PER_MIN * late}
+        return cache[pick]["total_rs"]
+
+    refs = {p: tuple(f) for p, f in firsts.items()}   # every part sourced by that policy's own first choice
+    best = min(refs.values(), key=score)
+    n_mixes = 1
+    for pool in pools:
+        n_mixes *= len(pool)
+    exhaustive = n_mixes <= SA_EXHAUSTIVE
+    if exhaustive:   # few enough mixes to try them all: the choice is then exact (for the evaluated schedules)
+        import itertools
+        for pick in itertools.product(*(range(len(p)) for p in pools)):
+            if time.time() - t0 >= budget:
+                exhaustive = False
+                break
+            if score(pick) < score(best) - 0.5:
+                best = pick
+    improved = not exhaustive
+    while improved and time.time() - t0 < budget:
+        improved = False
+        for k, pool in enumerate(pools):
+            for j in range(len(pool)):
+                if time.time() - t0 >= budget:
+                    break
+                cand = best[:k] + (j,) + best[k + 1:]
+                if score(cand) < score(best) - 0.5:
+                    best, improved = cand, True
+    res = [pools[k][j] for k, j in enumerate(best)]
+    decision = {"rs_per_weighted_late_min": LATE_RS_PER_MIN, "chosen": cache[best], "options_evaluated": len(cache),
+                "search": "exhaustive" if exhaustive else "local",
+                "versus": {p: cache[r] for p, r in refs.items() if r != best and p != "balanced"},
+                "ms": int((time.time() - t0) * 1000)}
+    return res, decision
+
+
+def plan(policy, weights=None, prev=None, state=None, workers=8):
+    check_policy(policy, weights)
+    s = state or STATE
+    det = shortage.detect(s)
+    decision = None
+    if policy == "balanced" and SCHEDULE_AWARE and det["groups"]:
+        res, decision = _schedule_aware(s, det, weights, prev, workers)
+    else:
+        res = [sourcing.source_group(s, g, policy, weights) for g in det["groups"]]
+    ready = _ready(s, det, res)
     sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
                           time_limit=REPLAN_SECONDS if prev else PLAN_SECONDS)
-    cost = sum(l["qty"] * l["unit_price"] + l["fee"] for r in res if r["feasible"] for l in r["lines"])
+    cost = _parts_cost(res)
     short_ros = det["blocked"]
     violations = scheduler.validate(sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
     proof = verify.verify_plan(s, det["groups"], res, sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
-    return {"policy": policy, "sourcing": res, "ready": ready, "schedule": sol["schedule"], "solver": sol,
-            "violations": violations, "verification": proof, "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, cost,
-                                                          sol["solve_ms"], short_ros)}
+    out = {"policy": policy, "sourcing": res, "ready": ready, "schedule": sol["schedule"], "solver": sol,
+           "violations": violations, "verification": proof, "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, cost,
+                                                         sol["solve_ms"], short_ros)}
+    if decision:
+        out["sourcing_decision"] = decision
+    return out
 
 
 def baseline(state=None):
