@@ -16,6 +16,8 @@ type Row = {
 const pct = (v: number | null) => (v === null ? "—" : `${v}%`);
 const ms = (v: number | null) => (v === null ? "—" : v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(1)} s`);
 
+const perJob = (k: KpiSnapshot) => (k.scheduled ? Math.round(k.sourcing_cost / k.scheduled) : null);
+
 function rows(b: KpiSnapshot, a: KpiSnapshot): Row[] {
   return [
     { label: "Jobs scheduled today", hint: "of all repair orders", before: b.scheduled, after: a.scheduled, fmt: count, better: "higher" },
@@ -26,8 +28,8 @@ function rows(b: KpiSnapshot, a: KpiSnapshot): Row[] {
     { label: "Repair turnaround", hint: "average finish time after opening", before: b.avg_turnaround_min, after: a.avg_turnaround_min, fmt: duration, better: "lower" },
     { label: "Technician utilization", hint: "assigned work ÷ available shift time", before: b.tech_utilization_pct, after: a.tech_utilization_pct, fmt: pct, better: "higher" },
     { label: "Bay utilization", hint: "occupied time ÷ available bay time", before: b.bay_utilization_pct, after: a.bay_utilization_pct, fmt: pct, better: "higher" },
-    { label: "Sourcing cost", hint: "parts + transfer fees selected", before: b.sourcing_cost, after: a.sourcing_cost, fmt: rupees, better: "lower" },
-    { label: "Recovery time", hint: "time to generate a feasible plan", before: b.recovery_time_ms, after: a.recovery_time_ms, fmt: ms, better: "lower", neutral: true },
+    { label: "Sourcing cost per scheduled job", hint: "parts + transfer fees ÷ jobs scheduled (fair across different job counts)", before: perJob(b), after: perJob(a), fmt: rupees, better: "lower" },
+    { label: "Total sourcing spend", hint: "parts + transfer fees selected; higher because more blocked jobs get parts", before: b.sourcing_cost, after: a.sourcing_cost, fmt: rupees, better: "lower", neutral: true },
   ];
 }
 
@@ -36,10 +38,11 @@ function change(r: Row): { text: string; tone: "good" | "bad" | "flat" } {
   const d = r.after - r.before;
   if (Math.abs(d) < 0.05) return { text: "no change", tone: "flat" };
   const good = (d < 0) === (r.better === "lower");
-  if (r.neutral) return { text: `${d > 0 ? "+" : "−"}${r.fmt(Math.abs(d))}`, tone: "flat" };
+  const sign = d > 0 ? "+" : "−";
+  const size = r.fmt === pct ? `${Math.abs(d).toFixed(1)} pts` : r.fmt(Math.abs(d));
+  if (r.neutral) return { text: `${sign}${size}`, tone: "flat" };
   const rel = r.before ? ` (${d > 0 ? "+" : "−"}${Math.abs(Math.round((d / r.before) * 100))}%)` : "";
-  const abs = Number.isInteger(d) ? Math.abs(d).toLocaleString("en-IN") : Math.abs(d).toFixed(1);
-  return { text: `${d > 0 ? "+" : "−"}${abs}${rel}`, tone: good ? "good" : "bad" };
+  return { text: `${sign}${size}${rel}`, tone: good ? "good" : "bad" };
 }
 
 /** Baseline vs recovery plan, every figure computed from this day's simulation. */
@@ -74,7 +77,8 @@ function BeforeAfter({ baseline, plan, planLabel }: { baseline: KpiSnapshot; pla
       </table>
       <p className="rc-muted ba-note">
         Simulated results for this day’s data: the baseline calls dealers in directory order and schedules first come,
-        first served. Nothing here is a forecast; the percentages are calculated from the two runs above.
+        first served, so it leaves blocked jobs unscheduled. Nothing here is a forecast; the percentages are calculated
+        from the two runs. Plan generated in {ms(plan.recovery_time_ms)}.
       </p>
     </div>
   );
