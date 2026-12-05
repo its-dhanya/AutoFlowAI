@@ -1,7 +1,6 @@
 import {
   AlertTriangle,
   BadgeCheck,
-  CheckCircle2,
   CircleAlert,
   Database,
   LoaderCircle,
@@ -38,6 +37,8 @@ import {
 } from "../utils/ops";
 
 const POLICIES: RecoveryPolicy[] = ["balanced", "fastest", "cheapest"];
+
+type View = "shortages" | "plans" | "schedule";
 
 type Busy = null | "plan" | "approve" | "disrupt" | "approve-replan" | "reset";
 
@@ -163,6 +164,7 @@ function RecoveryCenter() {
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [disruption, setDisruption] = useState<DisruptionResponse | null>(null);
+  const [chosenView, setView] = useState<View | null>(null);
   // While a replan is pending the backend releases the approved plan; keep it here for the before/after view.
   const [before, setBefore] = useState<NonNullable<DashboardState["approved"]> | null>(null);
   const [kind, setKind] = useState<DisruptionKind>("transfer_delay");
@@ -202,11 +204,13 @@ function RecoveryCenter() {
     run("plan", async () => {
       setDisruption(null);
       setPlans(await api.planRecovery());
+      setView("plans");
     });
   const approve = () =>
     run("approve", async () => {
       await api.approveRecovery({ policy: selected });
       setPlans(null);
+      setView("schedule");
     });
   const disrupt = () =>
     run("disrupt", async () => {
@@ -230,6 +234,7 @@ function RecoveryCenter() {
       await api.reset(dealer);
       setPlans(null);
       setDisruption(null);
+      setView(null);
     });
 
   if (!s) {
@@ -254,7 +259,12 @@ function RecoveryCenter() {
   }
 
   const shortages = s.shortages.groups;
-  const step = approved && !plans ? 4 : plans ? 2 : 1;
+  const view: View = chosenView ?? (approved && !plans ? "schedule" : plans ? "plans" : "shortages");
+  const tabs: { id: View; label: string; hint: string }[] = [
+    { id: "shortages", label: "Shortages", hint: `${s.shortages.blocked.length} blocked` },
+    { id: "plans", label: "Compare & approve", hint: plans ? "3 plans ready" : "not generated" },
+    { id: "schedule", label: "Schedule & replan", hint: approved ? "plan approved" : "before recovery" },
+  ];
   const current = plans?.plans[selected];
   const deferred = Object.entries(s.schedule).filter(([, e]) => e.deferred);
   const byId = new Map(s.ros.map((r) => [r.id, r]));
@@ -299,14 +309,24 @@ function RecoveryCenter() {
         </button>
       </div>
 
-      <ol className="rc-steps" aria-label="Recovery steps">
-        {["Detect shortages", "Compare plans", "Approve", "Monitor & replan"].map((t, i) => (
-          <li key={t} className={i + 1 < step ? "rc-step-done" : i + 1 === step ? "rc-step-now" : ""}>
-            <span>{i + 1 < step ? <CheckCircle2 size={14} /> : i + 1}</span>
-            {t}
-          </li>
+      <div className="rc-tabs" role="tablist" aria-label="Recovery stages">
+        {tabs.map((t, i) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={view === t.id}
+            className={`rc-tab ${view === t.id ? "rc-tab-on" : ""}`}
+            onClick={() => setView(t.id)}
+          >
+            <span className="rc-tab-n">{i + 1}</span>
+            <span>
+              <strong>{t.label}</strong>
+              <small>{t.hint}</small>
+            </span>
+          </button>
         ))}
-      </ol>
+      </div>
 
       {s.replan_needed && (
         <section className="rc-alert" role="alert">
@@ -321,6 +341,16 @@ function RecoveryCenter() {
         </section>
       )}
 
+      {s.pending && !disruption && (
+        <section className="rc-alert" role="status">
+          <CircleAlert size={18} aria-hidden="true" />
+          <div>A replan is waiting for approval.</div>
+          <button className="rc-primary" type="button" onClick={approveReplan} disabled={busy !== null}>
+            Approve replan
+          </button>
+        </section>
+      )}
+
       {error && (
         <section className="rc-alert rc-alert-error" role="alert">
           <AlertTriangle size={18} aria-hidden="true" />
@@ -328,13 +358,22 @@ function RecoveryCenter() {
         </section>
       )}
 
+      {view === "shortages" && (
       <section className="dashboard-panel" aria-labelledby="rc-short">
         <div className="dashboard-panel-heading">
           <div>
-            <span className="dashboard-panel-eyebrow">STEP 1 · DETECT</span>
+            <span className="dashboard-panel-eyebrow">SHORTAGES</span>
             <h2 id="rc-short">Parts short today</h2>
           </div>
-          <span className="rc-muted">{shortages.length} parts · {s.shortages.blocked.length} jobs blocked</span>
+          <div className="rc-head-actions">
+            <span className="rc-muted">{shortages.length} parts · {s.shortages.blocked.length} jobs blocked</span>
+            {shortages.length > 0 && (
+              <button className="rc-primary" type="button" onClick={generate} disabled={busy !== null}>
+                {busy === "plan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <Zap size={15} />}
+                {plans ? "Re-generate plans" : "Generate recovery plans"}
+              </button>
+            )}
+          </div>
         </div>
         {shortages.length === 0 ? (
           <p className="rc-muted">No shortages: local stock covers every job today.</p>
@@ -376,12 +415,30 @@ function RecoveryCenter() {
           )}
         </div>
       </section>
+      )}
 
-      {plans && (
+      {view === "plans" && !plans && (
+        <section className="dashboard-panel rc-empty">
+          <Zap size={22} aria-hidden="true" />
+          <h2>No plans generated yet</h2>
+          <p className="rc-muted">
+            {approved
+              ? "A plan is already approved. Generate again to compare alternatives for today's floor."
+              : "Generate three recovery plans (fastest, lowest cost, best trade-off) and compare them side by side."}
+          </p>
+          <button className="rc-primary" type="button" onClick={generate} disabled={busy !== null}>
+            {busy === "plan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <Zap size={15} />}
+            Generate recovery plans
+          </button>
+          {busy === "plan" && <span className="rc-muted">About 20 seconds on a full day.</span>}
+        </section>
+      )}
+
+      {view === "plans" && plans && (
         <section className="dashboard-panel" aria-labelledby="rc-compare">
           <div className="dashboard-panel-heading">
             <div>
-              <span className="dashboard-panel-eyebrow">STEP 2 · COMPARE</span>
+              <span className="dashboard-panel-eyebrow">COMPARE & APPROVE</span>
               <h2 id="rc-compare">Recovery plans</h2>
             </div>
           </div>
@@ -466,6 +523,7 @@ function RecoveryCenter() {
         </section>
       )}
 
+      {view === "schedule" && (<>
       <section className="dashboard-panel" aria-labelledby="rc-schedule">
         <div className="dashboard-panel-heading">
           <div>
@@ -511,21 +569,12 @@ function RecoveryCenter() {
         )}
       </section>
 
-      {s.pending && !disruption && (
-        <section className="rc-alert" role="status">
-          <CircleAlert size={18} aria-hidden="true" />
-          <div>A replan is waiting for approval.</div>
-          <button className="rc-primary" type="button" onClick={approveReplan} disabled={busy !== null}>
-            Approve replan
-          </button>
-        </section>
-      )}
 
       {approved && (
         <section className="dashboard-panel" aria-labelledby="rc-disrupt">
           <div className="dashboard-panel-heading">
             <div>
-              <span className="dashboard-panel-eyebrow">STEP 4 · MONITOR</span>
+              <span className="dashboard-panel-eyebrow">MONITOR</span>
               <h2 id="rc-disrupt">Something went wrong? Replan</h2>
             </div>
             <Route size={18} aria-hidden="true" />
@@ -674,6 +723,7 @@ function RecoveryCenter() {
           </ul>
         )}
       </section>
+      </>)}
     </div>
   );
 }

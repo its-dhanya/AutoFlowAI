@@ -149,9 +149,9 @@ function LiveDataSimulator({
     >
       <div className="live-simulator-heading">
         <div>
-          <span className="dashboard-panel-eyebrow">LIVE DATA</span>
+          <span className="dashboard-panel-eyebrow">DEMO TOOL</span>
           <h2 id="live-simulator-heading">Repair Order Simulator</h2>
-          <p>Generate live repair orders using the existing database records.</p>
+          <p>Creates new repair orders as if cars were arriving at the workshop. New orders show up on today’s floor and flag a replan.</p>
         </div>
         {simulatorState.status === "loading" ? (
           <span className="live-simulator-state live-simulator-state-loading">

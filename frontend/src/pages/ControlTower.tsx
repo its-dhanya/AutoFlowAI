@@ -3,7 +3,6 @@ import {
   Boxes,
   CalendarClock,
   Clock3,
-  Gauge,
   LoaderCircle,
   RefreshCw,
   Users,
@@ -147,7 +146,7 @@ function ControlTower() {
     <div className="control-tower">
       <div className="dashboard-intro">
         <div>
-          <span className="page-eyebrow">DATABASE OVERVIEW</span>
+          <span className="page-eyebrow">TODAY’S OPERATIONS</span>
           <label className="control-tower-dealer-filter">
             Dealer
             <select
@@ -170,7 +169,7 @@ function ControlTower() {
           className="dashboard-button"
           onClick={retry}
           type="button"
-          aria-label="Refresh database data"
+          aria-label="Refresh"
           disabled={state.status === "loading"}
         >
           {state.status === "loading" ? (
@@ -227,39 +226,43 @@ function ControlTower() {
           </div>
           <button className="dashboard-button" onClick={retry} type="button">
             <RefreshCw size={15} aria-hidden="true" />
-            Refresh DB
+            Refresh
           </button>
         </section>
       )}
 
       {data && hasDashboardData(data) && (
         <>
+      <div className="ct-divider">
+        <h2>Dealer overview · {data.dealer_name || data.dealer_id}</h2>
+        <p className="rc-muted">History and stock for this dealer across all days, not just today.</p>
+      </div>
       <section className="dashboard-metrics" aria-label="Dashboard metrics">
         <DashboardMetricCard
-          label="Repair orders"
+          label="Repair orders, all days"
           value={count(data.repair_orders.total)}
           detail={`${count(data.repair_orders.urgency_3)} urgency 3 orders`}
           icon={Wrench}
           tone="violet"
         />
         <DashboardMetricCard
-          label="Historical on-time rate"
+          label="On-time rate (history)"
           value={percentage(data.historical.on_time_rate_pct)}
-          detail={`${count(data.historical.on_time_orders)} on time of ${count(data.historical.orders)} history orders`}
+          detail={`${count(data.historical.on_time_orders)} of ${count(data.historical.orders)} completed orders`}
           icon={Clock3}
           tone="green"
         />
         <DashboardMetricCard
-          label="Low-stock inventory rows"
+          label="Low-stock parts"
           value={count(data.inventory.low_stock_rows)}
-          detail={`${count(data.inventory.out_of_stock_rows)} out of stock`}
+          detail={`${count(data.inventory.out_of_stock_rows)} completely out of stock`}
           icon={Boxes}
           tone="amber"
         />
         <DashboardMetricCard
           label="Upcoming disruptions"
           value={count(data.resources.upcoming_disruptions)}
-          detail={`${count(data.resources.technicians_with_upcoming_absence_disruptions)} technicians with upcoming absence disruptions`}
+          detail={`${count(data.resources.technicians_with_upcoming_absence_disruptions)} technicians with planned absences`}
           icon={CalendarClock}
           tone="blue"
         />
@@ -306,9 +309,7 @@ function ControlTower() {
               })}
             </div>
           )}
-          <p className="dashboard-panel-footnote">
-            Counts are from the dealer’s repair-order records.
-          </p>
+
         </section>
 
         <section className="dashboard-panel" aria-labelledby="inventory-heading">
@@ -344,7 +345,7 @@ function ControlTower() {
         <section className="dashboard-panel" aria-labelledby="disruptions-heading">
           <div className="dashboard-panel-heading">
             <div>
-              <span className="dashboard-panel-eyebrow">RESOURCE CONTEXT</span>
+              <span className="dashboard-panel-eyebrow">PEOPLE & BAYS</span>
               <h2 id="disruptions-heading">Upcoming disruptions</h2>
             </div>
             <AlertTriangle size={18} aria-hidden="true" />
@@ -352,12 +353,12 @@ function ControlTower() {
           <div className="resource-summary">
             <div className="resource-summary-item">
               <CalendarClock size={17} aria-hidden="true" />
-              <span>Disruption records</span>
+              <span>Planned disruptions</span>
               <strong>{count(data.resources.upcoming_disruptions)}</strong>
             </div>
             <div className="resource-summary-item">
               <Users size={17} aria-hidden="true" />
-              <span>Technicians with absence disruptions</span>
+              <span>Technicians with planned absences</span>
               <strong>
                 {count(
                   data.resources.technicians_with_upcoming_absence_disruptions,
@@ -366,23 +367,19 @@ function ControlTower() {
             </div>
             <div className="resource-summary-item">
               <Wrench size={17} aria-hidden="true" />
-              <span>Technicians / bays in source data</span>
+              <span>Technicians / bays on site</span>
               <strong>
                 {count(data.resources.technicians)} / {count(data.resources.bays)}
               </strong>
             </div>
           </div>
-          <p className="dashboard-panel-footnote">
-            This response includes disruption counts, not event-level details or
-            current availability.
-          </p>
         </section>
 
         <section className="dashboard-panel" aria-labelledby="history-heading">
           <div className="dashboard-panel-heading">
             <div>
-              <span className="dashboard-panel-eyebrow">COMPLETED WORK</span>
-              <h2 id="history-heading">Historical performance</h2>
+              <span className="dashboard-panel-eyebrow">PAST PERFORMANCE</span>
+              <h2 id="history-heading">Completed orders</h2>
             </div>
             <Clock3 size={18} aria-hidden="true" />
           </div>
@@ -417,30 +414,6 @@ function ControlTower() {
           )}
         </section>
 
-        <section className="dashboard-panel dashboard-panel-wide" aria-labelledby="utilization-heading">
-          <div className="dashboard-panel-heading">
-            <div>
-              <span className="dashboard-panel-eyebrow">SCHEDULE METRICS</span>
-              <h2 id="utilization-heading">Utilization</h2>
-            </div>
-            <Gauge size={18} aria-hidden="true" />
-          </div>
-          <div className="utilization-values">
-            <div>
-              <span>Technician utilization</span>
-              <strong>{percentage(data.technician_utilization_pct)}</strong>
-            </div>
-            <div>
-              <span>Bay utilization</span>
-              <strong>{percentage(data.bay_utilization_pct)}</strong>
-            </div>
-          </div>
-          <ul className="dashboard-notes">
-            {data.kpi_notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </section>
       </div>
         </>
       )}
