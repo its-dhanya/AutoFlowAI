@@ -100,6 +100,7 @@ def test_foreign_keys_reference_registered_source_tables():
         "ro_parts.ro_id": "repair_orders.ro_id",
         "ro_parts.part_id": "parts.part_id",
         "disruptions.dealer_id": "dealers.dealer_id",
+        "disruptions.part_id": "parts.part_id",
         "history_orders.dealer_id": "dealers.dealer_id",
         "history_orders.vehicle_id": "vehicles.vehicle_id",
         "history_orders.disruption_id": "disruptions.disruption_id",
@@ -124,6 +125,7 @@ def test_only_actual_nullable_csv_columns_are_nullable():
     }
     assert nullable_columns == {
         "parts.unique_to_dealer",
+        "disruptions.part_id",
         "history_orders.disruption_id",
     }
 
@@ -172,11 +174,14 @@ def test_disruption_target_validation_is_type_aware():
         scope="common",
     )
 
+    order = RepairOrder(ro_id="RO-1", dealer_id="D1")
+
     class FakeSession:
         objects = {
             (Technician, "D1-T01"): technician,
             (Bay, "D1-B01"): bay,
             (Part, "PART-1"): part,
+            (RepairOrder, "RO-1"): order,
         }
 
         def get(self, model, key):
@@ -220,9 +225,10 @@ def test_disruption_target_validation_is_type_aware():
         Disruption(
             disruption_id="X3",
             period="upcoming",
-            dealer_id="D1",
+            dealer_id="D2",
             type="part_delayed",
-            target_id="PART-1",
+            target_id="RO-1",
+            part_id="PART-1",
             day_index=0,
             date=date(2026, 12, 8),
             start_min=0,
@@ -231,6 +237,21 @@ def test_disruption_target_validation_is_type_aware():
             surprise=True,
         ),
     )
+    # a part delay must name the part it delays, and only part delays may name a part
+    with pytest.raises(ValueError, match="must name a known part"):
+        validate_disruption_target(
+            session,
+            Disruption(disruption_id="X3b", period="upcoming", dealer_id="D2", type="part_delayed",
+                       target_id="RO-1", part_id=None, day_index=0, date=date(2026, 12, 8),
+                       start_min=0, duration_min=120, cause="Transport", surprise=True),
+        )
+    with pytest.raises(ValueError, match="Only part_delayed"):
+        validate_disruption_target(
+            session,
+            Disruption(disruption_id="X3c", period="upcoming", dealer_id="D1", type="bay_down",
+                       target_id="D1-B01", part_id="PART-1", day_index=0, date=date(2026, 12, 8),
+                       start_min=0, duration_min=60, cause="Repair", surprise=False),
+        )
 
     with pytest.raises(ValueError, match="Unsupported disruption type"):
         validate_disruption_target(

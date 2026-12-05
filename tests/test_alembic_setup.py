@@ -38,9 +38,19 @@ def test_initial_revision_is_valid_and_has_no_parent():
     script = ScriptDirectory.from_config(_config())
     revisions = list(script.walk_revisions())
 
-    assert len(revisions) == 1
-    assert revisions[0].revision == "b7d3c9e6a412"
-    assert revisions[0].down_revision is None
+    assert [r.revision for r in revisions] == ["c4e8a1f2d7b3", "b7d3c9e6a412"]
+    assert revisions[-1].down_revision is None
+    assert revisions[0].down_revision == "b7d3c9e6a412"
+
+
+def test_part_delay_revision_adds_part_id():
+    import io
+
+    out = io.StringIO()
+    command.upgrade(_config(out), "b7d3c9e6a412:head", sql=True)
+    sql = out.getvalue()
+    assert "ALTER TABLE disruptions ADD COLUMN part_id TEXT" in sql
+    assert "REFERENCES parts (part_id)" in sql
 
 
 def test_upgrade_and_downgrade_render_as_postgresql_sql():
@@ -72,7 +82,7 @@ def test_upgrade_and_downgrade_render_as_postgresql_sql():
 
 
 def test_migration_foreign_keys_are_declared_before_dependents():
-    script = ScriptDirectory.from_config(_config()).get_revision("head")
+    script = ScriptDirectory.from_config(_config()).get_revision("b7d3c9e6a412")
     source = script.path and Path(script.path).read_text(encoding="utf-8")
 
     assert source is not None

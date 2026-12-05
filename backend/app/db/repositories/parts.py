@@ -106,7 +106,7 @@ def get_planned_part_delays(
     rows = session.execute(
         select(
             Disruption.dealer_id,
-            Disruption.target_id,
+            Disruption.part_id,
             func.sum(Disruption.duration_min),
         )
         .where(
@@ -114,8 +114,8 @@ def get_planned_part_delays(
             Disruption.type == "part_delayed",
             Disruption.date == order_date,
             Disruption.dealer_id.in_(source_dealer_ids),
-            Disruption.target_id.in_(part_ids),
+            Disruption.part_id.in_(part_ids),
         )
-        .group_by(Disruption.dealer_id, Disruption.target_id)
+        .group_by(Disruption.dealer_id, Disruption.part_id)
     ).all()
     return {(dealer_id, part_id): minutes for dealer_id, part_id, minutes in rows}

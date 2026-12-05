@@ -123,13 +123,19 @@ class RepairOrderPart(Base):
 
 class Disruption(Base):
     __tablename__ = "disruptions"
-    __table_args__ = (Index("ix_disruptions_dealer_date_type", "dealer_id", "date", "type"),)
+    __table_args__ = (
+        Index("ix_disruptions_dealer_date_type", "dealer_id", "date", "type"),
+        Index("ix_disruptions_part_id", "part_id"),
+    )
 
     disruption_id: Mapped[str] = mapped_column(Text, primary_key=True)
     period: Mapped[str] = mapped_column(Text, nullable=False)
     dealer_id: Mapped[str] = mapped_column(ForeignKey("dealers.dealer_id"), nullable=False)
     type: Mapped[str] = mapped_column(Text, nullable=False)
     target_id: Mapped[str] = mapped_column(Text, nullable=False)
+    # part_delayed only: the part whose shipment is late. target_id is then the repair order waiting for it,
+    # and dealer_id the dealer shipping it.
+    part_id: Mapped[str | None] = mapped_column(ForeignKey("parts.part_id"), nullable=True)
     day_index: Mapped[int] = mapped_column(Integer, nullable=False)
     date: Mapped[date] = mapped_column(Date, nullable=False)
     start_min: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -143,7 +149,7 @@ class Disruption(Base):
 _DISRUPTION_TARGET_MODELS = {
     "tech_absent": Technician,
     "bay_down": Bay,
-    "part_delayed": Part,
+    "part_delayed": RepairOrder,
 }
 
 
@@ -152,7 +158,9 @@ def validate_disruption_target(session: Session, disruption: Disruption) -> None
 
     target_id intentionally has no conventional foreign key because its target
     table depends on the type. Technician and bay targets must belong to the
-    disruption's dealer; part-delay targets reference the parts catalogue.
+    disruption's dealer. A part delay targets the repair order waiting for the
+    part and must name that part in part_id; its dealer is the one shipping it,
+    so it is not checked against the repair order's dealer.
     """
     target_model = _DISRUPTION_TARGET_MODELS.get(disruption.type)
     if target_model is None:
@@ -168,4 +176,13 @@ def validate_disruption_target(session: Session, disruption: Disruption) -> None
         raise ValueError(
             f"Disruption target {disruption.target_id!r} does not belong to "
             f"dealer {disruption.dealer_id!r}"
+        )
+    if disruption.type == "part_delayed":
+        if not disruption.part_id or session.get(Part, disruption.part_id) is None:
+            raise ValueError(
+                f"Part delay {disruption.disruption_id!r} must name a known part in part_id"
+            )
+    elif disruption.part_id is not None:
+        raise ValueError(
+            f"Only part_delayed disruptions may set part_id (got {disruption.part_id!r})"
         )

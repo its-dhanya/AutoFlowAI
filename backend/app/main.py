@@ -205,10 +205,12 @@ def reset():
     return {"ok": True}
 
 
-FRONT = Path(__file__).resolve().parents[2] / "frontend"
-app.mount("/static", StaticFiles(directory=FRONT), name="static")
+# The React app (frontend/) runs on Vite and proxies /api here. The original recovery screens (plan cards, Gantt,
+# replans) live in frontend/classic until the React Recovery Center replaces them; the backend serves them at /.
+CLASSIC = Path(__file__).resolve().parents[2] / "frontend" / "classic"
+app.mount("/classic", StaticFiles(directory=CLASSIC), name="classic")
 
 
 @app.get("/")
 def index():
-    return FileResponse(FRONT / "index.html")
+    return FileResponse(CLASSIC / "index.html")
