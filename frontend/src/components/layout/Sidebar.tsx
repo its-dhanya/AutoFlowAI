@@ -10,14 +10,29 @@ import {
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/autoflow-logo.png";
 
-const navigationItems = [
-  { label: "Control Tower", path: "/", icon: LayoutDashboard },
-  { label: "Repair Orders", path: "/repair-orders", icon: ClipboardList },
-  { label: "Parts Intelligence", path: "/parts-intelligence", icon: Boxes },
-  { label: "Recovery Center", path: "/recovery-center", icon: RotateCcw },
-  { label: "Analytics", path: "/analytics", icon: BarChart3 },
-  { label: "AI Assistant", path: "/assistant", icon: MessageSquareText },
-  { label: "Demo scenarios", path: "/demo", icon: PlayCircle },
+const groups = [
+  {
+    heading: "DAILY WORKFLOW",
+    items: [
+      { label: "Control Tower", hint: "1 · See the day", path: "/", icon: LayoutDashboard },
+      { label: "Recovery Center", hint: "2 · Fix shortages", path: "/recovery-center", icon: RotateCcw },
+      { label: "Analytics", hint: "3 · Review impact", path: "/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    heading: "EXPLORE DATA",
+    items: [
+      { label: "Repair Orders", hint: "", path: "/repair-orders", icon: ClipboardList },
+      { label: "Parts Intelligence", hint: "", path: "/parts-intelligence", icon: Boxes },
+    ],
+  },
+  {
+    heading: "ASK & DEMO",
+    items: [
+      { label: "AI Assistant", hint: "", path: "/assistant", icon: MessageSquareText },
+      { label: "Demo scenarios", hint: "", path: "/demo", icon: PlayCircle },
+    ],
+  },
 ];
 
 function Sidebar() {
@@ -29,19 +44,24 @@ function Sidebar() {
       </div>
 
       <nav className="sidebar-nav" aria-label="Main navigation">
-        <span className="nav-heading">WORKSPACE</span>
-        {navigationItems.map(({ label, path, icon: Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
-            end
-            className={({ isActive }) =>
-              `nav-link${isActive ? " active" : ""}`
-            }
-          >
-            <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-            <span>{label}</span>
-          </NavLink>
+        {groups.map((g) => (
+          <div className="nav-group" key={g.heading}>
+            <span className="nav-heading">{g.heading}</span>
+            {g.items.map(({ label, hint, path, icon: Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                end
+                className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+              >
+                <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+                <span className="nav-text">
+                  {label}
+                  {hint && <small>{hint}</small>}
+                </span>
+              </NavLink>
+            ))}
+          </div>
         ))}
       </nav>
 
