@@ -140,10 +140,24 @@ SQLite databases:
 | `backend/app/kpi.py` | H. KPI calculations |
 | `frontend/` | legacy HTML/JS demo and React + Vite + TypeScript application under `frontend/src/` |
 
+## Running the demo
+```bash
+./run.sh          # builds the React app once, then serves everything at http://localhost:8000/
+```
+Plans are generated in the background after startup, so the first Generate click is instant. The original screens
+are still at `/legacy`. For frontend work, `npm run dev` in `frontend/` serves hot-reloading pages on :5173 and
+proxies `/api` here.
+
 ## Demo script
-1. Control Tower: 3 blocked ROs, BP-100 shared shortage (critical), ALT-200 (high).
-2. Recovery Center → Generate: compare fastest / lowest cost / best trade-off, Gantt, rejection reasons, baseline vs optimized.
-3. Approve "balanced", then trigger each disruption; show "what changed" and approve the replan.
+The **Demo scenarios** page (`/demo`, or `POST /api/scenarios/{primary|transfer_delay|competing}/run`) runs the
+three scenarios from the plan through the real planner and re-checks each result independently (no double-booked
+technician or bay, skills, bay types, shifts, parts ready, stock accounting, Z3). A run resets today's floor.
+1. **Critical parts shortage:** Control Tower shows blocked orders; Recovery Center → Generate compares fastest /
+   lowest cost / best trade-off with the before/after table; approve the Best trade-off plan.
+2. **Transfer delay:** after approving, "Something went wrong?" → a transfer is delayed → review what changed → approve.
+3. **Competing orders:** several orders short of the same part (OIL-NEX-AM on the dataset day) and competing for
+   technicians; units go to the higher-priority order first and the schedule has no clashes.
+4. **AI Assistant:** ask about blocked orders, why a source was chosen, who can do a job; each reply lists the tools used.
 
 ## Assumptions / limits (state these honestly)
 - Synthetic data, one day, times in minutes from 08:00. Recovery plans one dealer at a time (switch with the Dealer

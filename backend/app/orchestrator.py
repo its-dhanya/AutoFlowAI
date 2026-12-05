@@ -423,8 +423,36 @@ def baseline(state=None):
             "kpis": kpi.compute(sched, s["ros"], s["techs"], s["bays"], base_ready, cost, ms, det["blocked"])}
 
 
+_RECOVERY_LOCK = threading.RLock()
+
+
 def recovery(weights=None, prev=None):
-    s = STATE
+    """The three plans plus the baseline. Plans already generated for exactly this state (and weights) are reused,
+    so a second click, or a click after the background pre-generation, answers at once."""
+    with _RECOVERY_LOCK:                      # one solve at a time; a waiting caller then finds the cached result
+        s = STATE
+        key = _fingerprint(s)
+        shown = s.get("proposals")
+        if prev is None and shown and shown.get("result") and shown["weights"] == weights and shown["key"] == key:
+            return shown["result"]
+        return _recovery(s, key, weights, prev)
+
+
+def warm_recovery():
+    """Generate the plans in the background (after startup or a reset) so the first Generate click is instant.
+    Only for real data: the hand-built demo day is small and quick."""
+    if sources.ACTIVE.get("source") not in ("db", "dataset"):
+        return
+
+    def run():
+        try:
+            recovery()
+        except Exception as exc:      # best effort: the click will compute them anyway
+            log.warning("Background plan generation failed: %s", exc)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def _recovery(s, key, weights, prev):
     det = shortage.detect(s)
     # The three sourcing policies are independent: solve them at the same time, sharing the CPU cores.
     # (CP-SAT runs outside Python's GIL, so threads give real parallelism here.)
@@ -449,8 +477,9 @@ def recovery(weights=None, prev=None):
         pl["explanations"] = [sourcing.explain(r, {k: (plans[k]["sourcing"][i]) for k in others})
                               for i, r in enumerate(pl["sourcing"])]
     # Keep what was shown, so approving it is instant (unless anything changed in between).
-    s["proposals"] = {"key": _fingerprint(s), "weights": weights, "plans": plans} if prev is None else None
-    return {"shortages": det, "plans": plans, "baseline": baseline()}
+    result = {"shortages": det, "plans": plans, "baseline": baseline()}
+    s["proposals"] = {"key": key, "weights": weights, "plans": plans, "result": result} if prev is None else None
+    return result
 
 
 def _fingerprint(s):

@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
-from . import orchestrator as O, shortage, kpi, sources, assistant
+from . import orchestrator as O, shortage, kpi, sources, assistant, scenarios
 from . import data
 from .data import PARTS, DEALERS, TRANSFER, INTERCHANGE, DAY_END
 from .parts import avail
@@ -30,6 +30,7 @@ from .services.errors import ResourceNotFound
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     from . import orchestrator, data as _data
+    orchestrator.warm_recovery()
     orchestrator.warm_utilization([d for d in _data.DEALERS if d.startswith("D")])
     try:
         yield
@@ -236,21 +237,59 @@ def assistant_ask(body: Ask):
         raise HTTPException(422, str(e))
 
 
+@app.get("/api/scenarios")
+def scenario_list():
+    return scenarios.listing()
+
+
+@app.post("/api/scenarios/{sid}/run")
+def scenario_run(sid: str):
+    """Reset today's floor and run one scripted demo scenario through the real planner, with independent checks."""
+    try:
+        return _ser(scenarios.run_scenario(sid))
+    except KeyError:
+        raise HTTPException(404, f"unknown scenario '{sid}'")
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+
+
 @app.post("/api/reset")
 def reset(body: Optional[Reset] = None):
     try:
         O.reset(body.source if body else None, body.day if body else None, body.dealer if body else None)
     except ValueError as e:
         raise HTTPException(409, str(e))
+    O.warm_recovery()
     return {"ok": True, "source": sources.ACTIVE}
 
 
-# The React app (frontend/) runs on Vite and proxies /api here. The original recovery screens (plan cards, Gantt,
-# replans) live in frontend/classic until the React Recovery Center replaces them; the backend serves them at /.
-CLASSIC = Path(__file__).resolve().parents[2] / "frontend" / "classic"
+# The React app (frontend/) runs on Vite in development and proxies /api here. After `npm run build` the backend
+# serves that build at / (one URL for the whole demo); until then, and always at /legacy, it serves the original
+# recovery screens from frontend/classic.
+FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+CLASSIC = FRONTEND / "classic"
+DIST = FRONTEND / "dist"
 app.mount("/classic", StaticFiles(directory=CLASSIC), name="classic")
+if (DIST / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+
+@app.get("/legacy")
+def legacy():
+    return FileResponse(CLASSIC / "index.html")
 
 
 @app.get("/")
 def index():
-    return FileResponse(CLASSIC / "index.html")
+    return FileResponse(DIST / "index.html" if (DIST / "index.html").is_file() else CLASSIC / "index.html")
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def spa(path: str):
+    """React Router pages (/recovery-center, /demo, ...) and the built app's top-level files."""
+    if path.startswith(("api/", "health", "classic/", "assets/")) or not (DIST / "index.html").is_file():
+        raise HTTPException(404, "not found")
+    f = (DIST / path).resolve()
+    if f.is_file() and DIST.resolve() in f.parents:
+        return FileResponse(f)
+    return FileResponse(DIST / "index.html")

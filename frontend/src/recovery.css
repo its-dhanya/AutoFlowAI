@@ -782,3 +782,19 @@
 .chat-tools code { font-size: 12px; word-break: break-all; }
 .chat-form { display: flex; gap: 8px; }
 .chat-form input { flex: 1; padding: 11px 14px; border: 1px solid #d6dae4; border-radius: 10px; font: inherit; }
+
+/* demo scenarios */
+.sc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.sc-card h2 { margin: 0 0 4px; font-size: 17px; }
+.sc-card-open { outline: 2px solid #5b5fc7; }
+.sc-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.sc-h { margin: 18px 0 6px; font-size: 14px; }
+.sc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sc-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.sc-step p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; }
+.sc-n { width: 24px; height: 24px; border-radius: 50%; background: #e8e9f8; color: #4a4eb0; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.sc-kpis { background: #f7f8fb; border-radius: 8px; padding: 8px 10px; font-size: 12.5px !important; }
+.sc-checks { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.sc-checks li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.sc-pass svg { color: #1d7a46; flex: none; margin-top: 2px; }
+.sc-fail svg { color: #b3322f; flex: none; margin-top: 2px; }

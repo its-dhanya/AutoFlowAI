@@ -1,4 +1,5 @@
 import type { AssistantInfo, AssistantReply } from "../types/assistant";
+import type { ScenarioInfo, ScenarioRun } from "../types/scenarios";
 import type {
   ApproveRecoveryRequest,
   DisruptionRequest,
@@ -144,6 +145,10 @@ export const api = {
 
   approveDisruption: () =>
     post<OkResponse>("/api/disruption/approve"),
+
+  getScenarios: (signal?: AbortSignal) => request<ScenarioInfo[]>("/api/scenarios", { signal }),
+
+  runScenario: (id: string) => post<ScenarioRun>(`/api/scenarios/${id}/run`),
 
   getAssistantInfo: (signal?: AbortSignal) =>
     request<AssistantInfo>("/api/assistant", { signal }),

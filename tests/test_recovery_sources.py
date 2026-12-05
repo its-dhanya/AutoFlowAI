@@ -322,3 +322,71 @@ def test_assistant_gemini_provider_runs_the_tool_loop(monkeypatch):
     monkeypatch.setattr(A, "_post", lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
     out = A.ask("Which repair orders are blocked?")
     assert out["mode"] == "offline" and "unavailable" in out["note"]
+
+
+# ---- the three demo scenarios --------------------------------------------------------------------------------------
+
+def _assert_scenario(r):
+    failed = [c for c in r["checks"] if not c["ok"]]
+    assert r["passed"] and not failed, failed
+    assert r["steps"] and len(r["checks"]) >= 6
+
+
+def test_scenario_primary_shortage_on_the_dataset():
+    from backend.app import scenarios
+    O.reset(source="dataset", day=0)
+    r = scenarios.run_scenario("primary")
+    _assert_scenario(r)
+    assert "recovered" in r["summary"] and r["steps"][-1]["after"]["scheduled"] > 0
+
+
+def test_scenario_transfer_delay_replans_and_records_history():
+    from backend.app import scenarios
+    O.reset(source="dataset", day=0)
+    r = scenarios.run_scenario("transfer_delay")
+    _assert_scenario(r)
+    assert [h["trigger"] for h in O.STATE["history"]] == ["initial shortage", "disruption replan"]
+
+
+def test_scenario_competing_orders_share_a_scarce_part_without_clashes():
+    from backend.app import scenarios
+    O.reset(source="dataset", day=0)
+    r = scenarios.run_scenario("competing")
+    _assert_scenario(r)
+    labels = [c["label"] for c in r["checks"]]
+    assert "Higher-priority orders get the earlier units" in labels and "No technician is double-booked" in labels
+    assert "OIL-NEX-AM" in r["steps"][0]["detail"] or "short by" in r["steps"][0]["detail"]
+
+
+def test_scenario_endpoints(monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.app.main import app
+    O.reset(source="dataset", day=0)
+    c = TestClient(app)
+    assert [s["id"] for s in c.get("/api/scenarios").json()] == ["primary", "transfer_delay", "competing"]
+    assert c.post("/api/scenarios/nope/run").status_code == 404
+    assert c.post("/api/scenarios/competing/run").json()["passed"]
+
+
+def test_generated_plans_are_reused_until_the_state_changes():
+    import time
+    O.reset(source="dataset", day=0)
+    first = O.recovery()
+    t0 = time.time()
+    again = O.recovery()
+    assert again is first and time.time() - t0 < 0.5                      # no second solve
+    O.STATE["inv"][("D2", next(iter(data.PARTS)))] = {"on_hand": 1, "reserved": 0, "damaged": 0}
+    assert O.recovery() is not first                                      # stock changed: plans are made again
+
+
+def test_the_built_react_app_is_served_at_the_root_with_route_fallback(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.app import main
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<html>react</html>")
+    monkeypatch.setattr(main, "DIST", dist)
+    c = TestClient(main.app)
+    assert "react" in c.get("/").text and "react" in c.get("/recovery-center").text
+    assert c.get("/api/nope").status_code == 404 and c.get("/classic/app.js").status_code == 200
+    assert c.get("/legacy").status_code == 200
