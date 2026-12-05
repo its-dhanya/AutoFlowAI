@@ -50,6 +50,9 @@ def get_engine() -> Engine:
     """Return the process-wide SQLAlchemy engine, creating its connector once."""
     global _connector, _engine
     with _lock:
+        if _engine is None and os.getenv("DATABASE_URL"):
+            # A plain SQLAlchemy URL (local Postgres, or SQLite for tests) instead of Cloud SQL.
+            _engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
         if _engine is None:
             instance, database, user, password, ip_type = _connection_settings()
             connector = Connector(ip_type=ip_type)

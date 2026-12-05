@@ -6,7 +6,8 @@ def compute(sched, ros, techs, bays, ready, sourcing_cost, solve_ms, short_ros):
     by = {r["id"]: r for r in ros}
     done = [(i, s) for i, s in sched.items() if not s["deferred"]]
     late = [s["late"] for _, s in done]
-    waits = [ready[i] for i in short_ros if ready.get(i) is not None]
+    # how long a short job waits for its parts after the car is in
+    waits = [max(0, ready[i] - by[i].get("arrival", 0)) for i in short_ros if ready.get(i) is not None]
     tech_avail = sum(e - s for t in techs.values() for s, e in shifts(t))
     work = sum(by[i]["duration"] for i, _ in done)
     n = len(ros)

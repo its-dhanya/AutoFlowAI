@@ -1,24 +1,70 @@
 """Module E/F: recovery orchestration, approval, disruptions and diffing."""
-import copy, os, time
+import copy, logging, os, threading, time
 from concurrent.futures import ThreadPoolExecutor
-from .data import HOME, DEALERS, PARTS, DAY_END, seed
-from . import shortage, sourcing, scheduler, kpi, verify
+from .data import HOME, DEALERS, PARTS, DAY_END
+from . import shortage, sourcing, scheduler, kpi, verify, sources
 from .parts import avail
 
-STATE = seed()
+log = logging.getLogger(__name__)
+
+# One dealer-day: the demo, or the synthetic dataset from the CSVs or PostgreSQL (see sources.py).
+STATE = sources.load()
 
 # Solver time budgets. A full plan runs rarely (morning plan, shortage recovery) and benefits from more time:
 # on hard 150-order benchmarks 30 s gives ~3-4x lower weighted lateness than 5 s (bench/quality.py).
 # Replans after a disruption start from the approved plan, so 5 s is enough. The solver stops early when it
 # proves a plan optimal, so small cases (like the demo) return instantly either way.
-PLAN_SECONDS = 30.0
+# On a real dealer-day (~50 orders) the three plans run in parallel, so the wait for "Generate recovery plan" is
+# about PLAN_SECONDS + the schedule-aware search; 10 s keeps that under ~20 s. Raise it for week-long horizons.
+PLAN_SECONDS = float(os.getenv("AUTOFLOW_PLAN_SECONDS", "10"))
 REPLAN_SECONDS = 5.0
+# The pre-recovery picture (/api/state) is recomputed only when its inputs change.
+CURRENT_SECONDS = 3.0
+_CURRENT = {}
 
 
-def reset():
+def reset(source=None, day=None):
+    """Fresh state. Keeps the current data source and day unless new ones are given."""
     global STATE
-    STATE = seed()
+    STATE = sources.load(source or sources.ACTIVE.get("requested") or sources.ACTIVE["source"],
+                         sources.ACTIVE["day"] if day is None else day)
+    _LIVE["last"] = 0.0
     return STATE
+
+
+def arrival(ro):
+    """Minute the car is at the dealer (the demo's cars are all there at opening)."""
+    return ro.get("arrival", 0)
+
+
+# Live orders: when the data comes from PostgreSQL, repair orders the simulator writes for today are pulled in
+# (at most every LIVE_SYNC_S seconds). They join the floor; an approved plan does not include them until the
+# next recovery plan, and the state says so (replan_needed).
+LIVE_SYNC_S = 5.0
+_LIVE = {"last": 0.0, "lock": threading.Lock()}
+
+
+def sync_live(force=False):
+    s = STATE
+    if sources.ACTIVE.get("source") != "db":
+        return []
+    with _LIVE["lock"]:
+        if not force and time.time() - _LIVE["last"] < LIVE_SYNC_S:
+            return []
+        _LIVE["last"] = time.time()
+        try:
+            fresh = sources.new_live_orders({r["id"] for r in s["ros"]})
+        except Exception as exc:
+            log.warning("Could not read live repair orders: %s", exc)
+            return []
+        for r in fresh:
+            s["ros"].append(r)
+            v = r["vehicle"]
+            s["events"].append(f"New repair order {r['id']}: {r['job']} on a {v['make']} {v['model']} {v['year']} "
+                               f"(urgency {r['urgency']}), from the live feed")
+        if fresh and s["approved"]:
+            s["replan_needed"] = True
+        return fresh
 
 
 def _naive_source(state, det):
@@ -50,8 +96,14 @@ def current_schedule(state=None):
     """What the floor looks like before recovery: blocked ROs cannot start."""
     s = state or STATE
     det = shortage.detect(s)
-    ready = {r["id"]: (None if r["id"] in det["blocked"] else 0) for r in s["ros"]}
-    return scheduler.solve(s["ros"], s["techs"], s["bays"], ready), ready, det
+    ready = {r["id"]: (None if r["id"] in det["blocked"] else arrival(r)) for r in s["ros"]}
+    key = repr((s["ros"], s["techs"], s["bays"], sorted(ready.items())))
+    if key not in _CURRENT:
+        if len(_CURRENT) > 8:
+            _CURRENT.clear()
+        _CURRENT[key] = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, time_limit=CURRENT_SECONDS,
+                                        deterministic=True)
+    return copy.deepcopy(_CURRENT[key]), ready, det
 
 
 def check_policy(policy, weights=None):
@@ -65,8 +117,9 @@ def check_policy(policy, weights=None):
 
 
 def _ready(s, det, res):
-    """Minute each RO can start: when its last sourced unit arrives (None if a part has no feasible source)."""
-    ready = {r["id"]: 0 for r in s["ros"]}
+    """Minute each RO can start: when the car is in and its last sourced unit has arrived (None if a part has no
+    feasible source). Transfers are ordered when the plan is made, at the start of the day."""
+    ready = {r["id"]: arrival(r) for r in s["ros"]}
     for g, r in zip(det["groups"], res):
         if r["feasible"]:
             for a in r["alloc"]:
@@ -186,7 +239,12 @@ def baseline(state=None):
     s = state or STATE
     det = shortage.detect(s)
     ready, cost, lines = _naive_source(s, det)
-    base_ready = {r["id"]: ready.get(r["id"], 0) if r["id"] in det["blocked"] else 0 for r in s["ros"]}
+    def at(r):
+        if r["id"] not in det["blocked"]:
+            return arrival(r)
+        x = ready.get(r["id"], 0)
+        return None if x is None else max(x, arrival(r))
+    base_ready = {r["id"]: at(r) for r in s["ros"]}
     t0 = time.time()
     sched = scheduler.fifo_baseline(s["ros"], s["techs"], s["bays"], base_ready)
     ms = int((time.time() - t0) * 1000)
@@ -230,6 +288,7 @@ def approve(policy, weights=None, prev=None, proposal=None):
         for l in r.get("lines", []):
             k = (l["dealer"], l["part"]); s["inv"][k]["reserved"] += l["qty"]
     s["approved"] = {"policy": policy, "sourcing": pl["sourcing"], "ready": pl["ready"], "kpis": pl["kpis"]}
+    s["replan_needed"] = any(r["id"] not in pl["schedule"] for r in s["ros"])
     s["schedule"] = pl["schedule"]
     s["events"].append(f"Approved '{policy}' recovery plan: " + "; ".join(
         f"{l['qty']}× {l['part']} from {l['dealer']}" for r in pl["sourcing"] for l in r.get("lines", [])))

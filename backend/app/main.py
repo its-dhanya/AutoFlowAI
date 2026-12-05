@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
-from . import orchestrator as O, shortage, kpi
+from . import orchestrator as O, shortage, kpi, sources
 from .data import PARTS, DEALERS, TRANSFER, HOME, INTERCHANGE, DAY_END
 from .parts import avail
 from .api.routes.read import router as read_api_router
@@ -142,8 +142,20 @@ def _ser(o):
     return o
 
 
+class Reset(BaseModel):
+    source: Optional[str] = None   # demo | dataset | db
+    day: Optional[int] = None
+
+
+@app.get("/api/source")
+def source():
+    """Which data recovery is planning on: demo, dataset CSVs or PostgreSQL, the dealer and the day."""
+    return {**sources.ACTIVE, "live_sync_seconds": O.LIVE_SYNC_S}
+
+
 @app.get("/api/state")
 def state():
+    O.sync_live()
     s = O.STATE
     cur, ready, det = O.current_schedule()
     inv = [{"dealer": d, "dealer_name": DEALERS[d]["name"], "part": p, "name": PARTS[p]["name"], **r,
@@ -157,7 +169,8 @@ def state():
                  "schedule_is_recovery": bool(s["schedule"]), "pre_recovery_schedule": cur["schedule"],
                  "events": s["events"], "history": s["history"], "pending": bool(s.get("pending")),
                  "dealers": DEALERS, "transfer": TRANSFER, "home": HOME, "day_end": DAY_END,
-                 "interchange": INTERCHANGE, "parts": PARTS,
+                 "interchange": INTERCHANGE, "parts": PARTS, "source": sources.ACTIVE,
+                 "replan_needed": bool(s.get("replan_needed")),
                  "kpis": kpi.compute(s["schedule"] or cur["schedule"], s["ros"], s["techs"], s["bays"],
                                      (s["approved"] or {}).get("ready", ready), 0, 0, det["blocked"])})
 
@@ -167,6 +180,7 @@ def plan(body: Plan = Plan()):
     try:
         for p in O.sourcing.POLICIES:
             O.check_policy(p, body.weights)
+        O.sync_live(force=True)
         return _ser(O.recovery(body.weights))
     except ValueError as e:
         raise HTTPException(422, str(e))
@@ -200,9 +214,12 @@ def approve_pending():
 
 
 @app.post("/api/reset")
-def reset():
-    O.reset()
-    return {"ok": True}
+def reset(body: Optional[Reset] = None):
+    try:
+        O.reset(body.source if body else None, body.day if body else None)
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+    return {"ok": True, "source": sources.ACTIVE}
 
 
 # The React app (frontend/) runs on Vite and proxies /api here. The original recovery screens (plan cards, Gantt,

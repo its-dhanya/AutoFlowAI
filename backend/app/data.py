@@ -92,10 +92,26 @@ ROS = [
     _ro(1010, "D. Bose", "Tata", "Nexon", 2021, "Battery replacement", [("BAT-700", 1)], 75, "electrical", ["general", "lift"], 200, 2),
 ]
 
-def seed():
+_DEMO = copy.deepcopy({"dealers": DEALERS, "transfer": TRANSFER, "parts": PARTS, "interchange": INTERCHANGE,
+                       "reorder": REORDER})
+
+
+def install(cat):
+    """Replace the reference tables' contents (in place). None restores the demo."""
+    cat = copy.deepcopy(_DEMO) if cat is None else cat
+    for table, key in ((DEALERS, "dealers"), (TRANSFER, "transfer"), (PARTS, "parts"), (REORDER, "reorder")):
+        table.clear()
+        table.update(cat[key])
+    INTERCHANGE[:] = cat["interchange"]
+
+
+def demo_seed():
     inv = {k: {"on_hand": v[0], "reserved": v[1], "damaged": v[2]} for k, v in _INV.items()}
     return {
         "ros": copy.deepcopy(ROS), "techs": copy.deepcopy(TECHS), "bays": copy.deepcopy(BAYS),
         "inv": inv, "delays": {}, "approved": None, "schedule": None,
         "events": [], "history": [],
     }
+
+
+seed = demo_seed

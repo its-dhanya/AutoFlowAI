@@ -1,0 +1,118 @@
+"""Recovery and sourcing on the synthetic dataset: from the CSVs and from the database (a local SQLite copy of
+the PostgreSQL schema, loaded with the same CSVs through the ingestion code), including live simulator orders."""
+import random
+from datetime import datetime
+
+import pytest
+from sqlalchemy import create_engine, insert
+
+from backend.app import data, orchestrator as O, sources, scheduler as S, shortage
+from backend.app.db import connection
+from backend.app.db.base import Base
+from backend.app.db.ingestion.loader import prepare_ingestion
+from backend.app.db.ingestion.schema import TABLE_SPECS
+from backend.app.simulator.service import create_live_order
+
+
+@pytest.fixture(autouse=True)
+def back_to_demo():
+    yield
+    O.reset(source="demo")
+
+
+@pytest.fixture()
+def sqlite_db(tmp_path, monkeypatch):
+    url = f"sqlite:///{tmp_path / 'autoflow.db'}"
+    engine = create_engine(url)
+    Base.metadata.create_all(engine)
+    plan = prepare_ingestion()
+    assert plan.valid
+    with engine.begin() as conn:
+        for spec in TABLE_SPECS:
+            rows = plan.tables[spec.table_name].records
+            if rows:
+                conn.execute(insert(spec.model.__table__), rows)
+    engine.dispose()
+    connection.shutdown_database()
+    monkeypatch.setenv("DATABASE_URL", url)
+    yield url
+    connection.shutdown_database()
+
+
+def test_dataset_day_loads_into_the_shapes_recovery_uses():
+    st = O.reset(source="dataset", day=0)
+    assert sources.ACTIVE["source"] == "dataset" and sources.ACTIVE["date"] == "2026-12-08"
+    assert len(st["ros"]) == 49 and all(r["id"].startswith("RO-U") for r in st["ros"])
+    assert data.TRANSFER and data.HOME not in data.TRANSFER and "WH" in data.TRANSFER
+    assert "BP-100" not in data.PARTS and len(data.PARTS) > 300          # the demo catalogue is gone
+    # every part an order needs is in the catalogue, with fitment, and each order has its car's arrival time
+    for r in st["ros"]:
+        assert 0 <= r["arrival"] < r["promised"]
+        for l in r["parts"]:
+            assert l["part"] in data.PARTS
+    O.reset(source="demo")
+    assert "BP-100" in data.PARTS and data.TRANSFER["D2"]["eta"] == 45   # and switching back restores it
+
+
+def test_no_job_starts_before_its_car_arrives():
+    st = O.reset(source="dataset", day=0)
+    det = shortage.detect(st)
+    ready = O._ready(st, det, [])
+    assert all(ready[r["id"]] == r["arrival"] for r in st["ros"])
+    pl = O.plan("fastest")
+    assert pl["violations"] == [] and pl["verification"]["verified"]
+    by = {r["id"]: r for r in st["ros"]}
+    for i, s in pl["schedule"].items():
+        if not s["deferred"]:
+            assert s["start"] >= by[i]["arrival"]
+
+
+def test_recovery_runs_on_the_dataset_and_every_plan_verifies():
+    O.reset(source="dataset", day=0)
+    r = O.recovery()
+    for p, pl in r["plans"].items():
+        assert pl["violations"] == [], p
+        assert pl["verification"]["verified"], (p, pl["verification"]["failed"])
+    assert r["baseline"]["violations"] == []
+
+
+def test_database_source_reads_the_same_day(sqlite_db):
+    st = O.reset(source="db", day=0)
+    assert sources.ACTIVE["source"] == "db" and sources.ACTIVE["fallback_reason"] is None
+    csv = sources.state(sources.rows_from_csv(), "D1", 0)[0]
+    assert st["ros"] == csv["ros"] and st["techs"] == csv["techs"] and st["inv"] == csv["inv"]
+
+
+def test_live_simulator_orders_join_the_floor_and_flag_a_replan(sqlite_db):
+    O.reset(source="db", day=0)
+    O.approve("fastest")
+    assert not O.STATE.get("replan_needed")
+    s = connection.get_session_factory()()
+    try:   # the simulator picks a random dealer: keep going until it writes one for the home dealer
+        rng = random.Random(3)
+        for k in range(60):
+            got = create_live_order(s, idempotency_key=f"t{k}", now=datetime(2026, 12, 8, 10, 0), rng=rng)
+            if got.order.dealer_id == data.HOME:
+                break
+        live_id = got.order.ro_id
+    finally:
+        s.close()
+    fresh = O.sync_live(force=True)
+    assert [r["id"] for r in fresh] == [live_id] and fresh[0]["live"]
+    assert live_id in {r["id"] for r in O.STATE["ros"]}
+    assert O.STATE["replan_needed"] and any(live_id in e for e in O.STATE["events"])
+    assert O.sync_live(force=True) == []                                  # picked up once
+    O.approve("fastest")                                                  # the new plan includes it
+    assert live_id in O.STATE["schedule"] and not O.STATE["replan_needed"]
+
+
+def test_unreachable_database_falls_back_to_the_csvs(monkeypatch):
+    connection.shutdown_database()
+    monkeypatch.setenv("DATABASE_URL", "postgresql+pg8000://nobody:x@127.0.0.1:1/none")
+    try:
+        st = O.reset(source="db", day=0)
+        assert sources.ACTIVE["source"] == "dataset" and sources.ACTIVE["fallback_reason"]
+        assert len(st["ros"]) == 49
+        assert O.sync_live(force=True) == []
+    finally:
+        connection.shutdown_database()
