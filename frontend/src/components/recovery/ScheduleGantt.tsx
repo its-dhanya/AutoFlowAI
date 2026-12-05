@@ -34,8 +34,8 @@ function ScheduleGantt({ schedule, ros, techs, bays, dayEnd, highlight }: Props)
   const pct = (m: number) => `${(Math.max(0, Math.min(m, dayEnd)) / dayEnd) * 100}%`;
   const width = (a: number, b: number) =>
     `${((Math.min(b, dayEnd) - Math.max(a, 0)) / dayEnd) * 100}%`;
-
   return (
+    <div className="gantt-scroll">
     <div className="gantt" role="table" aria-label="Technician schedule">
       <div className="gantt-row gantt-axis" role="row">
         <div className="gantt-label" role="columnheader">Technician</div>
@@ -103,6 +103,7 @@ function ScheduleGantt({ schedule, ros, techs, bays, dayEnd, highlight }: Props)
         <span><i className="gantt-late-key" /> Finishes late</span>
         <span><i className="gantt-off-key" /> Off shift</span>
       </div>
+    </div>
     </div>
   );
 }
