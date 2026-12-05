@@ -82,4 +82,36 @@ export interface DashboardState {
   interchange: InterchangeRule[];
   parts: Record<string, Part>;
   kpis: KpiSnapshot;
+  source?: DataSource;
+  /** Live orders arrived after the plan was approved. */
+  replan_needed?: boolean;
+}
+
+export interface DataSource {
+  source: "demo" | "dataset" | "db";
+  requested?: string;
+  dealer: string;
+  day: number;
+  date: string | null;
+  fallback_reason: string | null;
+  repair_orders: number | null;
+}
+
+export interface TrendDay {
+  date: string;
+  orders: number;
+  on_time: number;
+  late: number;
+  lateness_min: number;
+  on_time_rate_pct: number | null;
+  avg_turnaround_min: number | null;
+}
+
+export interface TrendsResponse {
+  dealer_id: string;
+  history: TrendDay[];
+  disruptions: {
+    by_type: { period: string; type: string; count: number; minutes: number }[];
+    by_cause: { cause: string; count: number }[];
+  };
 }

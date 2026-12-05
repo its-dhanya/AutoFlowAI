@@ -4,7 +4,11 @@ import type {
   OkResponse,
   PlanRecoveryRequest,
 } from "../types/api";
-import type { DashboardResponse, DashboardState } from "../types/dashboard";
+import type {
+  DashboardResponse,
+  DashboardState,
+  TrendsResponse,
+} from "../types/dashboard";
 import type {
   InventoryApiResponse,
   PartSearchResponse,
@@ -60,7 +64,13 @@ function post<T>(path: string, body?: unknown): Promise<T> {
  * is called.
  */
 export const api = {
-  getDashboardState: () => request<DashboardState>("/api/state"),
+  getDashboardState: (signal?: AbortSignal) =>
+    request<DashboardState>("/api/state", { signal, cache: "no-store" }),
+
+  getTrends: (dealerId: string, days = 30, signal?: AbortSignal) => {
+    const query = new URLSearchParams({ dealer_id: dealerId, days: String(days) });
+    return request<TrendsResponse>(`/api/analytics/trends?${query}`, { signal });
+  },
 
   getDashboard: (dealerId: string, signal?: AbortSignal) => {
     const query = new URLSearchParams({ dealer_id: dealerId });
@@ -80,6 +90,9 @@ export const api = {
       query.set("urgency", String(filters.urgency));
     }
     if (filters.q) query.set("q", filters.q);
+    if (filters.day_index !== undefined) {
+      query.set("day_index", String(filters.day_index));
+    }
     return request<RepairOrdersResponse>(`/api/repair-orders?${query}`, {
       signal,
       cache: "no-store",

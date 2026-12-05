@@ -20,6 +20,11 @@ export interface RepairOrder {
   bay_types: string[];
   promised: number;
   urgency: number;
+  /** Minutes after 08:00 the car is at the dealer (dataset orders). */
+  arrival?: number;
+  /** Written by the live simulator. */
+  live?: boolean;
+  reason?: string | null;
 }
 
 export interface RepairOrderApiVehicle {
@@ -71,6 +76,7 @@ export interface RepairOrdersQuery {
   page_size: number;
   urgency?: number;
   q?: string;
+  day_index?: number;
 }
 
 export type RepairOrderStatus = "ready" | "blocked" | "recovering";

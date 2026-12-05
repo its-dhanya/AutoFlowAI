@@ -12,6 +12,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import DashboardMetricCard from "../components/dashboard/DashboardMetricCard";
 import LiveDataSimulator from "../components/dashboard/LiveDataSimulator";
+import TodayPanel from "../components/dashboard/TodayPanel";
 import { api } from "../services/api";
 import type { DashboardResponse } from "../types/dashboard";
 
@@ -184,6 +185,8 @@ function ControlTower() {
           Refresh DB
         </button>
       </div>
+
+      <TodayPanel />
 
       <LiveDataSimulator
         lastRefreshedAt={lastRefreshedAt}

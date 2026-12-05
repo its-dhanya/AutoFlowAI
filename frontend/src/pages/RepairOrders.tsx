@@ -7,7 +7,10 @@ import {
   Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
+import type { DashboardState } from "../types/dashboard";
+import { clock } from "../utils/ops";
 import type {
   RepairOrderApiItem,
   RepairOrdersResponse,
@@ -43,7 +46,37 @@ function summarizeParts(order: RepairOrderApiItem) {
   return remaining > 0 ? `${summary} +${remaining} more` : summary;
 }
 
+/** Where an order stands on today's plan (only orders the recovery planner is scheduling). */
+function planStatus(ops: DashboardState | null, id: string) {
+  if (!ops) return null;
+  const entry = ops.schedule[id];
+  if (!entry && !ops.ros.some((r) => r.id === id)) return null;
+  if (entry && !entry.deferred && entry.start !== null) {
+    return {
+      tone: entry.late ? "bad" : "good",
+      text: `${clock(entry.start)}–${clock(entry.end)}`,
+      sub: `${entry.tech ? ops.techs[entry.tech]?.name ?? entry.tech : ""}${
+        entry.bay ? ` · ${ops.bays[entry.bay]?.name ?? entry.bay}` : ""
+      }${entry.late ? ` · ${entry.late} min late` : ""}`,
+    };
+  }
+  if (!ops.approved && ops.shortages.blocked.includes(id)) {
+    return { tone: "bad", text: "Waiting on parts", sub: "needs a recovery plan" };
+  }
+  if (entry?.deferred) {
+    return {
+      tone: entry.reason === "carried_over" ? "warn" : "bad",
+      text: entry.label ?? "Not scheduled",
+      sub: entry.reason === "carried_over" ? "ready, but past closing time" : "",
+    };
+  }
+  return { tone: "warn", text: "Not on the plan yet", sub: "arrived after the plan" };
+}
+
 function RepairOrders() {
+  const { state: opsState } = useOperationsState(15000);
+  const ops = opsState.data;
+  const [day, setDay] = useState<number | undefined>(0);
   const [dealerInput, setDealerInput] = useState(INITIAL_DEALER_ID);
   const [dealerId, setDealerId] = useState(INITIAL_DEALER_ID);
   const [searchText, setSearchText] = useState("");
@@ -74,6 +107,7 @@ function RepairOrders() {
           page_size: pageSize,
           urgency,
           q: debouncedSearch || undefined,
+          day_index: day,
         },
         controller.signal,
       )
@@ -100,6 +134,7 @@ function RepairOrders() {
     page,
     pageSize,
     urgency,
+    day,
     searchText,
     debouncedSearch,
     requestVersion,
@@ -204,6 +239,26 @@ function RepairOrders() {
         </label>
 
         <label className="repair-order-field">
+          Day
+          <select
+            onChange={(event) => {
+              setDay(event.target.value === "" ? undefined : Number(event.target.value));
+              setPage(1);
+              setSelectedOrderId(null);
+              setState({ status: "loading" });
+            }}
+            value={day ?? ""}
+          >
+            <option value="">All days</option>
+            {Array.from({ length: 10 }, (_, i) => i).map((d) => (
+              <option key={d} value={d}>
+                {d === (ops?.source?.day ?? 0) ? `Day ${d} · planned day` : `Day ${d}`}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="repair-order-field">
           Urgency
           <select
             onChange={(event) => handleUrgencyChange(event.target.value)}
@@ -292,6 +347,7 @@ function RepairOrders() {
                       <th scope="col">Urgency</th>
                       <th scope="col">Date</th>
                       <th scope="col">Duration</th>
+                      <th scope="col">Plan</th>
                       <th scope="col">Required parts</th>
                     </tr>
                   </thead>
@@ -341,6 +397,20 @@ function RepairOrders() {
                         </td>
                         <td>{formatDate(order.date)}</td>
                         <td>{formatCount(order.duration_min)} min</td>
+                        <td>
+                          {(() => {
+                            const p = planStatus(ops, order.ro_id);
+                            if (!p) return <span className="rc-muted">—</span>;
+                            return (
+                              <>
+                                <span className={`rc-tag rc-tag-${p.tone === "good" ? "good" : p.tone === "bad" ? "bad" : ""}`} style={{ marginLeft: 0 }}>
+                                  {p.text}
+                                </span>
+                                {p.sub && <span className="rc-sub">{p.sub}</span>}
+                              </>
+                            );
+                          })()}
+                        </td>
                         <td className="repair-order-parts-summary">
                           {summarizeParts(order)}
                         </td>
@@ -430,13 +500,25 @@ function RepairOrders() {
                     <dd>{formatCount(selectedOrder.duration_min)} min</dd>
                   </div>
                   <div>
-                    <dt>Arrival offset</dt>
-                    <dd>{formatCount(selectedOrder.arrival_min)} min</dd>
+                    <dt>Car arrives</dt>
+                    <dd>{clock(selectedOrder.arrival_min)}</dd>
                   </div>
                   <div>
-                    <dt>Promised offset</dt>
-                    <dd>{formatCount(selectedOrder.promised_min)} min</dd>
+                    <dt>Promised by</dt>
+                    <dd>{clock(selectedOrder.promised_min)}</dd>
                   </div>
+                  {(() => {
+                    const p = planStatus(ops, selectedOrder.ro_id);
+                    return p ? (
+                      <div className="repair-order-detail-wide">
+                        <dt>Today’s plan</dt>
+                        <dd>
+                          {p.text}
+                          {p.sub ? ` · ${p.sub}` : ""}
+                        </dd>
+                      </div>
+                    ) : null;
+                  })()}
                   <div className="repair-order-detail-wide">
                     <dt>Required bay types</dt>
                     <dd>

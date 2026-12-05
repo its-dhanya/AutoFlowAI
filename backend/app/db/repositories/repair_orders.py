@@ -11,6 +11,7 @@ def list_repair_orders(
     page_size: int,
     urgency: int | None,
     query: str | None,
+    day_index: int | None = None,
 ) -> tuple[list[RepairOrder], int]:
     statement = (
         select(RepairOrder)
@@ -24,6 +25,8 @@ def list_repair_orders(
     filters = []
     if urgency is not None:
         filters.append(RepairOrder.urgency_1to3 == urgency)
+    if day_index is not None:
+        filters.append(RepairOrder.day_index == day_index)
     normalized_query = (query or "").strip()
     if normalized_query:
         pattern = f"%{normalized_query}%"

@@ -216,7 +216,10 @@ def _schedule_aware(s, det, weights, prev, workers):
             ready = _ready(s, det, res)
             sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
                                   time_limit=SA_EVAL_S, deterministic=True)
-            late = scheduler.plan_cost(sol["schedule"], s["ros"])
+            # A 1-second solve can leave jobs unplaced on a full day; the (deterministic) greedy plan is a floor, so a
+            # starved evaluation cannot make a source mix look worse than it is.
+            greedy = scheduler._greedy_plan(s["ros"], s["techs"], s["bays"], ready, tries=scheduler.FLOOR_TRIES)
+            late = min(scheduler.plan_cost(sol["schedule"], s["ros"]), scheduler.plan_cost(greedy, s["ros"]))
             cache[pick] = {"parts_rs": _parts_cost(res), "lateness_pts": late,
                            "lateness_rs": LATE_RS_PER_MIN * late,
                            "total_rs": _parts_cost(res) + LATE_RS_PER_MIN * late}
@@ -305,17 +308,43 @@ def recovery(weights=None, prev=None):
     with ThreadPoolExecutor(len(sourcing.POLICIES)) as ex:
         futs = {p: ex.submit(plan, p, weights, prev, None, w) for p in sourcing.POLICIES}
         plans = {p: f.result() for p, f in futs.items()}
+    # The trade-off plan's cost table: once every plan has had its full solve, compare their real totals (the
+    # search itself compared quick evaluations).
+    d = plans["balanced"].get("sourcing_decision")
+    if d:
+        def real(pl):
+            late = scheduler.plan_cost(pl["schedule"], s["ros"])
+            return {"parts_rs": pl["kpis"]["sourcing_cost"], "lateness_pts": late,
+                    "lateness_rs": LATE_RS_PER_MIN * late, "total_rs": pl["kpis"]["sourcing_cost"] + LATE_RS_PER_MIN * late}
+        d["chosen"] = real(plans["balanced"])
+        d["versus"] = {p: real(plans[p]) for p in ("fastest", "cheapest")
+                       if plans[p]["kpis"]["sourcing_cost"] != plans["balanced"]["kpis"]["sourcing_cost"]
+                       or plans[p]["schedule"] != plans["balanced"]["schedule"]}
+        d["final_solve"] = True
     for p, pl in plans.items():
         others = {k: v["sourcing"][0] for k, v in plans.items() if k != p and v["sourcing"]}
         pl["explanations"] = [sourcing.explain(r, {k: (plans[k]["sourcing"][i]) for k in others})
                               for i, r in enumerate(pl["sourcing"])]
+    # Keep what was shown, so approving it is instant (unless anything changed in between).
+    s["proposals"] = {"key": _fingerprint(s), "weights": weights, "plans": plans} if prev is None else None
     return {"shortages": det, "plans": plans, "baseline": baseline()}
+
+
+def _fingerprint(s):
+    """Everything a plan depends on. A shown plan is only reused for approval when this is unchanged and no
+    other plan holds reservations."""
+    return repr((s["ros"], s["techs"], s["bays"], sorted(s["inv"].items()), sorted(s["delays"].items()),
+                 s["approved"] is None))
 
 
 def approve(policy, weights=None, prev=None, proposal=None):
     s = STATE
     # Re-approving replaces the previous plan. Release its reservations BEFORE planning, otherwise the new plan
     # is computed against stock the old plan is still holding (and both would stay reserved). Restore on failure.
+    shown = s.get("proposals")
+    if (proposal is None and prev is None and shown and shown["weights"] == weights and s["approved"] is None
+            and shown["key"] == _fingerprint(s)):
+        proposal = shown["plans"].get(policy)
     old = copy.deepcopy({k: s.get(k) for k in ("inv", "approved")})
     release_approved()
     try:

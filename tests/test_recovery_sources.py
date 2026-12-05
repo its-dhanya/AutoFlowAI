@@ -128,3 +128,29 @@ def test_dashboard_utilization_comes_from_the_planned_schedule():
     O.approve("fastest")
     u2 = O.utilization("D1")
     assert u2["basis"] == "approved recovery plan" and u2["scheduled"] == 49
+
+
+def test_trends_and_day_filter_endpoints(sqlite_db):
+    from fastapi.testclient import TestClient
+    from backend.app.main import app
+    c = TestClient(app)
+    t = c.get("/api/analytics/trends", params={"dealer_id": "D1", "days": 14}).json()
+    assert len(t["history"]) == 14 and all(d["orders"] == d["on_time"] + d["late"] for d in t["history"])
+    assert t["history"][0]["date"] < t["history"][-1]["date"]
+    assert {x["type"] for x in t["disruptions"]["by_type"]} >= {"tech_absent"}
+    assert c.get("/api/analytics/trends", params={"dealer_id": "NOPE"}).status_code == 404
+    r = c.get("/api/repair-orders", params={"dealer_id": "D1", "day_index": 0, "page_size": 100}).json()
+    assert r["pagination"]["total"] == 49 and {i["day_index"] for i in r["items"]} == {0}
+
+
+def test_approving_the_shown_plan_reuses_it():
+    import time
+    O.reset(source="dataset", day=0)
+    shown = O.recovery()["plans"]["fastest"]
+    t0 = time.time()
+    O.approve("fastest")
+    assert time.time() - t0 < 2.0                          # no re-solve
+    assert O.STATE["schedule"] == shown["schedule"]
+    O.STATE["inv"][("D2", next(iter(data.PARTS)))] = {"on_hand": 1, "reserved": 0, "damaged": 0}
+    O.release_approved()
+    assert O.STATE["proposals"]["key"] != O._fingerprint(O.STATE)   # stock changed: would re-plan

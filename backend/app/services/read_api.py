@@ -80,6 +80,7 @@ def get_repair_orders(
     page_size: int,
     urgency: int | None,
     query: str | None,
+    day_index: int | None = None,
 ) -> RepairOrdersResponse:
     _require_dealer(session, dealer_id)
     records, total = repair_orders.list_repair_orders(
@@ -89,6 +90,7 @@ def get_repair_orders(
         page_size=page_size,
         urgency=urgency,
         query=query,
+        day_index=day_index,
     )
     items = [
         RepairOrderItem(

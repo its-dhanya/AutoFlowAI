@@ -9,6 +9,7 @@ import {
   Timer,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import TrendPanels from "../components/analytics/TrendPanels";
 import DashboardMetricCard from "../components/dashboard/DashboardMetricCard";
 import { api } from "../services/api";
 import type { DashboardResponse } from "../types/dashboard";
@@ -226,44 +227,7 @@ function Analytics() {
           )}
         </section>
 
-        <section className="analytics-panel" aria-labelledby="completion-title">
-          <div className="analytics-panel-heading">
-            <div>
-              <span className="analytics-panel-eyebrow">NOT AVAILABLE</span>
-              <h2 id="completion-title">Order completion trend</h2>
-            </div>
-            <Info size={18} aria-hidden="true" />
-          </div>
-          <p className="analytics-unavailable">
-            The supported response has aggregate historical totals, but no
-            completion timestamps or status series for a completion chart.
-          </p>
-        </section>
-
-        <section className="analytics-panel" aria-labelledby="disruptions-title">
-          <div className="analytics-panel-heading">
-            <div>
-              <span className="analytics-panel-eyebrow">NOT AVAILABLE</span>
-              <h2 id="disruptions-title">Disruption trend</h2>
-            </div>
-            <Info size={18} aria-hidden="true" />
-          </div>
-          <p className="analytics-unavailable">
-            The dashboard API returns upcoming disruption and affected-technician
-            counts only. It does not expose event dates or categories for a
-            disruption chart.
-          </p>
-          <div className="analytics-disruption-summary">
-            <span>Upcoming disruption records</span>
-            <strong>{formatCount(resources.upcoming_disruptions)}</strong>
-            <span>Technicians with upcoming absence disruptions</span>
-            <strong>
-              {formatCount(
-                resources.technicians_with_upcoming_absence_disruptions,
-              )}
-            </strong>
-          </div>
-        </section>
+        <TrendPanels key={dealerId} dealerId={dealerId} />
       </div>
     </div>
   );

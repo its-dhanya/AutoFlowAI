@@ -109,6 +109,31 @@ export type SourcingResult =
   | FeasibleSourcingResult
   | InfeasibleSourcingResult;
 
+export interface PlanVerification {
+  verified: boolean;
+  rules_checked: number;
+  failed: string[];
+  ms?: number;
+  engine?: string;
+}
+
+export interface SourcingOptionCost {
+  parts_rs: number;
+  lateness_pts: number;
+  lateness_rs: number;
+  total_rs: number;
+}
+
+/** How the Best trade-off plan chose its sources (schedule-aware sourcing). */
+export interface SourcingDecision {
+  rs_per_weighted_late_min: number;
+  chosen: SourcingOptionCost;
+  options_evaluated: number;
+  search: "exhaustive" | "local";
+  versus: Partial<Record<"fastest" | "cheapest", SourcingOptionCost>>;
+  ms: number;
+}
+
 export interface RecoveryPolicyPlan {
   policy: RecoveryPolicy;
   sourcing: SourcingResult[];
@@ -118,6 +143,8 @@ export interface RecoveryPolicyPlan {
   violations: string[];
   kpis: KpiSnapshot;
   explanations: string[];
+  verification?: PlanVerification;
+  sourcing_decision?: SourcingDecision;
 }
 
 export type RecoveryPlanProposal = Omit<
