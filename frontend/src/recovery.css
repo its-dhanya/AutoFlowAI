@@ -735,3 +735,19 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* header notifications */
+.notify { position: relative; }
+.notify-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: min(360px, calc(100vw - 32px)); max-height: 420px; overflow-y: auto;
+  background: #fff; border: 1px solid #e3e6ee; border-radius: 10px; box-shadow: 0 12px 32px rgba(20, 24, 40, 0.14);
+  padding: 12px;
+}
+.notify-title { display: block; font-size: 13px; margin-bottom: 8px; }
+.notify-empty { margin: 0; font-size: 13px; color: #6b7280; }
+.notify-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.notify-panel li { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border-radius: 6px; border-left: 3px solid #9aa3b5; background: #f7f8fb; word-break: break-word; }
+.notify-panel li.notify-bad { border-left-color: #d14343; }
+.notify-panel li.notify-warn { border-left-color: #d9922b; }
+.notify-panel li a { color: inherit; text-decoration: none; font-weight: 600; }
+.notify-panel li a:hover { text-decoration: underline; }

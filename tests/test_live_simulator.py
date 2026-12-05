@@ -130,7 +130,7 @@ def test_generate_order_inserts_fitment_valid_order_and_parts_transactionally(si
     assert order.vehicle_id == "V1"
     assert order.job == "Front brake pads"
     assert order.urgency_1to3 in (1, 2, 3)
-    assert order.date == date(2026, 12, 4)
+    assert order.date == date(2026, 12, 8)   # the planned day's date (its day-0 template), not the wall clock
     assert 135 <= order.arrival_min <= 145
     assert order.promised_min > order.arrival_min + order.duration_min
     assert [(line.part_id, line.qty) for line in order.required_parts] == [

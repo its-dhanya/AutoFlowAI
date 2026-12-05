@@ -136,8 +136,10 @@ def utilization(dealer):
     one is approved, the schedule the floor would run without recovery). None when recovery is not planning this
     dealer on the synthetic dataset (e.g. the hand-built demo is loaded)."""
     a = sources.ACTIVE
-    if a["source"] not in ("db", "dataset") or a["dealer"] != dealer:
+    if a["source"] not in ("db", "dataset"):
         return None
+    if a["dealer"] != dealer:
+        return _other_dealer_utilization(dealer)
     s = STATE
     cur, ready, det = current_schedule()
     sched = s["schedule"] or cur["schedule"]
@@ -147,6 +149,44 @@ def utilization(dealer):
             "basis": "approved recovery plan" if s["schedule"] else "schedule before recovery",
             "scheduled": k["scheduled"], "repair_orders": k["repair_orders"], "date": a["date"],
             "techs": len(s["techs"]), "bays": len(s["bays"])}
+
+
+_OTHER = {}
+OTHER_TTL = 300.0
+
+
+def _other_dealer_utilization(dealer):
+    """Utilization at a dealer recovery is not planning: the same day's orders scheduled as they stand, where an
+    order whose parts the dealer's own stock cannot cover waits (no sourcing). Cached for a few minutes."""
+    a = sources.ACTIVE
+    key = (a["source"], dealer, a["day"])
+    hit = _OTHER.get(key)
+    if hit and time.time() - hit[0] < OTHER_TTL:
+        return hit[1]
+    try:
+        ds = sources.rows_from_db(dealer, a["day"]) if a["source"] == "db" else sources.rows_from_csv()
+        st, date = sources.state(ds, dealer, a["day"])
+    except Exception as exc:
+        log.warning("Utilization for %s unavailable: %s", dealer, exc)
+        return None
+    if not st["ros"] or not st["techs"] or not st["bays"]:
+        return None
+    left, blocked = {}, set()
+    for ro in sorted(st["ros"], key=shortage.priority_key):
+        for line in ro["parts"]:
+            p = line["part"]
+            left.setdefault(p, avail(st["inv"], dealer, p))
+            if left[p] < line["qty"]:
+                blocked.add(ro["id"])
+            left[p] -= min(left[p], line["qty"])
+    ready = {r["id"]: (None if r["id"] in blocked else arrival(r)) for r in st["ros"]}
+    sol = scheduler.solve(st["ros"], st["techs"], st["bays"], ready, time_limit=CURRENT_SECONDS, deterministic=True)
+    k = kpi.compute(sol["schedule"], st["ros"], st["techs"], st["bays"], ready, 0, 0, sorted(blocked))
+    out = {"technician_pct": k["tech_utilization_pct"], "bay_pct": k["bay_utilization_pct"],
+           "basis": "orders as they stand (own stock, no sourcing)", "scheduled": k["scheduled"],
+           "repair_orders": k["repair_orders"], "date": date, "techs": len(st["techs"]), "bays": len(st["bays"])}
+    _OTHER[key] = (time.time(), out)
+    return out
 
 
 def check_policy(policy, weights=None):

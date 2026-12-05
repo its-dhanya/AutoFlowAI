@@ -124,7 +124,9 @@ def test_dashboard_utilization_comes_from_the_planned_schedule():
     u = O.utilization("D1")
     assert 0 < u["technician_pct"] <= 100 and 0 < u["bay_pct"] <= 100
     assert u["basis"] == "schedule before recovery" and u["repair_orders"] == 49
-    assert O.utilization("D2") is None                      # no schedule for other dealers
+    u_d2 = O.utilization("D2")                              # other dealers: their own day, own stock
+    assert u_d2["basis"].startswith("orders as they stand") and 0 < u_d2["technician_pct"] <= 100
+    assert u_d2["repair_orders"] > 0
     O.approve("fastest")
     u2 = O.utilization("D1")
     assert u2["basis"] == "approved recovery plan" and u2["scheduled"] == 49
@@ -154,3 +156,20 @@ def test_approving_the_shown_plan_reuses_it():
     O.STATE["inv"][("D2", next(iter(data.PARTS)))] = {"on_hand": 1, "reserved": 0, "damaged": 0}
     O.release_approved()
     assert O.STATE["proposals"]["key"] != O._fingerprint(O.STATE)   # stock changed: would re-plan
+
+
+def test_live_orders_fit_the_working_day(sqlite_db):
+    from backend.app.db.models import RepairOrder
+    s = connection.get_session_factory()()
+    try:
+        rng = random.Random(5)
+        for k in range(12):
+            o = create_live_order(s, idempotency_key=f"late{k}", now=datetime(2026, 12, 5, 17, 50), rng=rng).order
+            assert o.arrival_min + o.duration_min <= o.promised_min <= 600
+            day0 = s.query(RepairOrder.date).filter(RepairOrder.dealer_id == o.dealer_id,
+                                                    RepairOrder.day_index == 0,
+                                                    ~RepairOrder.ro_id.like("LIVE-%")).first()
+            s.commit()
+            assert o.date == day0[0]
+    finally:
+        s.close()

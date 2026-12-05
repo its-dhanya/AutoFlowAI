@@ -146,10 +146,18 @@ def _generate_order(
             RepairOrderPart(ro_id=ro_id, part_id=part.part_id, qty=quantity)
         )
 
-    arrival_min = min(max(now.hour * 60 + now.minute - 8 * 60, 0), 480)
-    arrival_min = min(arrival_min + rng.randint(0, 10), 540)
     duration_min = max(15, int(round(template.duration_min * rng.uniform(0.9, 1.1))))
-    promised_min = arrival_min + duration_min + rng.randint(45, 180)
+    # the workshop runs 08:00-18:00 (minute 0-600): the car arrives early enough to be finished and promised by close
+    latest_arrival = max(0, DAY_END_MIN - duration_min - 45)
+    arrival_min = min(max(now.hour * 60 + now.minute - 8 * 60, 0) + rng.randint(0, 10), latest_arrival)
+    promised_min = min(arrival_min + duration_min + rng.randint(45, 180), DAY_END_MIN)
+    # live orders join the planned day (day 0), so they carry that day's date rather than the wall-clock date
+    day_date = session.scalar(
+        select(RepairOrder.date)
+        .where(RepairOrder.dealer_id == dealer.dealer_id, RepairOrder.day_index == 0,
+               RepairOrder.ro_id.not_like("LIVE-%"))
+        .limit(1)
+    )
 
     return RepairOrder(
         ro_id=ro_id,
@@ -162,11 +170,14 @@ def _generate_order(
         urgency_1to3=template.urgency_1to3,
         reason=template.reason,
         day_index=0,
-        date=now.date(),
+        date=day_date or now.date(),
         arrival_min=arrival_min,
         promised_min=promised_min,
         required_parts=required_parts,
     )
+
+
+DAY_END_MIN = 600
 
 
 def create_live_order(
