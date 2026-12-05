@@ -192,7 +192,7 @@ function PartsIntelligence() {
       <div className="parts-page-heading">
         <div>
           <span className="page-eyebrow">PARTS NETWORK</span>
-          <p>Live dealer inventory and transfer offers from the API.</p>
+          <p>Stock across your five dealers, and where a missing part can be sourced from.</p>
         </div>
       </div>
 
@@ -280,7 +280,7 @@ function PartsIntelligence() {
               <div>
                 <h3>No inventory records found</h3>
                 <p>
-                  No records were returned for this dealer selection and part
+                  No stock records match this dealer and part
                   filter.
                 </p>
               </div>
@@ -592,7 +592,7 @@ function PartsIntelligence() {
               searchState.data.rejected.length === 0 && (
                 <div className="parts-state parts-state-empty" role="status">
                   <Boxes size={21} aria-hidden="true" />
-                  <span>No offers or rejected candidates were returned.</span>
+                  <span>No sourcing offers found for this part.</span>
                 </div>
               )}
 
@@ -650,8 +650,8 @@ function PartsIntelligence() {
                   </table>
                 </div>
                 <p className="parts-table-note">
-                  Price, transfer fee, ETA, delay, reliability and distance are
-                  shown only from fields returned by the parts-search API.
+                  Price, transfer fee, arrival time, delay, reliability and
+                  distance for each source dealer.
                 </p>
               </div>
             )}

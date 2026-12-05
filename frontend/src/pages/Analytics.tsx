@@ -144,7 +144,7 @@ function Analytics() {
         <DashboardMetricCard
           label="Historical orders"
           value={formatCount(historical.orders)}
-          detail="records in the historical dataset"
+          detail="past repair orders on record"
           icon={BarChart3}
           tone="violet"
         />
@@ -158,21 +158,21 @@ function Analytics() {
         <DashboardMetricCard
           label="Average turnaround"
           value={formatMinutes(historical.average_turnaround_min)}
-          detail="historical completion minus arrival"
+          detail="arrival to completion, past orders"
           icon={Timer}
           tone="blue"
         />
         <DashboardMetricCard
           label="Late orders"
           value={formatCount(historical.late_orders)}
-          detail="historical orders with recorded lateness"
+          detail="past orders that finished late"
           icon={AlertTriangle}
           tone="amber"
         />
         <DashboardMetricCard
           label="Total lateness"
           value={`${formatCount(historical.total_lateness_min)} min`}
-          detail="summed historical lateness"
+          detail="minutes late, all past orders"
           icon={Clock3}
           tone="violet"
         />
@@ -202,7 +202,7 @@ function Analytics() {
             <div className="analytics-outcome-chart">
               <p>
                 Outcome counts from {formatCount(historical.orders)} historical
-                orders. Bars use the returned order counts.
+                orders.
               </p>
               <OutcomeBar
                 label="On time"

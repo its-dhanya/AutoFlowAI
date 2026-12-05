@@ -69,6 +69,11 @@ function Scenarios() {
 
   return (
     <div className="rc-page">
+      <div className="page-intro">
+        <span className="page-eyebrow">GUIDED DEMOS</span>
+        <h2>Watch AutoFlow handle a bad day</h2>
+        <p>Pick a scenario and run it. Each one resets the floor, runs the planner and checks every result independently.</p>
+      </div>
       <div className="rc-alert" role="note">
         <AlertTriangle size={16} aria-hidden="true" />
         <div>

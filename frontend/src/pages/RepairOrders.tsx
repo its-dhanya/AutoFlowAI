@@ -77,7 +77,7 @@ function RepairOrders() {
   const { state: opsState } = useOperationsState(15000);
   const ops = opsState.data;
   const [day, setDay] = useState<number | undefined>(0);
-  const [dealerInput, setDealerInput] = useState(INITIAL_DEALER_ID);
+  const [, setDealerInput] = useState(INITIAL_DEALER_ID);
   const [dealerId, setDealerId] = useState(INITIAL_DEALER_ID);
   const [searchText, setSearchText] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -145,17 +145,6 @@ function RepairOrders() {
     setRequestVersion((version) => version + 1);
   };
 
-  const handleDealerSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const nextDealerId = dealerInput.trim();
-    if (!nextDealerId) return;
-    setState({ status: "loading" });
-    setPage(1);
-    setSelectedOrderId(null);
-    setDealerId(nextDealerId);
-    setRequestVersion((version) => version + 1);
-  };
-
   const handleSearchChange = (value: string) => {
     setSearchText(value);
     setPage(1);
@@ -197,7 +186,7 @@ function RepairOrders() {
       <div className="repair-orders-heading">
         <div>
           <span className="page-eyebrow">WORKSHOP RECORDS</span>
-          <p>Live repair order records for dealer {dealerId}.</p>
+          <p>Every repair order for dealer {dealerId}.</p>
         </div>
         {data && (
           <span className="repair-orders-total">
@@ -207,22 +196,24 @@ function RepairOrders() {
       </div>
 
       <div className="repair-orders-toolbar">
-        <form className="repair-order-dealer-filter" onSubmit={handleDealerSubmit}>
-          <label className="repair-order-field">
-            Dealer ID
-            <input
-              autoComplete="off"
-              maxLength={32}
-              onChange={(event) => setDealerInput(event.target.value)}
-              pattern="\S+"
-              required
-              value={dealerInput}
-            />
-          </label>
-          <button className="dashboard-button" type="submit">
-            Apply
-          </button>
-        </form>
+        <label className="repair-order-field">
+          Dealer
+          <select
+            value={dealerId}
+            onChange={(event) => {
+              setDealerInput(event.target.value);
+              setState({ status: "loading" });
+              setPage(1);
+              setSelectedOrderId(null);
+              setDealerId(event.target.value);
+              setRequestVersion((version) => version + 1);
+            }}
+          >
+            {["D1", "D2", "D3", "D4", "D5"].map((id) => (
+              <option key={id} value={id}>{id}</option>
+            ))}
+          </select>
+        </label>
 
         <label className="repair-order-field repair-order-search">
           Search repair orders
