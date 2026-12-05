@@ -190,7 +190,14 @@ function ControlTower() {
         <section className="dashboard-state"><LoadingBars label={`Loading Control Tower data for ${dealerId}…`} rows={5} /></section>
       )}
 
-      <TodayPanel dealerId={dealerId} />
+      <TodayPanel
+        dealerId={dealerId}
+        utilization={
+          data
+            ? { tech: data.technician_utilization_pct, bay: data.bay_utilization_pct, note: data.kpi_notes?.join(" ") }
+            : undefined
+        }
+      />
 
       <details className="ct-fold">
         <summary>Demo tool · Repair order simulator</summary>
