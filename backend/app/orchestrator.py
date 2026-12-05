@@ -45,26 +45,51 @@ _LIVE = {"last": 0.0, "lock": threading.Lock()}
 
 
 def sync_live(force=False):
-    s = STATE
+    """Add live orders to the floor. force=True reads the database now (before a plan); otherwise a background
+    read is started at most every LIVE_SYNC_S seconds and its orders are added when it finishes, so a page
+    refresh never waits on the database."""
     if sources.ACTIVE.get("source") != "db":
         return []
-    with _LIVE["lock"]:
-        if not force and time.time() - _LIVE["last"] < LIVE_SYNC_S:
-            return []
-        _LIVE["last"] = time.time()
-        try:
-            fresh = sources.new_live_orders({r["id"] for r in s["ros"]})
-        except Exception as exc:
-            log.warning("Could not read live repair orders: %s", exc)
-            return []
-        for r in fresh:
-            s["ros"].append(r)
-            v = r["vehicle"]
-            s["events"].append(f"New repair order {r['id']}: {r['job']} on a {v['make']} {v['model']} {v['year']} "
-                               f"(urgency {r['urgency']}), from the live feed")
-        if fresh and s["approved"]:
-            s["replan_needed"] = True
-        return fresh
+    if force:
+        with _LIVE["lock"]:
+            _LIVE["last"] = time.time()
+            return _add_live(_fetch_live())
+    if time.time() - _LIVE["last"] >= LIVE_SYNC_S and not _LIVE.get("running"):
+        _LIVE["last"], _LIVE["running"] = time.time(), True
+
+        def run(state=STATE):
+            try:
+                fresh = _fetch_live(state)
+                with _LIVE["lock"]:
+                    if state is STATE:          # not reset meanwhile
+                        _add_live(fresh)
+            finally:
+                _LIVE["running"] = False
+        threading.Thread(target=run, name="live-order-sync", daemon=True).start()
+    return []
+
+
+def _fetch_live(state=None):
+    s = state or STATE
+    try:
+        return sources.new_live_orders({r["id"] for r in s["ros"]})
+    except Exception as exc:
+        log.warning("Could not read live repair orders: %s", exc)
+        return []
+
+
+def _add_live(fresh):
+    s = STATE
+    known = {r["id"] for r in s["ros"]}
+    fresh = [r for r in fresh if r["id"] not in known]
+    for r in fresh:
+        s["ros"].append(r)
+        v = r["vehicle"]
+        s["events"].append(f"New repair order {r['id']}: {r['job']} on a {v['make']} {v['model']} {v['year']} "
+                           f"(urgency {r['urgency']}), from the live feed")
+    if fresh and s["approved"]:
+        s["replan_needed"] = True
+    return fresh
 
 
 def _naive_source(state, det):

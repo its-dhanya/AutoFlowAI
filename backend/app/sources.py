@@ -83,9 +83,25 @@ def rows_from_db(dealer, day, session=None, ro_ids_only=False):
         if ro_ids_only:
             return {"repair_orders": ros, "ro_parts": lines}
         out = {"repair_orders": ros, "ro_parts": lines}
+        # Read only the columns the database has, so a database still on an older schema (e.g. before
+        # disruptions.part_id) works: recovery needs only the columns every version has. One query for all
+        # tables: Cloud SQL is a network round trip away (~0.4 s each).
+        have = {}
+        if session.get_bind().dialect.name == "postgresql":
+            from sqlalchemy import text
+            for t, c in session.execute(text(
+                    "SELECT table_name, column_name FROM information_schema.columns "
+                    "WHERE table_schema = current_schema()")):
+                have.setdefault(t, set()).add(c)
         for name in TABLES:
-            if name not in out:
-                out[name] = [_plain(r) for r in session.execute(select(Base.metadata.tables[name])).mappings()]
+            if name in out:
+                continue
+            table = Base.metadata.tables[name]
+            cols = [c for c in table.columns if name not in have or c.name in have[name]]
+            q = select(*cols)
+            if name == "vehicles":      # only the cars on today's orders
+                q = q.where(table.c.vehicle_id.in_({r["vehicle_id"] for r in ros} or {""}))
+            out[name] = [_plain(r) for r in session.execute(q).mappings()]
         return out
     finally:
         if own:

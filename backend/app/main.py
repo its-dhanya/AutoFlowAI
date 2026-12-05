@@ -180,7 +180,7 @@ def plan(body: Plan = Plan()):
     try:
         for p in O.sourcing.POLICIES:
             O.check_policy(p, body.weights)
-        O.sync_live(force=True)
+        O.sync_live()
         return _ser(O.recovery(body.weights))
     except ValueError as e:
         raise HTTPException(422, str(e))
