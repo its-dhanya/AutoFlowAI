@@ -12,6 +12,8 @@ import {
   Zap,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import BeforeAfter from "../components/recovery/BeforeAfter";
+import RecoveryHistory from "../components/recovery/RecoveryHistory";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
 import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
@@ -430,6 +432,13 @@ function RecoveryCenter() {
 
           {current && (
             <div className="rc-detail">
+              <h3>Before and after: {POLICY_LABEL[selected]} vs without AutoFlow</h3>
+              <BeforeAfter baseline={plans.baseline.kpis} plan={current.kpis} planLabel={POLICY_LABEL[selected]} />
+            </div>
+          )}
+
+          {current && (
+            <div className="rc-detail">
               <h3>{POLICY_LABEL[selected]}: where the parts come from</h3>
               <DecisionNote plan={current} />
               <SourcingTable results={current.sourcing} />
@@ -637,6 +646,16 @@ function RecoveryCenter() {
           )}
         </section>
       )}
+
+      <section className="dashboard-panel" aria-labelledby="rc-history">
+        <div className="dashboard-panel-heading">
+          <div>
+            <span className="dashboard-panel-eyebrow">RECOVERY PERFORMANCE</span>
+            <h2 id="rc-history">Recovery history</h2>
+          </div>
+        </div>
+        <RecoveryHistory history={s.history} />
+      </section>
 
       <section className="dashboard-panel" aria-labelledby="rc-log">
         <div className="dashboard-panel-heading">

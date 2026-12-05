@@ -3,6 +3,7 @@ import {
   Boxes,
   ClipboardList,
   LayoutDashboard,
+  MessageSquareText,
   RotateCcw,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -14,6 +15,7 @@ const navigationItems = [
   { label: "Parts Intelligence", path: "/parts-intelligence", icon: Boxes },
   { label: "Recovery Center", path: "/recovery-center", icon: RotateCcw },
   { label: "Analytics", path: "/analytics", icon: BarChart3 },
+  { label: "AI Assistant", path: "/assistant", icon: MessageSquareText },
 ];
 
 function Sidebar() {

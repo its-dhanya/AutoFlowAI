@@ -3,6 +3,7 @@ import "./App.css";
 import "./recovery.css";
 import AppLayout from "./components/layout/AppLayout";
 import Analytics from "./pages/Analytics";
+import Assistant from "./pages/Assistant";
 import ControlTower from "./pages/ControlTower";
 import PartsIntelligence from "./pages/PartsIntelligence";
 import RecoveryCenter from "./pages/RecoveryCenter";
@@ -18,6 +19,7 @@ function App() {
           <Route path="/parts-intelligence" element={<PartsIntelligence />} />
           <Route path="/recovery-center" element={<RecoveryCenter />} />
           <Route path="/analytics" element={<Analytics />} />
+          <Route path="/assistant" element={<Assistant />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

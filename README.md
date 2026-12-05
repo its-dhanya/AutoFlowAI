@@ -146,12 +146,24 @@ SQLite databases:
 3. Approve "balanced", then trigger each disruption; show "what changed" and approve the replan.
 
 ## Assumptions / limits (state these honestly)
-- Synthetic data, one home dealership, one day, times in minutes from 08:00.
+- Synthetic data, one day, times in minutes from 08:00. Recovery plans one dealer at a time (switch with the Dealer
+  picker or `POST /api/reset {"dealer": "D2"}`); switching discards the approved plan.
 - Baseline is our own naive rule (see Recovery Center footnote); improvements are simulated, not real-world.
 - Sourcing is exact over compatible offers; transfer fee is flat per shipment.
 - The legacy scheduler and recovery/approval workflow still use in-memory state; database read APIs do not
   persist schedules, reservations, approvals, or replans.
-- Not built yet: LLM assistant and persistent multi-day scheduling/recovery.
+- Recovery runs on the database (or the dataset CSVs); approvals, reservations and replans are held in memory and
+  are not written back.
+- Not built yet: persistent multi-day scheduling/recovery.
+
+## AI assistant (Module G)
+`/assistant` in the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
+read-only backend tools (blocked orders, order detail, why a source was chosen, sourcing options for an order,
+qualified technicians, network stock, KPIs, a transfer-delay what-if run on a copy). Every reply lists the tool calls
+it made. The system prompt forbids stating anything a tool did not return.
+
+Set `ANTHROPIC_API_KEY` in `.env` (optionally `ASSISTANT_MODEL`). Without a key the same tools are driven by a
+keyword router ("offline mode"): it covers the example questions but not free-form language, and the page says so.
 
 ## Scheduler benchmark
 

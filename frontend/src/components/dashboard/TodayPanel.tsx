@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useOperationsState } from "../../hooks/useOperationsState";
 import { api } from "../../services/api";
+import RecoveryHistory from "../recovery/RecoveryHistory";
 import { POLICY_LABEL, count } from "../../utils/ops";
 
 /** Today's floor at the home dealer, from the recovery planner (polled, so live orders show up). */
@@ -110,6 +111,13 @@ function TodayPanel({ dealerId }: { dealerId?: string }) {
           </strong>
         </div>
       </div>
+
+      {s.history.length > 0 && (
+        <div style={{ marginTop: 14 }}>
+          <span className="dashboard-panel-eyebrow">RECOVERY HISTORY</span>
+          <RecoveryHistory history={s.history} />
+        </div>
+      )}
 
       <div className="rc-source" style={{ marginTop: 12 }}>
         <Radio size={14} aria-hidden="true" />

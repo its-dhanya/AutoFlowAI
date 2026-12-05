@@ -1,3 +1,4 @@
+import type { AssistantInfo, AssistantReply } from "../types/assistant";
 import type {
   ApproveRecoveryRequest,
   DisruptionRequest,
@@ -143,6 +144,12 @@ export const api = {
 
   approveDisruption: () =>
     post<OkResponse>("/api/disruption/approve"),
+
+  getAssistantInfo: (signal?: AbortSignal) =>
+    request<AssistantInfo>("/api/assistant", { signal }),
+
+  askAssistant: (question: string, history: { role: string; content: string }[]) =>
+    post<AssistantReply>("/api/assistant", { question, history }),
 
   reset: (dealer?: string) =>
     post<OkResponse>("/api/reset", dealer ? { dealer } : undefined),

@@ -8,6 +8,7 @@ const pageTitles: Record<string, string> = {
   "/parts-intelligence": "Parts Intelligence",
   "/recovery-center": "Recovery Center",
   "/analytics": "Analytics",
+  "/assistant": "AI Assistant",
 };
 
 function AppLayout() {

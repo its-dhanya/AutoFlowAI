@@ -221,3 +221,67 @@ def test_recommended_plan_is_never_dearer_than_the_alternatives():
             assert pl["violations"] == [] and pl["verification"]["verified"], (dealer, p)
         shown = r["plans"]["balanced"]["sourcing_decision"]["chosen"]
         assert shown["total_rs"] == tot["balanced"]
+
+
+# ---- the recovery assistant -------------------------------------------------------------------------------------
+
+def test_assistant_tools_answer_from_the_planner_state(monkeypatch):
+    from backend.app import assistant as A
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    O.reset(source="dataset", day=0)
+    det = shortage.detect(O.STATE)
+    blocked = A.run_tool("list_blocked_orders", {})
+    assert blocked["blocked_count"] == len(det["blocked"]) and not blocked["recovery_plan_approved"]
+    ro = det["blocked"][0]
+    assert A.run_tool("get_order", {"ro_id": ro})["blocked_by_parts"]
+    opts = A.run_tool("sourcing_options", {"ro_id": ro})
+    assert opts["parts"] and set(opts["parts"][0]["options"]) == {"fastest", "cheapest", "balanced"}
+    assert A.run_tool("technicians_for_order", {"ro_id": ro})["qualified_technicians"]
+    assert "error" in A.run_tool("why_source", {})                          # no plan yet: says so, invents nothing
+    assert "error" in A.run_tool("what_if_transfer_delay", {"minutes": 120})
+    assert "error" in A.run_tool("get_order", {"ro_id": "RO-NOPE"})
+    O.approve("fastest")
+    why = A.run_tool("why_source", {"ro_id": ro})
+    assert why["basis"].startswith("approved") and why["sourcing"][0]["chosen"]
+    stock = A.run_tool("network_stock", {"part_id": why["sourcing"][0]["part"]})
+    assert stock["stock"] and A.run_tool("get_kpis", {})["approved_plan"]["scheduled"] > 0
+
+
+def test_assistant_what_if_changes_nothing_and_offline_mode_answers(monkeypatch):
+    from backend.app import assistant as A
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    O.reset(source="dataset", day=0)
+    O.approve("fastest")
+    import copy
+    before = copy.deepcopy((O.STATE["schedule"], O.STATE["inv"], O.STATE["delays"]))
+    r = A.ask("What happens if the transfer is delayed by two hours? 2 hours")
+    assert r["mode"] == "offline" and r["tool_calls"][0]["name"] == "what_if_transfer_delay"
+    assert "error" not in r["tool_calls"][0]["result"] and "Nothing was changed" in r["answer"]
+    assert (O.STATE["schedule"], O.STATE["inv"], O.STATE["delays"]) == before
+    assert "blocked" in A.ask("Which repair orders are currently blocked?")["answer"].lower()
+    assert A.ask("hello there")["tool_calls"] == []
+
+
+def test_assistant_llm_loop_runs_tools_and_returns_their_calls(monkeypatch):
+    import types
+    from backend.app import assistant as A
+    O.reset(source="dataset", day=0)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    seen = []
+
+    class Fake:
+        def __init__(self, *a, **k):
+            self.messages = self
+        def create(self, **kw):
+            seen.append(kw)
+            if len(seen) == 1:
+                return types.SimpleNamespace(content=[types.SimpleNamespace(
+                    type="tool_use", id="t1", name="list_blocked_orders", input={})])
+            result = kw["messages"][-1]["content"][0]
+            assert result["type"] == "tool_result" and "blocked_count" in result["content"]
+            return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="done")])
+    import anthropic
+    monkeypatch.setattr(anthropic, "Anthropic", Fake)
+    r = A.ask("Which repair orders are blocked?")
+    assert r["mode"] == "llm" and r["answer"] == "done" and [c["name"] for c in r["tool_calls"]] == ["list_blocked_orders"]
+    assert seen[0]["tools"] and "Never invent" in seen[0]["system"]

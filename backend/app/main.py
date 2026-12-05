@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
-from . import orchestrator as O, shortage, kpi, sources
+from . import orchestrator as O, shortage, kpi, sources, assistant
 from . import data
 from .data import PARTS, DEALERS, TRANSFER, INTERCHANGE, DAY_END
 from .parts import avail
@@ -215,6 +215,25 @@ def approve_pending():
     except ValueError as e:
         raise HTTPException(409, str(e))
     return {"ok": True}
+
+
+class Ask(BaseModel):
+    question: str
+    history: list[dict] = []
+
+
+@app.get("/api/assistant")
+def assistant_info():
+    return {"mode": "llm" if assistant.llm_available() else "offline", "model": assistant.MODEL if assistant.llm_available() else None,
+            "tools": [t["name"] for t in assistant.tool_specs()]}
+
+
+@app.post("/api/assistant")
+def assistant_ask(body: Ask):
+    try:
+        return _ser(assistant.ask(body.question, body.history[-12:]))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.post("/api/reset")
