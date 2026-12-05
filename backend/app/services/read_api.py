@@ -34,7 +34,7 @@ def _require_dealer(session: Session, dealer_id: str) -> Dealer:
 
 def get_dashboard(session: Session, dealer_id: str) -> DashboardResponse:
     dealer = _require_dealer(session, dealer_id)
-    resource_data = dashboard.get_resource_counts(session, dealer_id)
+    counts = dashboard.get_dashboard_counts(session, dealer_id)
     # Utilization needs a schedule. The recovery planner keeps one for the dealer-day it is planning (the home
     # dealer); other dealers have none.
     from .. import orchestrator
@@ -47,6 +47,10 @@ def get_dashboard(session: Session, dealer_id: str) -> DashboardResponse:
             "(announced absences removed).",
             f"Bay utilization = scheduled work ÷ 10 opening hours × {util['bays']} bays.",
         ]
+    elif orchestrator.utilization_pending(dealer_id):
+        notes = [
+            f"Utilization for {dealer_id} is being calculated from today's schedule. Refresh in a few seconds.",
+        ]
     else:
         notes = [
             "Technician utilization is unavailable: the recovery planner is not scheduling this dealer.",
@@ -57,16 +61,10 @@ def get_dashboard(session: Session, dealer_id: str) -> DashboardResponse:
     return DashboardResponse(
         dealer_id=dealer.dealer_id,
         dealer_name=dealer.name,
-        repair_orders=RepairOrderCounts(
-            **dashboard.get_repair_order_counts(session, dealer_id)
-        ),
-        inventory=InventorySummary(
-            **dashboard.get_inventory_counts(session, dealer_id)
-        ),
-        resources=ResourceSummary(**resource_data),
-        historical=HistoricalKpis(
-            **dashboard.get_historical_kpis(session, dealer_id)
-        ),
+        repair_orders=RepairOrderCounts(**counts["repair_orders"]),
+        inventory=InventorySummary(**counts["inventory"]),
+        resources=ResourceSummary(**counts["resources"]),
+        historical=HistoricalKpis(**counts["historical"]),
         technician_utilization_pct=util["technician_pct"] if util else None,
         bay_utilization_pct=util["bay_pct"] if util else None,
         kpi_notes=notes,

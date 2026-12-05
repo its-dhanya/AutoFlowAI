@@ -4,9 +4,24 @@ import { useOperationsState } from "../../hooks/useOperationsState";
 import { POLICY_LABEL, count } from "../../utils/ops";
 
 /** Today's floor at the home dealer, from the recovery planner (polled, so live orders show up). */
-function TodayPanel() {
+function TodayPanel({ dealerId }: { dealerId?: string }) {
   const { state } = useOperationsState(10000);
   const s = state.data;
+  const planned = s?.source?.dealer ?? s?.home;
+
+  if (s && dealerId && planned && dealerId !== planned) {
+    return (
+      <section className="dashboard-panel" aria-label="Today">
+        <div className="rc-source">
+          <Radio size={14} aria-hidden="true" />
+          <span>
+            Showing <strong>{dealerId}</strong>. The recovery plan covers today’s floor at the home dealer,{" "}
+            {planned}; switch to {planned} to see it.
+          </span>
+        </div>
+      </section>
+    );
+  }
 
   if (!s) {
     return (

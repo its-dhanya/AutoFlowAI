@@ -28,6 +28,8 @@ from .services.errors import ResourceNotFound
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    from . import orchestrator, data as _data
+    orchestrator.warm_utilization([d for d in _data.DEALERS if d.startswith("D")])
     try:
         yield
     finally:

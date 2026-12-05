@@ -131,7 +131,7 @@ def current_schedule(state=None):
     return copy.deepcopy(_CURRENT[key]), ready, det
 
 
-def utilization(dealer):
+def utilization(dealer, wait=False):
     """Technician and bay utilization for the dealer-day being planned, from the approved recovery plan (or, before
     one is approved, the schedule the floor would run without recovery). None when recovery is not planning this
     dealer on the synthetic dataset (e.g. the hand-built demo is loaded)."""
@@ -139,7 +139,7 @@ def utilization(dealer):
     if a["source"] not in ("db", "dataset"):
         return None
     if a["dealer"] != dealer:
-        return _other_dealer_utilization(dealer)
+        return _other_dealer_utilization(dealer, wait=wait)
     s = STATE
     cur, ready, det = current_schedule()
     sched = s["schedule"] or cur["schedule"]
@@ -155,7 +155,45 @@ _OTHER = {}
 OTHER_TTL = 300.0
 
 
-def _other_dealer_utilization(dealer):
+_OTHER_LOCK = threading.Lock()
+_OTHER_BUSY = set()
+
+
+def utilization_pending(dealer):
+    a = sources.ACTIVE
+    return (a["source"], dealer, a["day"]) in _OTHER_BUSY
+
+
+def _other_in_background(dealer, key):
+    try:
+        _other_dealer_utilization(dealer, wait=True)
+    finally:
+        with _OTHER_LOCK:
+            _OTHER_BUSY.discard(key)
+
+
+def warm_utilization(dealers):
+    """Work out every other dealer's utilization, one after another, in a background thread so the dashboard has
+    it ready when someone switches dealer."""
+    a = sources.ACTIVE
+    if a.get("source") not in ("db", "dataset"):
+        return
+    todo = [d for d in dealers if d != a.get("dealer")]
+    keys = [(a["source"], d, a["day"]) for d in todo]
+    with _OTHER_LOCK:
+        _OTHER_BUSY.update(keys)
+
+    def run():
+        for d, k in zip(todo, keys):
+            try:
+                _other_dealer_utilization(d, wait=True)
+            finally:
+                with _OTHER_LOCK:
+                    _OTHER_BUSY.discard(k)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def _other_dealer_utilization(dealer, wait=False):
     """Utilization at a dealer recovery is not planning: the same day's orders scheduled as they stand, where an
     order whose parts the dealer's own stock cannot cover waits (no sourcing). Cached for a few minutes."""
     a = sources.ACTIVE
@@ -163,6 +201,12 @@ def _other_dealer_utilization(dealer):
     hit = _OTHER.get(key)
     if hit and time.time() - hit[0] < OTHER_TTL:
         return hit[1]
+    if not wait:   # never hold a dashboard request on a solve: work it out in the background
+        with _OTHER_LOCK:
+            if key not in _OTHER_BUSY:
+                _OTHER_BUSY.add(key)
+                threading.Thread(target=_other_in_background, args=(dealer, key), daemon=True).start()
+        return hit[1] if hit else None
     try:
         ds = sources.rows_from_db(dealer, a["day"]) if a["source"] == "db" else sources.rows_from_csv()
         st, date = sources.state(ds, dealer, a["day"])

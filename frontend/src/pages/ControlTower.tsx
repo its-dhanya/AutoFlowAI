@@ -186,13 +186,6 @@ function ControlTower() {
         </button>
       </div>
 
-      <TodayPanel />
-
-      <LiveDataSimulator
-        lastRefreshedAt={lastRefreshedAt}
-        onRefreshDb={refreshAfterGeneration}
-      />
-
       {state.status === "loading" && (
         <section className="dashboard-state" role="status" aria-live="polite">
           <LoaderCircle
@@ -203,6 +196,13 @@ function ControlTower() {
           <span>Loading fresh Control Tower data for {dealerId}…</span>
         </section>
       )}
+
+      <TodayPanel dealerId={dealerId} />
+
+      <LiveDataSimulator
+        lastRefreshedAt={lastRefreshedAt}
+        onRefreshDb={refreshAfterGeneration}
+      />
 
       {state.status === "error" && (
         <section className="dashboard-state dashboard-state-error" role="alert">

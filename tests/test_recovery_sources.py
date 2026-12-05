@@ -124,7 +124,7 @@ def test_dashboard_utilization_comes_from_the_planned_schedule():
     u = O.utilization("D1")
     assert 0 < u["technician_pct"] <= 100 and 0 < u["bay_pct"] <= 100
     assert u["basis"] == "schedule before recovery" and u["repair_orders"] == 49
-    u_d2 = O.utilization("D2")                              # other dealers: their own day, own stock
+    u_d2 = O.utilization("D2", wait=True)                            # other dealers: their own day, own stock
     assert u_d2["basis"].startswith("orders as they stand") and 0 < u_d2["technician_pct"] <= 100
     assert u_d2["repair_orders"] > 0
     O.approve("fastest")
@@ -171,5 +171,19 @@ def test_live_orders_fit_the_working_day(sqlite_db):
                                                     ~RepairOrder.ro_id.like("LIVE-%")).first()
             s.commit()
             assert o.date == day0[0]
+    finally:
+        s.close()
+
+
+def test_one_query_dashboard_counts_match_the_separate_ones(sqlite_db):
+    from backend.app.db.repositories import dashboard as D
+    s = connection.get_session_factory()()
+    try:
+        for dealer in ("D1", "D3"):
+            got = D.get_dashboard_counts(s, dealer)
+            assert got["repair_orders"] == D.get_repair_order_counts(s, dealer)
+            assert got["inventory"] == D.get_inventory_counts(s, dealer)
+            assert got["resources"] == D.get_resource_counts(s, dealer)
+            assert got["historical"] == D.get_historical_kpis(s, dealer)
     finally:
         s.close()
