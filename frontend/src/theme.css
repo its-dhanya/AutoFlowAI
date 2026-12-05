@@ -179,3 +179,13 @@ body { font-size: 14px; line-height: 1.5; }
 .repair-orders-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 20px 24px; }
 .repair-orders-toolbar .repair-order-search { flex: 1 1 260px; }
 .repair-orders-toolbar .repair-order-field { min-width: 130px; }
+
+/* replanning progress */
+.rc-working { display: grid; gap: 20px; }
+.rc-working-head { display: flex; gap: 16px; align-items: flex-start; }
+.rc-working-head svg { color: var(--brand); margin-top: 4px; }
+.rc-working-head h2 { margin: 0 0 4px; font-size: 18px; }
+.rc-progress { height: 6px; border-radius: 999px; background: #eceef7; overflow: hidden; }
+.rc-progress span { display: block; height: 100%; width: 35%; border-radius: inherit; background: linear-gradient(90deg, var(--brand), var(--brand-2)); animation: rc-slide 1.4s ease-in-out infinite; }
+@keyframes rc-slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+.rc-working-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

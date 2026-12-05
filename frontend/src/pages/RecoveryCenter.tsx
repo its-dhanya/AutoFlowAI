@@ -35,7 +35,7 @@ import {
   errorText,
   rupees,
 } from "../utils/ops";
-import { LoadingBars } from "../components/ui/Loading";
+import { Bar, LoadingBars } from "../components/ui/Loading";
 
 const POLICIES: RecoveryPolicy[] = ["balanced", "fastest", "cheapest"];
 
@@ -204,8 +204,9 @@ function RecoveryCenter() {
   const generate = () =>
     run("plan", async () => {
       setDisruption(null);
-      setPlans(await api.planRecovery());
       setView("plans");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setPlans(await api.planRecovery());
     });
   const approve = () =>
     run("approve", async () => {
@@ -336,7 +337,8 @@ function RecoveryCenter() {
             <span> They are on the floor but not on the schedule. Generate a new recovery plan.</span>
           </div>
           <button className="rc-primary" type="button" onClick={generate} disabled={busy !== null}>
-            Replan now
+            {busy === "plan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <RefreshCw size={15} />}
+            {busy === "plan" ? "Replanning…" : "Replan now"}
           </button>
         </section>
       )}
@@ -417,7 +419,23 @@ function RecoveryCenter() {
       </section>
       )}
 
-      {view === "plans" && !plans && (
+      {view === "plans" && !plans && busy === "plan" && (
+        <section className="dashboard-panel rc-working" role="status" aria-live="polite">
+          <div className="rc-working-head">
+            <LoaderCircle className="dashboard-spinner" size={20} aria-hidden="true" />
+            <div>
+              <h2>Building recovery plans…</h2>
+              <p className="rc-muted">Sourcing parts, scheduling technicians and bays, then verifying every plan. About 20 seconds on a full day.</p>
+            </div>
+          </div>
+          <div className="rc-progress"><span /></div>
+          <div className="rc-working-cards">
+            {[0, 1, 2].map((i) => <div key={i} className="sk-card"><Bar w="45%" h={16} /><Bar w="70%" h={28} /><Bar w="85%" /><Bar w="60%" /></div>)}
+          </div>
+        </section>
+      )}
+
+      {view === "plans" && !plans && busy !== "plan" && (
         <section className="dashboard-panel rc-empty">
           <Zap size={22} aria-hidden="true" />
           <h2>No plans generated yet</h2>
@@ -427,10 +445,9 @@ function RecoveryCenter() {
               : "Generate three recovery plans (fastest, lowest cost, best trade-off) and compare them side by side."}
           </p>
           <button className="rc-primary" type="button" onClick={generate} disabled={busy !== null}>
-            {busy === "plan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <Zap size={15} />}
+            <Zap size={15} />
             Generate recovery plans
           </button>
-          {busy === "plan" && <span className="rc-muted">About 20 seconds on a full day.</span>}
         </section>
       )}
 
