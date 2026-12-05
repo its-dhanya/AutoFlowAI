@@ -13,8 +13,15 @@ checks run unchanged. Times are minutes since 08:00 on the chosen day.
 """
 import logging
 import os
+from pathlib import Path
 
 from . import data
+
+try:   # read .env before deciding the default source (the DB module also loads it, but later)
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
+except ImportError:
+    pass
 
 log = logging.getLogger(__name__)
 
