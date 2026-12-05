@@ -157,7 +157,7 @@
 .header-title h1 {
   margin: 0;
   color: #202638;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 650;
   letter-spacing: -0.035em;
 }
@@ -187,12 +187,12 @@
 
 .context-label {
   color: #9aa1af;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .context-name {
   color: #31384a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -258,7 +258,7 @@
 .page-placeholder p {
   margin: 0;
   color: #7d8494;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -278,7 +278,7 @@
 .dashboard-intro p {
   margin: 5px 0 0;
   color: #6f778a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .control-tower-dealer-filter {
@@ -287,7 +287,7 @@
   gap: 9px;
   margin-top: 7px;
   color: #6f778a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -320,7 +320,7 @@
   border-radius: 8px;
   color: #4f51a4;
   background: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -375,7 +375,7 @@
 .live-simulator-heading p {
   margin: 6px 0 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -386,7 +386,7 @@
   gap: 7px;
   padding: 6px 9px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -447,19 +447,19 @@
 
 .live-simulator-facts span {
   color: #858c9c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .live-simulator-facts strong {
   color: #353d51;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 
 .live-simulator-facts .live-simulator-order-id {
   color: #5657b6;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .live-simulator-actions {
@@ -505,7 +505,7 @@
   padding-top: 12px;
   border-top: 1px solid #eceef3;
   color: #858c9c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .live-simulator-refresh-time,
@@ -557,7 +557,7 @@
 
 .dashboard-metric-label {
   color: #747c8e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -593,7 +593,7 @@
 .dashboard-metric-value {
   margin-top: 12px;
   color: #252b3c;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 680;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -602,7 +602,7 @@
 .dashboard-metric-detail {
   margin-top: 6px;
   color: #8a91a0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -639,7 +639,7 @@
 
 .dashboard-panel-eyebrow {
   color: #999faf;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -656,7 +656,7 @@
   align-items: center;
   gap: 12px;
   color: #545d70;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .urgency-label {
@@ -703,7 +703,7 @@
 
 .urgency-row > strong {
   color: #394154;
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -711,7 +711,7 @@
 .dashboard-empty-note {
   margin: 18px 0 0;
   color: #8a91a0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -724,13 +724,13 @@
 
 .inventory-total strong {
   color: #252b3c;
-  font-size: 25px;
+  font-size: 28px;
   letter-spacing: -0.04em;
 }
 
 .inventory-total span {
   color: #858c9c;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dashboard-breakdown {
@@ -746,12 +746,12 @@
   gap: 16px;
   border-top: 1px solid #f0f1f5;
   color: #737b8d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dashboard-breakdown strong {
   color: #353d51;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   text-align: right;
 }
@@ -769,7 +769,7 @@
   gap: 9px;
   border-top: 1px solid #f0f1f5;
   color: #737b8d;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .resource-summary-item:first-child {
@@ -782,7 +782,7 @@
 
 .resource-summary-item strong {
   color: #353d51;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .history-breakdown > div {
@@ -809,7 +809,7 @@
 
 .utilization-values span {
   color: #7c8496;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .utilization-values strong {
@@ -823,7 +823,7 @@
   padding-left: 17px;
   margin: 14px 0 0;
   color: #8a91a0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -838,7 +838,7 @@
   border-radius: 12px;
   color: #697286;
   background: #fff;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .dashboard-state-error,
@@ -865,7 +865,7 @@
 .dashboard-state p {
   margin: 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -968,7 +968,7 @@
   }
 
   .header-eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .header-actions {
@@ -980,13 +980,13 @@
   }
 
   .context-label {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .context-name {
     max-width: 94px;
     overflow: hidden;
-    font-size: 11px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -1053,12 +1053,12 @@
 .repair-orders-heading p {
   margin: 5px 0 0;
   color: #6f778a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .repair-orders-total {
   color: #71798c;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1085,7 +1085,7 @@
   flex-direction: column;
   gap: 7px;
   color: #727a8d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1168,7 +1168,7 @@
   border-bottom: 1px solid #eceef3;
   color: #878e9e;
   background: #fafbfe;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1178,7 +1178,7 @@
   padding: 13px 14px;
   border-bottom: 1px solid #f0f1f5;
   color: #545d70;
-  font-size: 11px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -1218,7 +1218,7 @@
 .repair-order-cell-secondary {
   margin-top: 3px;
   color: #9299a8;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-order-urgency {
@@ -1226,7 +1226,7 @@
   align-items: center;
   padding: 5px 8px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1260,7 +1260,7 @@
   padding: 10px 14px;
   border-top: 1px solid #eceef3;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .repair-orders-pagination > div {
@@ -1272,7 +1272,7 @@
 .repair-orders-pagination .dashboard-button {
   min-height: 32px;
   padding: 0 9px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-orders-pagination .dashboard-button:disabled {
@@ -1308,19 +1308,19 @@
 
 .repair-order-detail-label {
   color: #9299aa;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
 .repair-order-vehicle strong {
   color: #30374a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .repair-order-vehicle > span:last-child {
   color: #7c8495;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-order-detail-grid {
@@ -1340,13 +1340,13 @@
 .repair-order-detail-grid dt {
   margin-bottom: 4px;
   color: #9299a8;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-order-detail-grid dd {
   margin: 0;
   color: #343b4e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 550;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -1366,7 +1366,7 @@
 .repair-order-required-parts p {
   margin: 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .repair-order-required-parts ul {
@@ -1386,7 +1386,7 @@
   border: 1px solid #eff0f5;
   border-radius: 8px;
   color: #545d70;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-order-required-parts li > span:first-child {
@@ -1398,12 +1398,12 @@
 
 .repair-order-required-parts li strong {
   color: #343b4e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .repair-order-required-parts li small {
   color: #9299a8;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .repair-orders-state {
@@ -1417,7 +1417,7 @@
   border-radius: 12px;
   color: #697286;
   background: #fff;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .repair-orders-state h2 {
@@ -1429,7 +1429,7 @@
 .repair-orders-state p {
   margin: 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1502,7 +1502,7 @@
 .parts-page-heading p {
   margin: 5px 0 0;
   color: #6f778a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .parts-section {
@@ -1535,14 +1535,14 @@
 
 .parts-section-eyebrow {
   color: #9299aa;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
 .parts-result-count {
   color: #71798c;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1571,7 +1571,7 @@
   flex-direction: column;
   gap: 7px;
   color: #727a8d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1633,7 +1633,7 @@
   border-bottom: 1px solid #eceef3;
   color: #878e9e;
   background: #fafbfe;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.035em;
   white-space: nowrap;
@@ -1643,7 +1643,7 @@
   padding: 12px 13px;
   border-bottom: 1px solid #f0f1f5;
   color: #545d70;
-  font-size: 10px;
+  font-size: 12px;
   vertical-align: middle;
 }
 
@@ -1656,7 +1656,7 @@
   padding: 8px 13px;
   border-top: 1px solid #eceef3;
   color: #7d8494;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .parts-inventory-pagination > div {
@@ -1668,7 +1668,7 @@
 .parts-inventory-pagination .dashboard-button {
   min-height: 30px;
   padding: 0 9px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .parts-inventory-pagination .dashboard-button:disabled {
@@ -1697,7 +1697,7 @@
 .parts-cell-secondary {
   margin-top: 3px;
   color: #9299a8;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .parts-part-id-button {
@@ -1706,7 +1706,7 @@
   color: #5657b6;
   background: transparent;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -1726,7 +1726,7 @@
   margin: 0;
   border-top: 1px solid #eceef3;
   color: #858c9c;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1743,14 +1743,14 @@
 .parts-detail-heading h3 {
   margin: 5px 0 3px;
   color: #30374a;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 .parts-detail-heading p {
   margin: 0;
   color: #858c9c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .parts-detail-heading > svg {
@@ -1767,12 +1767,12 @@
 
 .parts-detail-dealer span {
   color: #9299a8;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .parts-detail-dealer strong {
   color: #41495c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .parts-stock-grid {
@@ -1788,13 +1788,13 @@
 .parts-stock-grid dt {
   margin-bottom: 4px;
   color: #9299a8;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .parts-stock-grid dd {
   margin: 0;
   color: #343b4e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -1821,7 +1821,7 @@
   border-radius: 7px;
   color: #626b7e;
   background: #f8f9fc;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .parts-comparison li strong {
@@ -1832,7 +1832,7 @@
 .parts-comparison-hint {
   margin: 12px 0 0;
   color: #858c9c;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1875,7 +1875,7 @@
   border-radius: 0 7px 7px 0;
   color: #697286;
   background: #f8f8ff;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1885,7 +1885,7 @@
 
 .parts-offer-type {
   color: #4e5e9d;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1903,7 +1903,7 @@
 }
 
 .parts-rejected-list h3 {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .parts-rejected-list ul {
@@ -1932,18 +1932,18 @@
 
 .parts-rejected-list li strong {
   color: #41495c;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .parts-rejected-list li span {
   color: #9299a8;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .parts-rejected-list li p {
   margin: 0;
   color: #8d5b62;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1959,7 +1959,7 @@
   border-radius: 10px;
   color: #697286;
   background: #fff;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .parts-state-empty {
@@ -1979,13 +1979,13 @@
 .parts-state h3 {
   margin: 0 0 5px;
   color: #293044;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .parts-state p {
   margin: 0;
   color: #7d8494;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -2073,7 +2073,7 @@
 .analytics-toolbar p {
   margin: 5px 0 0;
   color: #6f778a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .analytics-dealer-filter {
@@ -2082,7 +2082,7 @@
   flex-direction: column;
   gap: 7px;
   color: #727a8d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -2148,7 +2148,7 @@
 
 .analytics-panel-eyebrow {
   color: #999faf;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -2161,7 +2161,7 @@
 .analytics-outcome-chart > p {
   margin: 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .analytics-outcome-row {
@@ -2177,7 +2177,7 @@
   justify-content: space-between;
   gap: 8px;
   color: #697286;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .analytics-outcome-label strong {
@@ -2217,7 +2217,7 @@
   border-radius: 10px;
   color: #697286;
   background: #fff;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .analytics-empty p {
@@ -2233,7 +2233,7 @@
 .analytics-unavailable {
   margin: 0;
   color: #747c8e;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -2246,7 +2246,7 @@
   margin-top: 15px;
   border-top: 1px solid #eceef3;
   color: #697286;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .analytics-disruption-summary strong {
@@ -2273,7 +2273,7 @@
 .analytics-state p {
   margin: 0;
   color: #7d8494;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }

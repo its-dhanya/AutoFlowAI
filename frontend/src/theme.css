@@ -111,3 +111,71 @@ select:focus, input:focus { outline: none; border-color: #8b8ff0; box-shadow: 0 
 /* loading cards fill the page, not a shrunken box */
 .sk-block { width: 100%; }
 .dashboard-state, .analytics-state, .repair-orders-state, .parts-state, .rc-state { display: block; width: 100%; }
+
+/* ===== Design system: one type scale, one spacing scale ===================
+   Type:    12 labels · 14 body · 16 emphasis · 18 card titles · 24 page titles · 28 key numbers
+   Spacing: 8 / 16 / 24 / 32. Cards pad 24, sections sit 24 apart, grids gap 16. */
+body { font-size: 14px; line-height: 1.5; }
+.workspace-content { padding: 32px 40px 56px; }
+.control-tower, .rc-page, .analytics-page, .repair-orders-page, .parts-page { gap: 24px; }
+
+/* labels / eyebrows */
+.page-eyebrow, .dashboard-panel-eyebrow, .header-eyebrow, .context-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+.page-eyebrow { color: #7a7fe0; }
+.rc-muted { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* card titles and intro */
+.dashboard-panel-heading h2, .ct-today-head h2, .impact-head h2, .live-simulator-panel h2 { font-size: 18px; font-weight: 650; line-height: 1.3; letter-spacing: -0.02em; margin: 4px 0 0; }
+.dashboard-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.dashboard-intro p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+
+/* cards */
+.dashboard-panel, .ct-today, .impact, .ct-fold, .rc-section, .sk-block { padding: 24px; }
+.ct-fold { padding: 0; }
+.ct-fold > summary { padding: 18px 24px; font-size: 15px; }
+.ct-fold > :not(summary) { margin: 24px; }
+.ct-today { gap: 24px; }
+.ct-today-head { gap: 16px; }
+
+/* needs-attention rows */
+.ct-attention { gap: 12px; }
+.ct-attn { padding: 14px 18px; font-size: 14px; gap: 16px; border-radius: 12px; }
+
+/* KPI tiles: label small, number large, detail small */
+.today-grid { gap: 16px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.rc-kpi { padding: 18px 20px; gap: 6px; border-radius: 14px; }
+.rc-kpi span { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.rc-kpi strong { font-size: 28px; line-height: 1.15; font-weight: 700; white-space: normal; }
+.rc-kpi small { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.dashboard-metrics { gap: 16px; }
+.dashboard-metric { padding: 20px 24px; min-height: 0; gap: 8px; }
+.dashboard-metric-label { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.dashboard-metric-value { font-size: 28px; font-weight: 700; line-height: 1.15; }
+.dashboard-metric-detail { font-size: 13px; color: var(--muted); }
+.dashboard-panels { gap: 24px; }
+
+/* tables */
+.rc-table th, table th { font-size: 12px; font-weight: 600; padding: 12px 16px; letter-spacing: .06em; }
+.rc-table td, table td { font-size: 14px; padding: 14px 16px; }
+.rc-table td strong { font-weight: 600; }
+.ct-sub { gap: 12px; }
+.ct-sub-head h3, .ct-sub h3 { font-size: 16px; font-weight: 650; margin: 0; }
+.ct-live { font-size: 13px; padding-top: 4px; }
+
+/* page toolbar */
+.dashboard-intro { margin-bottom: 0; }
+.control-tower-dealer-filter select, select { font-size: 14px; min-height: 40px; padding: 0 12px; }
+.dashboard-button, .rc-primary { font-size: 14px; min-height: 40px; }
+
+/* tabs */
+.rc-tab { padding: 16px 20px; }
+.rc-tab strong { font-size: 15px; }
+.rc-tab small { font-size: 13px; }
+
+/* skeleton blocks follow card rhythm */
+.sk-block { gap: 14px; }
+.today-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.repair-orders-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 20px 24px; }
+.repair-orders-toolbar .repair-order-search { flex: 1 1 260px; }
+.repair-orders-toolbar .repair-order-field { min-width: 130px; }
