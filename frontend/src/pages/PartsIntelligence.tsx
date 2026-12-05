@@ -162,7 +162,8 @@ function PartsIntelligence() {
           </div>
           {searchState.status === "success" && (
             <span className="parts-result-count">
-              {formatCount(searchState.data.offers.length)} offers ·{" "}
+              {formatCount(searchState.data.offers.length)}{" "}
+              {searchState.data.offers.length === 1 ? "offer" : "offers"} ·{" "}
               {formatCount(searchState.data.rejected.length)} rejected
             </span>
           )}
@@ -243,13 +244,16 @@ function PartsIntelligence() {
                 : "No repair order context was supplied. The backend may reject alternate parts when vehicle fitment cannot be verified."}
             </p>
 
-            {searchState.data.offers.length === 0 &&
-              searchState.data.rejected.length === 0 && (
-                <div className="parts-state parts-state-empty" role="status">
-                  <Boxes size={21} aria-hidden="true" />
-                  <span>No sourcing offers found for this part.</span>
-                </div>
-              )}
+            {searchState.data.offers.length === 0 && (
+              <div className="parts-state parts-state-empty" role="status">
+                <Boxes size={21} aria-hidden="true" />
+                <span>
+                  {searchState.data.rejected.length === 0
+                    ? "No sourcing offers found for this part."
+                    : "No other dealer can supply this part right now. The reasons are listed below."}
+                </span>
+              </div>
+            )}
 
             {searchState.data.offers.length > 0 && (() => {
               const offers = [...searchState.data.offers].sort(
@@ -290,7 +294,7 @@ function PartsIntelligence() {
                 <div className="parts-section-heading">
                   <div>
                     <span className="parts-section-eyebrow">
-                      API REJECTIONS
+                      NOT ELIGIBLE
                     </span>
                     <h3>Rejected candidates</h3>
                   </div>

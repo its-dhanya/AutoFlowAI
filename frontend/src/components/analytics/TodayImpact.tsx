@@ -89,6 +89,8 @@ function TodayImpact({ historicalOnTimePct }: Props) {
   why.push(
     lateSame
       ? `Late jobs hold at ${a.late_orders}: the extra jobs run without adding lateness.`
+      : a.late_orders < b.late_orders
+      ? `Late jobs fall from ${b.late_orders} to ${a.late_orders}: sourcing parts early lets jobs start on time.`
       : `Late jobs rise from ${b.late_orders} to ${a.late_orders} because the plan schedules more jobs, so more of them can run past their promised time.`,
   );
   if (historicalOnTimePct != null) why.push(`${todayOnTime}% of today’s scheduled jobs finish on time, against ${historicalOnTimePct}% across history.`);
@@ -99,11 +101,11 @@ function TodayImpact({ historicalOnTimePct }: Props) {
 
       <div className="imp-cards">
         <Headline label="Jobs scheduled" from={String(b.scheduled)} to={String(a.scheduled)} tone={more > 0 ? "good" : more < 0 ? "bad" : "flat"}
-          note={more === 0 ? "No change" : `${more > 0 ? "+" : "−"}${Math.abs(more)} jobs (${b.scheduled ? `${more > 0 ? "+" : "−"}${Math.abs(Math.round((more / b.scheduled) * 100))}%` : "n/a"})`} />
+          note={more === 0 ? "No change" : `${more > 0 ? "+" : "−"}${Math.abs(more)} job${Math.abs(more) === 1 ? "" : "s"} (${b.scheduled ? `${more > 0 ? "+" : "−"}${Math.abs(Math.round((more / b.scheduled) * 100))}%` : "n/a"})`} />
         <Headline label="Parts cost per job" from={rupees(cb)} to={rupees(ca)} tone={costPct < 0 ? "good" : costPct > 0 ? "bad" : "flat"}
           note={costPct === 0 ? "No change" : `${costPct < 0 ? "−" : "+"}${Math.abs(costPct)}% per scheduled job`} />
         <Headline label="Late jobs" from={String(b.late_orders)} to={String(a.late_orders)} tone={a.late_orders < b.late_orders ? "good" : a.late_orders > b.late_orders ? "bad" : "flat"}
-          note={a.late_orders === b.late_orders ? "Unchanged" : `${a.late_orders < b.late_orders ? "−" : "+"}${Math.abs(a.late_orders - b.late_orders)} jobs`} />
+          note={a.late_orders === b.late_orders ? "Unchanged" : `${a.late_orders < b.late_orders ? "−" : "+"}${Math.abs(a.late_orders - b.late_orders)} job${Math.abs(a.late_orders - b.late_orders) === 1 ? "" : "s"}`} />
       </div>
 
       <div className="imp-chart">

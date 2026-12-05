@@ -144,7 +144,7 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
               <td>{rupees(c.parts_rs)}</td>
               <td>
                 {rupees(c.lateness_rs)}
-                {!!c.deferred && <span className="rc-muted"> · {c.deferred} carried over</span>}
+                {!!c.deferred && <span className="rc-muted"> · {c.deferred} not scheduled today</span>}
               </td>
               <td><strong>{rupees(c.total_rs)}</strong></td>
             </tr>
