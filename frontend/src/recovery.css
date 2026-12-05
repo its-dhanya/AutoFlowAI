@@ -751,3 +751,6 @@
 .notify-panel li.notify-warn { border-left-color: #d9922b; }
 .notify-panel li a { color: inherit; text-decoration: none; font-weight: 600; }
 .notify-panel li a:hover { text-decoration: underline; }
+
+.rc-dealer { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #4b5563; margin-left: auto; margin-right: 8px; }
+.rc-dealer select { padding: 6px 10px; border: 1px solid #d6dae4; border-radius: 8px; background: #fff; font: inherit; }

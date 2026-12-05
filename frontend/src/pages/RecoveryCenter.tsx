@@ -138,7 +138,10 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
             <tr key={name}>
               <td>{name}</td>
               <td>{rupees(c.parts_rs)}</td>
-              <td>{rupees(c.lateness_rs)}</td>
+              <td>
+                {rupees(c.lateness_rs)}
+                {!!c.deferred && <span className="rc-muted"> · {c.deferred} carried over</span>}
+              </td>
               <td><strong>{rupees(c.total_rs)}</strong></td>
             </tr>
           ))}
@@ -220,9 +223,9 @@ function RecoveryCenter() {
       await api.approveDisruption();
       setDisruption(null);
     });
-  const reset = () =>
+  const reset = (dealer?: string) =>
     run("reset", async () => {
-      await api.reset();
+      await api.reset(dealer);
       setPlans(null);
       setDisruption(null);
     });
@@ -268,7 +271,27 @@ function RecoveryCenter() {
             <span className="rc-tag rc-tag-bad" title={s.source.fallback_reason}>DB fallback</span>
           )}
         </div>
-        <button className="dashboard-button" type="button" onClick={reset} disabled={busy !== null}>
+        <label className="rc-dealer">
+          Dealer
+          <select
+            value={s.source?.dealer ?? s.home}
+            disabled={busy !== null}
+            onChange={(e) => {
+              if (
+                !s.approved ||
+                window.confirm(`Switch to ${e.target.value}? The approved plan for ${s.home} is discarded.`)
+              )
+                reset(e.target.value);
+            }}
+          >
+            {Object.entries(s.dealers)
+              .filter(([id]) => id.startsWith("D"))
+              .map(([id]) => (
+                <option key={id} value={id}>{id}</option>
+              ))}
+          </select>
+        </label>
+        <button className="dashboard-button" type="button" onClick={() => reset()} disabled={busy !== null}>
           {busy === "reset" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <RefreshCw size={15} />}
           Reset day
         </button>

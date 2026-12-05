@@ -123,7 +123,7 @@ def catalog(ds, home=data.HOME):
                             "fits": fits.get(p["part_id"], [])} for p in ds["parts"]}
     interchange = [(i["part_a"], i["part_b"], _flag(i["oem_approved"])) for i in ds["interchange"]]
     reorder = {r["part_id"]: int(r["reorder_point"]) for r in ds["dealer_inventory"] if r["location_id"] == home}
-    return {"dealers": dealers, "transfer": transfer, "parts": parts, "interchange": interchange, "reorder": reorder}
+    return {"home": home, "dealers": dealers, "transfer": transfer, "parts": parts, "interchange": interchange, "reorder": reorder}
 
 
 def _techs(ds, dealer, day):
@@ -195,8 +195,8 @@ def load(source=None, day=None, dealer=data.HOME):
     day = default_day() if day is None else int(day)
     if source not in ("demo", "dataset", "db"):
         raise ValueError(f"unknown data source '{source}' (use demo, dataset or db)")
-    if source != "demo" and dealer != data.HOME:
-        raise ValueError("recovery plans for the home dealer only")
+    if source == "demo":
+        dealer = data.DEMO_HOME
     fallback = None
     if source == "demo":
         data.install(None)
@@ -211,10 +211,10 @@ def load(source=None, day=None, dealer=data.HOME):
                 fallback = f"database unavailable ({type(exc).__name__}); using data/generated CSVs"
         if ds is None:
             ds = rows_from_csv()
-        data.install(catalog(ds))
         st, date = state(ds, dealer, day)
-        if not st["ros"]:
+        if not st["ros"]:      # checked before anything is swapped, so a refused switch leaves the current day intact
             raise ValueError(f"no repair orders for {dealer} on day {day}")
+        data.install(catalog(ds, dealer))
     ACTIVE.update(source=source if not fallback else "dataset", requested=source, dealer=dealer, day=day,
                   date=date, fallback_reason=fallback, repair_orders=len(st["ros"]))
     return st

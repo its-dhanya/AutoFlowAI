@@ -10,7 +10,8 @@ from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
 from . import orchestrator as O, shortage, kpi, sources
-from .data import PARTS, DEALERS, TRANSFER, HOME, INTERCHANGE, DAY_END
+from . import data
+from .data import PARTS, DEALERS, TRANSFER, INTERCHANGE, DAY_END
 from .parts import avail
 from .api.routes.read import router as read_api_router
 from .api.routes.simulator import (
@@ -147,6 +148,7 @@ def _ser(o):
 class Reset(BaseModel):
     source: Optional[str] = None   # demo | dataset | db
     day: Optional[int] = None
+    dealer: Optional[str] = None   # the dealer to plan (default: the one already loaded)
 
 
 @app.get("/api/source")
@@ -170,7 +172,7 @@ def state():
                  "status": status, "approved": s["approved"], "schedule": s["schedule"] or cur["schedule"],
                  "schedule_is_recovery": bool(s["schedule"]), "pre_recovery_schedule": cur["schedule"],
                  "events": s["events"], "history": s["history"], "pending": bool(s.get("pending")),
-                 "dealers": DEALERS, "transfer": TRANSFER, "home": HOME, "day_end": DAY_END,
+                 "dealers": DEALERS, "transfer": TRANSFER, "home": data.HOME, "day_end": DAY_END,
                  "interchange": INTERCHANGE, "parts": PARTS, "source": sources.ACTIVE,
                  "replan_needed": bool(s.get("replan_needed")),
                  "kpis": kpi.compute(s["schedule"] or cur["schedule"], s["ros"], s["techs"], s["bays"],
@@ -218,7 +220,7 @@ def approve_pending():
 @app.post("/api/reset")
 def reset(body: Optional[Reset] = None):
     try:
-        O.reset(body.source if body else None, body.day if body else None)
+        O.reset(body.source if body else None, body.day if body else None, body.dealer if body else None)
     except ValueError as e:
         raise HTTPException(409, str(e))
     return {"ok": True, "source": sources.ACTIVE}

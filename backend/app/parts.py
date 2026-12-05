@@ -1,5 +1,6 @@
 """Module B: structured compatibility + cross-dealer search. No fuzzy matching anywhere."""
-from .data import HOME, PARTS, INTERCHANGE, TRANSFER, DEALERS
+from . import data
+from .data import PARTS, INTERCHANGE, TRANSFER, DEALERS
 
 
 def avail(inv, dealer, part):
@@ -26,7 +27,7 @@ def find_offers(state, oem, vehicles):
     inv, delays = state["inv"], state["delays"]
     offers, rejected = [], []
     for (dealer, part), _ in sorted(inv.items()):
-        if dealer == HOME:
+        if dealer == data.HOME:
             continue
         rel = interchange_status(oem, part)
         if rel is None:

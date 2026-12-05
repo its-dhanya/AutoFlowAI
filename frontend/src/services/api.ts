@@ -144,5 +144,6 @@ export const api = {
   approveDisruption: () =>
     post<OkResponse>("/api/disruption/approve"),
 
-  reset: () => post<OkResponse>("/api/reset"),
+  reset: (dealer?: string) =>
+    post<OkResponse>("/api/reset", dealer ? { dealer } : undefined),
 };

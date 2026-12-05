@@ -1,5 +1,6 @@
 """Module A: shortage detection with reservation-aware allocation of local stock."""
-from .data import HOME, REORDER
+from . import data
+from .data import REORDER
 from .parts import avail
 
 
@@ -15,7 +16,7 @@ def detect(state):
     for ro in ros:
         for line in ro["parts"]:
             p = line["part"]
-            left.setdefault(p, avail(state["inv"], HOME, p))
+            left.setdefault(p, avail(state["inv"], data.HOME, p))
             take = min(left[p], line["qty"]); left[p] -= take
             short = line["qty"] - take
             per_ro[ro["id"]].append({"part": p, "need": line["qty"], "covered": take, "short": short})
@@ -30,10 +31,10 @@ def detect(state):
         slack = min(r["promised"] - r["duration"] for r in affected)
         sev = "critical" if (umax == 3 or shared) else "high" if (umax == 2 or slack < 180) else "medium"
         g.update(severity=sev, shared=shared, max_urgency=umax, min_slack=slack,
-                 local_available=avail(state["inv"], HOME, g["part"]), vehicles=[r["vehicle"] for r in affected])
+                 local_available=avail(state["inv"], data.HOME, g["part"]), vehicles=[r["vehicle"] for r in affected])
         out.append(g)
     order = {"critical": 0, "high": 1, "medium": 2}
     out.sort(key=lambda g: (order[g["severity"]], g["part"]))
-    low = [{"part": p, "available": avail(state["inv"], HOME, p), "reorder_level": lvl}
-           for p, lvl in REORDER.items() if avail(state["inv"], HOME, p) <= lvl]
+    low = [{"part": p, "available": avail(state["inv"], data.HOME, p), "reorder_level": lvl}
+           for p, lvl in REORDER.items() if avail(state["inv"], data.HOME, p) <= lvl]
     return {"groups": out, "per_ro": per_ro, "blocked": sorted({x["ro"] for g in out for x in g["ros"]}), "low_stock": low}

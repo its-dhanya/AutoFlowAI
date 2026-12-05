@@ -1,24 +1,47 @@
 import { CircleAlert, LoaderCircle, Radio } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { useOperationsState } from "../../hooks/useOperationsState";
+import { api } from "../../services/api";
 import { POLICY_LABEL, count } from "../../utils/ops";
 
 /** Today's floor at the home dealer, from the recovery planner (polled, so live orders show up). */
 function TodayPanel({ dealerId }: { dealerId?: string }) {
-  const { state } = useOperationsState(10000);
+  const { state, refresh } = useOperationsState(10000);
+  const [switching, setSwitching] = useState(false);
+  const [switchError, setSwitchError] = useState<string | null>(null);
   const s = state.data;
   const planned = s?.source?.dealer ?? s?.home;
 
   if (s && dealerId && planned && dealerId !== planned) {
+    const switchTo = async () => {
+      if (s.approved && !window.confirm(`Switch recovery to ${dealerId}? The approved plan for ${planned} is discarded.`))
+        return;
+      setSwitching(true);
+      setSwitchError(null);
+      try {
+        await api.reset(dealerId);
+        await refresh();
+      } catch (error: unknown) {
+        setSwitchError(error instanceof Error ? error.message : `Could not load ${dealerId}.`);
+      } finally {
+        setSwitching(false);
+      }
+    };
     return (
       <section className="dashboard-panel" aria-label="Today">
         <div className="rc-source">
           <Radio size={14} aria-hidden="true" />
           <span>
-            Showing <strong>{dealerId}</strong>. The recovery plan covers today’s floor at the home dealer,{" "}
-            {planned}; switch to {planned} to see it.
+            Recovery is currently planning <strong>{planned}</strong>’s day. Load <strong>{dealerId}</strong> to see its
+            orders, parts shortages and plan.
           </span>
+          <button className="dashboard-button" type="button" onClick={() => void switchTo()} disabled={switching}>
+            {switching ? <LoaderCircle className="dashboard-spinner" size={14} /> : null}
+            Plan {dealerId}
+          </button>
         </div>
+        {switchError && <p className="rc-bad-text">{switchError}</p>}
       </section>
     );
   }

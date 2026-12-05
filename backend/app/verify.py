@@ -118,7 +118,9 @@ def _verify_sourcing(state, groups, results, ready):
             per[a["ro"]] = per.get(a["ro"], 0) + 1
             rule(f"fit|{a['part']}|{a['ro']}", z3.BoolVal(fits(a["part"], ros[a["ro"]]["vehicle"])))
             rd = ready.get(a["ro"])
-            rule(f"arrives-before-start|{a['ro']}|{a['part']}", z3.BoolVal(rd is not None and rd >= a["eta"]))
+            # An order carried over because another of its parts has no source (ready is None) never starts today;
+            # the deferral audit checks that case. Otherwise it may not start before this unit arrives.
+            rule(f"arrives-before-start|{a['ro']}|{a['part']}", z3.BoolVal(rd is None or rd >= a["eta"]))
         for x in g["ros"]:
             rule(f"shortfall-covered|{x['ro']}|{oem}", z3.IntVal(per.get(x["ro"], 0)) == x["short"])
     res = sol.check()

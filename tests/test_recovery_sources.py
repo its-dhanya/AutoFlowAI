@@ -187,3 +187,25 @@ def test_one_query_dashboard_counts_match_the_separate_ones(sqlite_db):
             assert got["historical"] == D.get_historical_kpis(s, dealer)
     finally:
         s.close()
+
+
+def test_recovery_runs_for_any_dealer():
+    for dealer in ("D2", "D3", "D4"):   # D3 has an order whose second part has no source anywhere
+        st = O.reset(source="dataset", day=0, dealer=dealer)
+        assert data.HOME == dealer and sources.ACTIVE["dealer"] == dealer
+        assert dealer not in data.TRANSFER and "D1" in data.TRANSFER          # parts now flow to this dealer
+        assert st["ros"] and all(r["id"] for r in st["ros"]) and st["techs"] and st["bays"]
+        r = O.recovery()
+        for p, pl in r["plans"].items():
+            assert pl["violations"] == [], (dealer, p)
+            assert pl["verification"]["verified"], (dealer, p, pl["verification"]["failed"])
+        O.approve("fastest")
+        assert O.STATE["approved"] and O.utilization(dealer)["scheduled"] > 0
+    assert O.utilization("D1", wait=True)["basis"].startswith("orders as they stand")   # D1 is now the "other" dealer
+
+
+def test_unknown_dealer_is_refused_and_keeps_the_current_day():
+    O.reset(source="dataset", day=0, dealer="D1")
+    with pytest.raises(ValueError):
+        O.reset(dealer="D9")
+    assert data.HOME == "D1" and sources.ACTIVE["dealer"] == "D1" and len(O.STATE["ros"]) == 49

@@ -1,8 +1,8 @@
 """Module E/F: recovery orchestration, approval, disruptions and diffing."""
 import copy, logging, os, threading, time
 from concurrent.futures import ThreadPoolExecutor
-from .data import HOME, DEALERS, PARTS, DAY_END
-from . import shortage, sourcing, scheduler, kpi, verify, sources
+from .data import DEALERS, PARTS, DAY_END
+from . import data, shortage, sourcing, scheduler, kpi, verify, sources
 from .parts import avail
 
 log = logging.getLogger(__name__)
@@ -23,11 +23,12 @@ CURRENT_SECONDS = 3.0
 _CURRENT = {}
 
 
-def reset(source=None, day=None):
-    """Fresh state. Keeps the current data source and day unless new ones are given."""
+def reset(source=None, day=None, dealer=None):
+    """Fresh state. Keeps the current data source, day and dealer unless new ones are given."""
     global STATE
     STATE = sources.load(source or sources.ACTIVE.get("requested") or sources.ACTIVE["source"],
-                         sources.ACTIVE["day"] if day is None else day)
+                         sources.ACTIVE["day"] if day is None else day,
+                         dealer or sources.ACTIVE["dealer"])
     _LIVE["last"] = 0.0
     return STATE
 
@@ -250,7 +251,8 @@ def _ready(s, det, res):
     for g, r in zip(det["groups"], res):
         if r["feasible"]:
             for a in r["alloc"]:
-                ready[a["ro"]] = max(ready[a["ro"]], a["eta"])
+                if ready[a["ro"]] is not None:     # None: another part of this order has no source
+                    ready[a["ro"]] = max(ready[a["ro"]], a["eta"])
         else:
             for x in g["ros"]:
                 ready[x["ro"]] = None
@@ -397,9 +399,14 @@ def recovery(weights=None, prev=None):
     d = plans["balanced"].get("sourcing_decision")
     if d:
         def real(pl):
-            late = scheduler.plan_cost(pl["schedule"], s["ros"])
+            # Rupees are parts + fees + the weighted lateness of the jobs that run today. Jobs carried to
+            # tomorrow are counted, not priced: the scheduler's penalty for them is a ranking device, not money.
+            by = {r["id"]: r for r in s["ros"]}
+            late = sum(scheduler.W[by[k]["urgency"]] * v["late"] for k, v in pl["schedule"].items()
+                       if not v["deferred"])
             return {"parts_rs": pl["kpis"]["sourcing_cost"], "lateness_pts": late,
-                    "lateness_rs": LATE_RS_PER_MIN * late, "total_rs": pl["kpis"]["sourcing_cost"] + LATE_RS_PER_MIN * late}
+                    "lateness_rs": LATE_RS_PER_MIN * late, "total_rs": pl["kpis"]["sourcing_cost"] + LATE_RS_PER_MIN * late,
+                    "deferred": sum(1 for v in pl["schedule"].values() if v["deferred"])}
         d["chosen"] = real(plans["balanced"])
         d["versus"] = {p: real(plans[p]) for p in ("fastest", "cheapest")
                        if plans[p]["kpis"]["sourcing_cost"] != plans["balanced"]["kpis"]["sourcing_cost"]
@@ -482,7 +489,7 @@ def _check_disruption(s, kind, params, lines):
             raise ValueError("no technician is scheduled; name one with 'tech'")
         return
     dealer, part = params.get("dealer"), params.get("part")
-    if dealer is not None and (dealer not in DEALERS or dealer == HOME):
+    if dealer is not None and (dealer not in DEALERS or dealer == data.HOME):
         raise ValueError(f"'{dealer}' is not a partner dealer")
     if part is not None and part not in PARTS:
         raise ValueError(f"unknown part '{part}'")

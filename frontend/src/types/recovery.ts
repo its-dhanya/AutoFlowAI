@@ -122,6 +122,7 @@ export interface SourcingOptionCost {
   lateness_pts: number;
   lateness_rs: number;
   total_rs: number;
+  deferred?: number;
 }
 
 /** How the Best trade-off plan chose its sources (schedule-aware sourcing). */
