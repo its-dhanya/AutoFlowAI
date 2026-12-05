@@ -3,7 +3,6 @@ import {
   BarChart3,
   CalendarClock,
   CheckCircle2,
-  Clock3,
   Info,
   Timer,
 } from "lucide-react";
@@ -124,7 +123,7 @@ function Analytics() {
 
   return (
     <div className="analytics-page">
-      <TodayImpact />
+      <TodayImpact historicalOnTimePct={historical.on_time_rate_pct} />
       <div className="analytics-toolbar">
         <div>
           <span className="page-eyebrow">PERFORMANCE OVERVIEW</span>
@@ -137,13 +136,6 @@ function Analytics() {
       </div>
 
       <section className="analytics-metrics" aria-label="Available analytics KPIs">
-        <DashboardMetricCard
-          label="Historical orders"
-          value={formatCount(historical.orders)}
-          detail="past repair orders on record"
-          icon={BarChart3}
-          tone="violet"
-        />
         <DashboardMetricCard
           label="On-time rate"
           value={formatRate(historical.on_time_rate_pct)}
@@ -164,13 +156,6 @@ function Analytics() {
           detail="past orders that finished late"
           icon={AlertTriangle}
           tone="amber"
-        />
-        <DashboardMetricCard
-          label="Total lateness"
-          value={`${formatCount(historical.total_lateness_min)} min`}
-          detail="minutes late, all past orders"
-          icon={Clock3}
-          tone="violet"
         />
         <DashboardMetricCard
           label="Upcoming disruptions"
