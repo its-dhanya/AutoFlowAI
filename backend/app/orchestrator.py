@@ -355,16 +355,54 @@ def plan(policy, weights=None, prev=None, state=None, workers=8):
     ready = _ready(s, det, res)
     sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
                           time_limit=REPLAN_SECONDS if prev else PLAN_SECONDS)
-    cost = _parts_cost(res)
-    short_ros = det["blocked"]
+    return _assemble(s, det, policy, res, ready, sol, decision)
+
+
+def _assemble(s, det, policy, res, ready, sol, decision=None):
+    """A plan from its sources, the minutes each order can start, and a schedule: checks and KPIs included."""
     violations = scheduler.validate(sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
     proof = verify.verify_plan(s, det["groups"], res, sol["schedule"], s["ros"], s["techs"], s["bays"], ready)
     out = {"policy": policy, "sourcing": res, "ready": ready, "schedule": sol["schedule"], "solver": sol,
-           "violations": violations, "verification": proof, "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, cost,
-                                                         sol["solve_ms"], short_ros)}
+           "violations": violations, "verification": proof,
+           "kpis": kpi.compute(sol["schedule"], s["ros"], s["techs"], s["bays"], ready, _parts_cost(res),
+                               sol["solve_ms"], det["blocked"])}
     if decision:
         out["sourcing_decision"] = decision
     return out
+
+
+def _real_cost(s, pl):
+    """Rupees: parts + fees + the weighted lateness of the jobs that run today. Jobs carried to tomorrow are
+    counted, not priced: the scheduler's penalty for them is a ranking device, not money."""
+    by = {r["id"]: r for r in s["ros"]}
+    late = sum(scheduler.W[by[k]["urgency"]] * v["late"] for k, v in pl["schedule"].items() if not v["deferred"])
+    parts = pl["kpis"]["sourcing_cost"]
+    return {"parts_rs": parts, "lateness_pts": late, "lateness_rs": LATE_RS_PER_MIN * late,
+            "total_rs": parts + LATE_RS_PER_MIN * late,
+            "deferred": sum(1 for v in pl["schedule"].values() if v["deferred"])}
+
+
+def _polish(s, det, plans):
+    """Each plan's schedule is a time-limited search, so two plans with the same sources can land on different
+    schedules. Let every plan use another plan's schedule when that is valid for its own sources, verified and
+    cheaper; then make the recommended (balanced) plan the cheapest total of the three, sources included."""
+    def score(pl):
+        return scheduler.plan_cost(pl["schedule"], s["ros"])
+
+    for p in list(plans):
+        for q in plans:
+            if q == p or score(plans[q]) >= score(plans[p]):
+                continue
+            sol = {**plans[p]["solver"], "schedule": plans[q]["schedule"], "status": "ADOPTED", "optimal": False}
+            cand = _assemble(s, det, p, plans[p]["sourcing"], plans[p]["ready"], sol, plans[p].get("sourcing_decision"))
+            if not cand["violations"] and cand["verification"]["verified"]:
+                plans[p] = cand
+    best = min(plans, key=lambda k: _real_cost(s, plans[k])["total_rs"])
+    if best != "balanced" and _real_cost(s, plans[best])["total_rs"] < _real_cost(s, plans["balanced"])["total_rs"]:
+        plans["balanced"] = {**plans[best], "policy": "balanced",
+                             **({"sourcing_decision": plans["balanced"]["sourcing_decision"]}
+                                if "sourcing_decision" in plans["balanced"] else {})}
+    return plans
 
 
 def baseline(state=None):
@@ -396,17 +434,11 @@ def recovery(weights=None, prev=None):
         plans = {p: f.result() for p, f in futs.items()}
     # The trade-off plan's cost table: once every plan has had its full solve, compare their real totals (the
     # search itself compared quick evaluations).
+    if prev is None:     # replans also weigh keeping jobs where they were, which these totals do not see
+        plans = _polish(s, det, plans)
     d = plans["balanced"].get("sourcing_decision")
     if d:
-        def real(pl):
-            # Rupees are parts + fees + the weighted lateness of the jobs that run today. Jobs carried to
-            # tomorrow are counted, not priced: the scheduler's penalty for them is a ranking device, not money.
-            by = {r["id"]: r for r in s["ros"]}
-            late = sum(scheduler.W[by[k]["urgency"]] * v["late"] for k, v in pl["schedule"].items()
-                       if not v["deferred"])
-            return {"parts_rs": pl["kpis"]["sourcing_cost"], "lateness_pts": late,
-                    "lateness_rs": LATE_RS_PER_MIN * late, "total_rs": pl["kpis"]["sourcing_cost"] + LATE_RS_PER_MIN * late,
-                    "deferred": sum(1 for v in pl["schedule"].values() if v["deferred"])}
+        real = lambda pl: _real_cost(s, pl)   # noqa: E731
         d["chosen"] = real(plans["balanced"])
         d["versus"] = {p: real(plans[p]) for p in ("fastest", "cheapest")
                        if plans[p]["kpis"]["sourcing_cost"] != plans["balanced"]["kpis"]["sourcing_cost"]

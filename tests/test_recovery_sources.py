@@ -209,3 +209,15 @@ def test_unknown_dealer_is_refused_and_keeps_the_current_day():
     with pytest.raises(ValueError):
         O.reset(dealer="D9")
     assert data.HOME == "D1" and sources.ACTIVE["dealer"] == "D1" and len(O.STATE["ros"]) == 49
+
+
+def test_recommended_plan_is_never_dearer_than_the_alternatives():
+    for dealer in ("D1", "D2"):
+        O.reset(source="dataset", day=0, dealer=dealer)
+        r = O.recovery()
+        tot = {p: O._real_cost(O.STATE, pl)["total_rs"] for p, pl in r["plans"].items()}
+        assert tot["balanced"] <= min(tot.values()), (dealer, tot)
+        for p, pl in r["plans"].items():
+            assert pl["violations"] == [] and pl["verification"]["verified"], (dealer, p)
+        shown = r["plans"]["balanced"]["sourcing_decision"]["chosen"]
+        assert shown["total_rs"] == tot["balanced"]
