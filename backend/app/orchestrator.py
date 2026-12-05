@@ -131,6 +131,24 @@ def current_schedule(state=None):
     return copy.deepcopy(_CURRENT[key]), ready, det
 
 
+def utilization(dealer):
+    """Technician and bay utilization for the dealer-day being planned, from the approved recovery plan (or, before
+    one is approved, the schedule the floor would run without recovery). None when recovery is not planning this
+    dealer on the synthetic dataset (e.g. the hand-built demo is loaded)."""
+    a = sources.ACTIVE
+    if a["source"] not in ("db", "dataset") or a["dealer"] != dealer:
+        return None
+    s = STATE
+    cur, ready, det = current_schedule()
+    sched = s["schedule"] or cur["schedule"]
+    k = kpi.compute(sched, s["ros"], s["techs"], s["bays"], (s["approved"] or {}).get("ready", ready), 0, 0,
+                    det["blocked"])
+    return {"technician_pct": k["tech_utilization_pct"], "bay_pct": k["bay_utilization_pct"],
+            "basis": "approved recovery plan" if s["schedule"] else "schedule before recovery",
+            "scheduled": k["scheduled"], "repair_orders": k["repair_orders"], "date": a["date"],
+            "techs": len(s["techs"]), "bays": len(s["bays"])}
+
+
 def check_policy(policy, weights=None):
     """Reject unknown policies and malformed weight overrides before they reach the solver."""
     if policy not in sourcing.POLICIES:

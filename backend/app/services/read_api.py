@@ -35,6 +35,25 @@ def _require_dealer(session: Session, dealer_id: str) -> Dealer:
 def get_dashboard(session: Session, dealer_id: str) -> DashboardResponse:
     dealer = _require_dealer(session, dealer_id)
     resource_data = dashboard.get_resource_counts(session, dealer_id)
+    # Utilization needs a schedule. The recovery planner keeps one for the dealer-day it is planning (the home
+    # dealer); other dealers have none.
+    from .. import orchestrator
+    util = orchestrator.utilization(dealer_id)
+    if util:
+        notes = [
+            f"Utilization for {util['date']} from the {util['basis']}: {util['scheduled']} of "
+            f"{util['repair_orders']} repair orders scheduled.",
+            f"Technician utilization = scheduled work ÷ shift hours of {util['techs']} technicians "
+            "(announced absences removed).",
+            f"Bay utilization = scheduled work ÷ 10 opening hours × {util['bays']} bays.",
+        ]
+    else:
+        notes = [
+            "Technician utilization is unavailable: the recovery planner is not scheduling this dealer.",
+            "Bay utilization is unavailable: the recovery planner is not scheduling this dealer.",
+            "Technician availability is not inferred. The resource summary reports "
+            "technicians with upcoming absence disruptions separately.",
+        ]
     return DashboardResponse(
         dealer_id=dealer.dealer_id,
         dealer_name=dealer.name,
@@ -48,16 +67,9 @@ def get_dashboard(session: Session, dealer_id: str) -> DashboardResponse:
         historical=HistoricalKpis(
             **dashboard.get_historical_kpis(session, dealer_id)
         ),
-        technician_utilization_pct=None,
-        bay_utilization_pct=None,
-        kpi_notes=[
-            "Technician utilization is unavailable: source tables contain shifts "
-            "and disruptions but no committed schedule.",
-            "Bay utilization is unavailable: source tables contain bay inventory "
-            "but no committed schedule.",
-            "Technician availability is not inferred. The resource summary reports "
-            "technicians with upcoming absence disruptions separately.",
-        ],
+        technician_utilization_pct=util["technician_pct"] if util else None,
+        bay_utilization_pct=util["bay_pct"] if util else None,
+        kpi_notes=notes,
     )
 
 

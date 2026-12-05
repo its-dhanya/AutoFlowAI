@@ -116,3 +116,15 @@ def test_unreachable_database_falls_back_to_the_csvs(monkeypatch):
         assert O.sync_live(force=True) == []
     finally:
         connection.shutdown_database()
+
+
+def test_dashboard_utilization_comes_from_the_planned_schedule():
+    assert O.utilization("D1") is None                      # the demo day is not the dataset's D1
+    O.reset(source="dataset", day=0)
+    u = O.utilization("D1")
+    assert 0 < u["technician_pct"] <= 100 and 0 < u["bay_pct"] <= 100
+    assert u["basis"] == "schedule before recovery" and u["repair_orders"] == 49
+    assert O.utilization("D2") is None                      # no schedule for other dealers
+    O.approve("fastest")
+    u2 = O.utilization("D1")
+    assert u2["basis"] == "approved recovery plan" and u2["scheduled"] == 49
