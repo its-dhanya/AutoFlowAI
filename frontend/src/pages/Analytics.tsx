@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock3,
   Info,
-  LoaderCircle,
   Timer,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -13,6 +12,8 @@ import TrendPanels from "../components/analytics/TrendPanels";
 import DashboardMetricCard from "../components/dashboard/DashboardMetricCard";
 import { api } from "../services/api";
 import type { DashboardResponse } from "../types/dashboard";
+import { Bar, LoadingBars } from "../components/ui/Loading";
+import TodayImpact from "../components/analytics/TodayImpact";
 
 const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"];
 const formatCount = (value: number) => value.toLocaleString();
@@ -78,14 +79,8 @@ function Analytics() {
             onChange={handleDealerChange}
           />
         </div>
-        <section className="analytics-state" role="status" aria-live="polite">
-          <LoaderCircle
-            className="dashboard-spinner"
-            size={23}
-            aria-hidden="true"
-          />
-          <span>Loading analytics data…</span>
-        </section>
+        <div className="sk-cards">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="sk-card"><Bar w="50%" h={11} /><Bar w="40%" h={26} /><Bar w="70%" h={10} /></div>)}</div>
+        <section className="analytics-state"><LoadingBars label="Loading analytics…" rows={3} /></section>
       </div>
     );
   }
@@ -129,6 +124,7 @@ function Analytics() {
 
   return (
     <div className="analytics-page">
+      <TodayImpact />
       <div className="analytics-toolbar">
         <div>
           <span className="page-eyebrow">PERFORMANCE OVERVIEW</span>

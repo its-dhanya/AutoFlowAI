@@ -14,6 +14,7 @@ import LiveDataSimulator from "../components/dashboard/LiveDataSimulator";
 import TodayPanel from "../components/dashboard/TodayPanel";
 import { api } from "../services/api";
 import type { DashboardResponse } from "../types/dashboard";
+import { LoadingBars } from "../components/ui/Loading";
 
 const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"];
 const count = (value: number) => value.toLocaleString();
@@ -186,22 +187,18 @@ function ControlTower() {
       </div>
 
       {state.status === "loading" && (
-        <section className="dashboard-state" role="status" aria-live="polite">
-          <LoaderCircle
-            className="dashboard-spinner"
-            size={24}
-            aria-hidden="true"
-          />
-          <span>Loading fresh Control Tower data for {dealerId}…</span>
-        </section>
+        <section className="dashboard-state"><LoadingBars label={`Loading Control Tower data for ${dealerId}…`} rows={5} /></section>
       )}
 
       <TodayPanel dealerId={dealerId} />
 
-      <LiveDataSimulator
-        lastRefreshedAt={lastRefreshedAt}
-        onRefreshDb={refreshAfterGeneration}
-      />
+      <details className="ct-fold">
+        <summary>Demo tool · Repair order simulator</summary>
+        <LiveDataSimulator
+          lastRefreshedAt={lastRefreshedAt}
+          onRefreshDb={refreshAfterGeneration}
+        />
+      </details>
 
       {state.status === "error" && (
         <section className="dashboard-state dashboard-state-error" role="alert">
@@ -233,10 +230,8 @@ function ControlTower() {
 
       {data && hasDashboardData(data) && (
         <>
-      <div className="ct-divider">
-        <h2>Dealer overview · {data.dealer_name || data.dealer_id}</h2>
-        <p className="rc-muted">History and stock for this dealer across all days, not just today.</p>
-      </div>
+      <details className="ct-fold">
+      <summary>Dealer overview · {data.dealer_name || data.dealer_id} <small>history and stock across all days</small></summary>
       <section className="dashboard-metrics" aria-label="Dashboard metrics">
         <DashboardMetricCard
           label="Repair orders, all days"
@@ -415,6 +410,7 @@ function ControlTower() {
         </section>
 
       </div>
+      </details>
         </>
       )}
     </div>

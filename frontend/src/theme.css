@@ -77,3 +77,30 @@ select:focus, input:focus { outline: none; border-color: #8b8ff0; box-shadow: 0 
 .today-live { min-width: 0; }
 .gantt-scroll { overflow-x: auto; max-width: 100%; }
 .gantt { overflow-x: visible; }
+
+/* loading bars */
+.sk { display: block; border-radius: 8px; background: linear-gradient(90deg, #eceef7 25%, #f7f8fd 50%, #eceef7 75%); background-size: 200% 100%; animation: sk-shimmer 1.3s ease-in-out infinite; }
+@keyframes sk-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk-block { display: grid; gap: 12px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.sk-label { font-size: 12px; color: var(--muted); }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.sk-card { display: grid; gap: 12px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.rc-kpi strong .sk { margin-top: 4px; }
+.dashboard-state, .analytics-state, .repair-orders-state, .parts-state { padding: 0; border: 0; background: transparent; box-shadow: none; }
+
+.impact { padding: 22px 24px; display: grid; gap: 14px; }
+.impact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.impact-head h2 { margin: 2px 0 0; font-size: 20px; }
+.sk-plain { border: 0; padding: 0; }
+
+/* collapsible sections keep the page calm */
+.ct-fold { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgb(30 35 80 / 4%); }
+.ct-fold > summary { cursor: pointer; list-style: none; padding: 16px 22px; font-weight: 650; font-size: 14.5px; display: flex; align-items: center; gap: 10px; }
+.ct-fold > summary::-webkit-details-marker { display: none; }
+.ct-fold > summary::before { content: "▸"; color: var(--brand); transition: transform .15s; }
+.ct-fold[open] > summary::before { transform: rotate(90deg); }
+.ct-fold > summary small { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.ct-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.ct-fold > :not(summary) { margin: 16px; }
+.ct-fold .live-simulator-panel { box-shadow: none; border: 0; }
+.ct-today { gap: 14px; }

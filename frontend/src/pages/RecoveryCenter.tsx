@@ -35,6 +35,7 @@ import {
   errorText,
   rupees,
 } from "../utils/ops";
+import { LoadingBars } from "../components/ui/Loading";
 
 const POLICIES: RecoveryPolicy[] = ["balanced", "fastest", "cheapest"];
 
@@ -250,8 +251,7 @@ function RecoveryCenter() {
           </>
         ) : (
           <>
-            <LoaderCircle className="dashboard-spinner" size={24} aria-hidden="true" />
-            <span>Loading today’s floor…</span>
+            <LoadingBars label="Loading today’s floor…" rows={6} />
           </>
         )}
       </section>

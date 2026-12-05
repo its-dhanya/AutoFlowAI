@@ -2,7 +2,6 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
-  LoaderCircle,
   RefreshCw,
   Search,
 } from "lucide-react";
@@ -15,6 +14,7 @@ import type {
   RepairOrderApiItem,
   RepairOrdersResponse,
 } from "../types/repairOrders";
+import { LoadingBars } from "../components/ui/Loading";
 
 const INITIAL_DEALER_ID = "D1";
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
@@ -278,14 +278,7 @@ function RepairOrders() {
       </div>
 
       {state.status === "loading" && (
-        <section className="repair-orders-state" role="status" aria-live="polite">
-          <LoaderCircle
-            className="dashboard-spinner"
-            size={23}
-            aria-hidden="true"
-          />
-          <span>Loading repair orders…</span>
-        </section>
+        <section className="repair-orders-state"><LoadingBars label="Loading repair orders…" rows={7} /></section>
       )}
 
       {state.status === "error" && (

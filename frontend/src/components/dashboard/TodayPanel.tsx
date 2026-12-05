@@ -1,3 +1,4 @@
+import { Bar, LoadingBars } from "../ui/Loading";
 import { ArrowRight, CheckCircle2, CircleAlert, Clock3, LoaderCircle, Radio, TriangleAlert } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -61,9 +62,7 @@ function TodayPanel({ dealerId, utilization }: { dealerId?: string; utilization?
         {state.status === "error" ? (
           <p className="rc-bad-text">Today’s floor is unavailable: {state.message}</p>
         ) : (
-          <p className="rc-muted">
-            <LoaderCircle className="dashboard-spinner" size={14} /> Loading today’s floor…
-          </p>
+          <LoadingBars label="Loading today’s floor…" rows={4} />
         )}
       </section>
     );
@@ -74,6 +73,7 @@ function TodayPanel({ dealerId, utilization }: { dealerId?: string; utilization?
   const k = s.kpis;
   const src = s.source;
   const blocked = s.shortages.blocked.length;
+  const wait = (v: number | null | undefined) => v === null || v === undefined;
   const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${v.toFixed(1)}%`);
 
   const attention: Attention[] = [];
@@ -152,11 +152,11 @@ function TodayPanel({ dealerId, utilization }: { dealerId?: string; utilization?
         </div>
         <div className="rc-kpi" title={utilization?.note}>
           <span>Technician utilization</span>
-          <strong>{pct(utilization?.tech)}</strong>
+          <strong>{wait(utilization?.tech) ? <Bar w="60%" h={22} /> : pct(utilization?.tech)}</strong>
         </div>
         <div className="rc-kpi" title={utilization?.note}>
           <span>Bay utilization</span>
-          <strong>{pct(utilization?.bay)}</strong>
+          <strong>{wait(utilization?.bay) ? <Bar w="60%" h={22} /> : pct(utilization?.bay)}</strong>
         </div>
       </div>
 

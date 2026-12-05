@@ -12,6 +12,7 @@ import type {
   InventoryApiItem,
   PartSearchResponse,
 } from "../types/inventory";
+import { LoadingBars } from "../components/ui/Loading";
 
 const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"] as const;
 const INVENTORY_PAGE_SIZE = 20;
@@ -245,14 +246,7 @@ function PartsIntelligence() {
         </div>
 
         {inventoryState.status === "loading" && (
-          <div className="parts-state" role="status" aria-live="polite">
-            <LoaderCircle
-              className="dashboard-spinner"
-              size={22}
-              aria-hidden="true"
-            />
-            <span>Loading dealer inventory…</span>
-          </div>
+          <div className="parts-state"><LoadingBars label="Loading dealer stock…" rows={5} /></div>
         )}
 
         {inventoryState.status === "error" && (
