@@ -142,11 +142,10 @@ SQLite databases:
 
 ## Running the demo
 ```bash
-./run.sh          # builds the React app once, then serves everything at http://localhost:8000/
+./run.sh          # API on :8000 and the React app on :5173
 ```
-Plans are generated in the background after startup, so the first Generate click is instant. The original screens
-are still at `/legacy`. For frontend work, `npm run dev` in `frontend/` serves hot-reloading pages on :5173 and
-proxies `/api` here.
+Open **http://localhost:5173/**. (The backend's own root redirects there; the original screens are at
+`localhost:8000/legacy`.) Plans are generated in the background after startup, so the first Generate click is instant.
 
 ## Demo script
 The **Demo scenarios** page (`/demo`, or `POST /api/scenarios/{primary|transfer_delay|competing}/run`) runs the

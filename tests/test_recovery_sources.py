@@ -379,14 +379,11 @@ def test_generated_plans_are_reused_until_the_state_changes():
     assert O.recovery() is not first                                      # stock changed: plans are made again
 
 
-def test_the_built_react_app_is_served_at_the_root_with_route_fallback(tmp_path, monkeypatch):
+def test_the_backend_root_sends_you_to_the_react_app():
     from fastapi.testclient import TestClient
     from backend.app import main
-    dist = tmp_path / "dist"
-    (dist / "assets").mkdir(parents=True)
-    (dist / "index.html").write_text("<html>react</html>")
-    monkeypatch.setattr(main, "DIST", dist)
     c = TestClient(main.app)
-    assert "react" in c.get("/").text and "react" in c.get("/recovery-center").text
-    assert c.get("/api/nope").status_code == 404 and c.get("/classic/app.js").status_code == 200
-    assert c.get("/legacy").status_code == 200
+    r = c.get("/", follow_redirects=False)
+    assert r.status_code in (302, 307) and r.headers["location"] == main.FRONTEND_URL
+    assert c.get("/legacy").status_code == 200 and c.get("/classic/app.js").status_code == 200
+    assert c.get("/recovery-center").status_code == 404           # pages live on the React app, not here

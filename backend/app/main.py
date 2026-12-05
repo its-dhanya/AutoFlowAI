@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
@@ -263,15 +264,11 @@ def reset(body: Optional[Reset] = None):
     return {"ok": True, "source": sources.ACTIVE}
 
 
-# The React app (frontend/) runs on Vite in development and proxies /api here. After `npm run build` the backend
-# serves that build at / (one URL for the whole demo); until then, and always at /legacy, it serves the original
-# recovery screens from frontend/classic.
-FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
-CLASSIC = FRONTEND / "classic"
-DIST = FRONTEND / "dist"
+# The React app (frontend/) runs on Vite at http://localhost:5173 and proxies /api here; that is the one address to
+# use. Opening the backend's own root sends you there. The original recovery screens stay at /legacy.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+CLASSIC = Path(__file__).resolve().parents[2] / "frontend" / "classic"
 app.mount("/classic", StaticFiles(directory=CLASSIC), name="classic")
-if (DIST / "assets").is_dir():
-    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
 
 @app.get("/legacy")
@@ -279,17 +276,6 @@ def legacy():
     return FileResponse(CLASSIC / "index.html")
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def index():
-    return FileResponse(DIST / "index.html" if (DIST / "index.html").is_file() else CLASSIC / "index.html")
-
-
-@app.get("/{path:path}", include_in_schema=False)
-def spa(path: str):
-    """React Router pages (/recovery-center, /demo, ...) and the built app's top-level files."""
-    if path.startswith(("api/", "health", "classic/", "assets/")) or not (DIST / "index.html").is_file():
-        raise HTTPException(404, "not found")
-    f = (DIST / path).resolve()
-    if f.is_file() and DIST.resolve() in f.parents:
-        return FileResponse(f)
-    return FileResponse(DIST / "index.html")
+    return RedirectResponse(FRONTEND_URL)
