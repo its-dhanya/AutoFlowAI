@@ -6,12 +6,17 @@ def compute(sched, ros, techs, bays, ready, sourcing_cost, solve_ms, short_ros):
     by = {r["id"]: r for r in ros}
     done = [(i, s) for i, s in sched.items() if not s["deferred"]]
     late = [s["late"] for _, s in done]
-    waits = [ready[i] for i in short_ros if ready.get(i) is not None]
+    # how long a short job waits for its parts after the car is in
+    waits = [max(0, ready[i] - by[i].get("arrival", 0)) for i in short_ros if ready.get(i) is not None]
     tech_avail = sum(e - s for t in techs.values() for s, e in shifts(t))
     work = sum(by[i]["duration"] for i, _ in done)
     n = len(ros)
     return {
         "repair_orders": n, "scheduled": len(done), "deferred": n - len(done),
+        # of the deferred: ready and doable but past closing time (a normal carry-over, not a failure) ...
+        "carried_over": sum(1 for s in sched.values() if s.get("reason") == "carried_over"),
+        # ... versus genuinely stuck
+        "waiting_parts": sum(1 for s in sched.values() if s.get("reason") == "waiting_parts"),
         "on_time": sum(1 for x in late if x == 0), "late_orders": sum(1 for x in late if x > 0),
         "total_lateness_min": sum(late),
         "weighted_lateness": sum(W[by[i]["urgency"]] * s["late"] for i, s in done),

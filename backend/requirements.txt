@@ -3,3 +3,10 @@ uvicorn
 ortools
 pytest
 httpx
+z3-solver
+
+SQLAlchemy
+alembic
+cloud-sql-python-connector[pg8000]
+python-dotenv
+anthropic

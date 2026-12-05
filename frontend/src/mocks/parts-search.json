@@ -1,0 +1,37 @@
+{
+  "offers": [
+    {
+      "dealer": "D2",
+      "dealer_name": "North",
+      "part": "BP-100",
+      "alt": false,
+      "avail": 1,
+      "unit_price": 2400,
+      "fee": 350,
+      "eta": 45,
+      "delay": 0,
+      "rel": 0.95,
+      "km": 18
+    },
+    {
+      "dealer": "D4",
+      "dealer_name": "West",
+      "part": "BP-101",
+      "alt": true,
+      "avail": 4,
+      "unit_price": 2900,
+      "fee": 500,
+      "eta": 150,
+      "delay": 0,
+      "rel": 0.92,
+      "km": 76
+    }
+  ],
+  "rejected": [
+    {
+      "dealer": "D3",
+      "part": "BP-100",
+      "reason": "No available stock (on hand 2, reserved 1, damaged 1)"
+    }
+  ]
+}

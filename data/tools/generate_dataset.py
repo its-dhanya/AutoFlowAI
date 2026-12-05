@@ -259,9 +259,9 @@ def main():
         h = min(72.0, rnd.choice([clip_h[0] * 0.6, clip_h[0], clip_h[1] * 0.5, clip_h[1] * 0.7, clip_h[2] * 0.4, 72]))
         return int(max(120, h * 60 * rnd.uniform(0.6, 1.2)) // 15 * 15)
 
-    def new_event(period, did, day_idx, date, typ, target, start, dur, cause, surprise):
+    def new_event(period, did, day_idx, date, typ, target, start, dur, cause, surprise, part=""):
         eid = f"X{len(dis_rows) + 1:05d}"
-        dis_rows.append([eid, period, did, typ, target, day_idx, date.isoformat(), start, dur, cause, surprise])
+        dis_rows.append([eid, period, did, typ, target, part, day_idx, date.isoformat(), start, dur, cause, surprise])
         dis_by_day.setdefault((period, did, day_idx), []).append((eid, typ))
         return eid
 
@@ -323,13 +323,14 @@ def main():
         need_by_ro.setdefault(r[0], []).append(r[1])
     for r in ro_rows:
         if r[0] in need_by_ro and rnd.random() < CAL["delay"]["share_of_orders_with_delay"]:
-            new_event("upcoming", r[1], r[9], dt.date.fromisoformat(r[10]), "part_delayed", rnd.choice(need_by_ro[r[0]]), 0,
-                      delay_minutes(), rnd.choice(["Supplier backorder", "Wrong part shipped", "Transport delay"]), 1)
+            part = rnd.choice(need_by_ro[r[0]])   # the delayed part, on this repair order
+            new_event("upcoming", r[1], r[9], dt.date.fromisoformat(r[10]), "part_delayed", r[0], 0,
+                      delay_minutes(), rnd.choice(["Supplier backorder", "Wrong part shipped", "Transport delay"]), 1, part)
 
     write("repair_orders", ro_rows, ["ro_id", "dealer_id", "vehicle_id", "job", "skill", "duration_min", "bay_types", "urgency_1to3",
                                      "reason", "day_index", "date", "arrival_min", "promised_min"])
     write("ro_parts", rop_rows, ["ro_id", "part_id", "qty"])
-    write("disruptions", dis_rows, ["disruption_id", "period", "dealer_id", "type", "target_id", "day_index", "date", "start_min",
+    write("disruptions", dis_rows, ["disruption_id", "period", "dealer_id", "type", "target_id", "part_id", "day_index", "date", "start_min",
                                     "duration_min", "cause", "surprise"])
     write("history_orders", hist_rows, ["ro_id", "dealer_id", "vehicle_id", "job", "urgency_1to3", "reason", "date", "arrival_min",
                                         "planned_duration_min", "actual_duration_min", "promised_min", "completed_min", "late_min",

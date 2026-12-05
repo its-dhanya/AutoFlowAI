@@ -22,15 +22,31 @@ def load():
                                   "history_orders")}
 
 
-def scheduler_inputs(ds, dealer, days):
-    """(ros, techs, bays, ready) for one dealer over the given day indexes, in the scheduler's format."""
-    days = list(days)
-    last = max(days) + 1
+def scheduler_inputs(ds, dealer, days, known_absences=True):
+    """(ros, techs, bays, ready) for one dealer over the given day indexes, in the scheduler's format.
+
+    known_absences: technician absences announced in advance (surprise = 0) are taken out of the shifts, as a
+    planner would. Surprise events, bay breakdowns and part delays are left for the live replanning demo."""
+    days = sorted(set(days))
+    off = {}
+    if known_absences:
+        for e in ds["disruptions"]:
+            if e["period"] == "upcoming" and e["dealer_id"] == dealer and e["type"] == "tech_absent" and e["surprise"] == "0":
+                d, a = int(e["day_index"]), int(e["start_min"])
+                off.setdefault((e["target_id"], d), []).append((a, a + int(e["duration_min"])))
     techs = {}
     for t in ds["technicians"]:
         if t["dealer_id"] == dealer:
-            techs[t["tech_id"]] = {"name": t["name"], "skills": t["skills"].split("|"),
-                                   "shifts": [(d * DAY + int(t["shift_start_min"]), d * DAY + int(t["shift_end_min"])) for d in range(last)]}
+            sh = []
+            for d in days:   # only the requested days, so the solver does not plan (or budget) empty days
+                a, b = int(t["shift_start_min"]), int(t["shift_end_min"])
+                for x, y in sorted(off.get((t["tech_id"], d), [])):   # cut the absence out of the shift
+                    if x > a:
+                        sh.append((d * DAY + a, d * DAY + min(b, x)))
+                    a = max(a, y)
+                if b > a:
+                    sh.append((d * DAY + a, d * DAY + b))
+            techs[t["tech_id"]] = {"name": t["name"], "skills": t["skills"].split("|"), "shifts": sh}
     bays = {b["bay_id"]: {"name": b["bay_id"], "type": b["bay_type"]} for b in ds["bays"] if b["dealer_id"] == dealer}
     ros, ready = [], {}
     for r in ds["repair_orders"]:

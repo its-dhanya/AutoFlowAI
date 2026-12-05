@@ -1,8 +1,12 @@
-"""Synthetic demo data. All times are minutes since 08:00 on the demo day.
-Replace this module with a DB-backed repository in the full prototype."""
+"""Synthetic seed data for the legacy in-memory demo workflow.
+
+All times are minutes since 08:00 on the demo day. PostgreSQL-backed read APIs
+use the SQLAlchemy models and repositories instead of this module.
+"""
 import copy
 
 HOME = "D1"
+DEMO_HOME = HOME
 DAY_END = 600  # 18:00
 
 DEALERS = {
@@ -89,10 +93,29 @@ ROS = [
     _ro(1010, "D. Bose", "Tata", "Nexon", 2021, "Battery replacement", [("BAT-700", 1)], 75, "electrical", ["general", "lift"], 200, 2),
 ]
 
-def seed():
+_DEMO = copy.deepcopy({"home": HOME, "dealers": DEALERS, "transfer": TRANSFER, "parts": PARTS, "interchange": INTERCHANGE,
+                       "reorder": REORDER})
+
+
+def install(cat):
+    """Replace the reference tables' contents (in place) and the dealer being planned (HOME: the one parts are
+    transferred to). None restores the demo."""
+    global HOME
+    cat = copy.deepcopy(_DEMO) if cat is None else cat
+    HOME = cat.get("home", _DEMO["home"])
+    for table, key in ((DEALERS, "dealers"), (TRANSFER, "transfer"), (PARTS, "parts"), (REORDER, "reorder")):
+        table.clear()
+        table.update(cat[key])
+    INTERCHANGE[:] = cat["interchange"]
+
+
+def demo_seed():
     inv = {k: {"on_hand": v[0], "reserved": v[1], "damaged": v[2]} for k, v in _INV.items()}
     return {
         "ros": copy.deepcopy(ROS), "techs": copy.deepcopy(TECHS), "bays": copy.deepcopy(BAYS),
         "inv": inv, "delays": {}, "approved": None, "schedule": None,
         "events": [], "history": [],
     }
+
+
+seed = demo_seed

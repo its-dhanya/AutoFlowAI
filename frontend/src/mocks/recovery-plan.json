@@ -1,0 +1,381 @@
+{
+  "shortages": {
+    "groups": [
+      {
+        "part": "BP-100",
+        "short_qty": 1,
+        "ros": [
+          {
+            "ro": "RO-1003",
+            "short": 1
+          }
+        ],
+        "severity": "critical",
+        "shared": false,
+        "max_urgency": 3,
+        "min_slack": 110,
+        "local_available": 0,
+        "vehicles": [
+          {
+            "make": "Maruti",
+            "model": "Swift",
+            "year": 2019
+          }
+        ]
+      }
+    ],
+    "per_ro": {
+      "RO-1003": [
+        {
+          "part": "BP-100",
+          "need": 1,
+          "covered": 0,
+          "short": 1
+        }
+      ]
+    },
+    "blocked": ["RO-1003"],
+    "low_stock": [
+      {
+        "part": "BP-100",
+        "available": 0,
+        "reorder_level": 3
+      }
+    ]
+  },
+  "plans": {
+    "fastest": {
+      "policy": "fastest",
+      "sourcing": [
+        {
+          "part": "BP-100",
+          "feasible": true,
+          "need": 1,
+          "policy": "fastest",
+          "weights": {
+            "eta": 0.8,
+            "cost": 0.1,
+            "rel": 0.1
+          },
+          "lines": [
+            {
+              "dealer": "D2",
+              "dealer_name": "North",
+              "part": "BP-100",
+              "alt": false,
+              "avail": 1,
+              "unit_price": 2400,
+              "fee": 350,
+              "eta": 45,
+              "delay": 0,
+              "rel": 0.95,
+              "km": 18,
+              "qty": 1
+            }
+          ],
+          "metrics": {
+            "cost": 2750,
+            "max_eta": 45,
+            "mean_eta": 45,
+            "min_rel": 0.95
+          },
+          "score": 0.905,
+          "alloc": [
+            {
+              "ro": "RO-1003",
+              "eta": 45,
+              "dealer": "D2",
+              "part": "BP-100"
+            }
+          ],
+          "rejected": [],
+          "alternatives": []
+        }
+      ],
+      "ready": {
+        "RO-1003": 45
+      },
+      "schedule": {
+        "RO-1003": {
+          "deferred": false,
+          "tech": "T2",
+          "bay": "B1",
+          "start": 45,
+          "end": 135,
+          "late": 0
+        }
+      },
+      "solver": {
+        "status": "OPTIMAL",
+        "optimal": true,
+        "schedule": {
+          "RO-1003": {
+            "deferred": false,
+            "tech": "T2",
+            "bay": "B1",
+            "start": 45,
+            "end": 135,
+            "late": 0
+          }
+        },
+        "solve_ms": 3,
+        "objective": 0,
+        "bound": 0
+      },
+      "violations": [],
+      "kpis": {
+        "repair_orders": 1,
+        "scheduled": 1,
+        "deferred": 0,
+        "on_time": 1,
+        "late_orders": 0,
+        "total_lateness_min": 0,
+        "weighted_lateness": 0,
+        "avg_turnaround_min": 135,
+        "avg_parts_wait_min": 45,
+        "tech_utilization_pct": 16.7,
+        "bay_utilization_pct": 15,
+        "sourcing_cost": 2750,
+        "recovery_time_ms": 3
+      },
+      "explanations": [
+        "1× BP-100 from D2 (45 min). Total ₹2,750, last unit arrives in 45 min, weakest source reliability 95%."
+      ]
+    },
+    "cheapest": {
+      "policy": "cheapest",
+      "sourcing": [
+        {
+          "part": "BP-100",
+          "feasible": true,
+          "need": 1,
+          "policy": "cheapest",
+          "weights": {
+            "eta": 0.1,
+            "cost": 0.8,
+            "rel": 0.1
+          },
+          "lines": [
+            {
+              "dealer": "D2",
+              "dealer_name": "North",
+              "part": "BP-100",
+              "alt": false,
+              "avail": 1,
+              "unit_price": 2400,
+              "fee": 350,
+              "eta": 45,
+              "delay": 0,
+              "rel": 0.95,
+              "km": 18,
+              "qty": 1
+            }
+          ],
+          "metrics": {
+            "cost": 2750,
+            "max_eta": 45,
+            "mean_eta": 45,
+            "min_rel": 0.95
+          },
+          "score": 0.905,
+          "alloc": [
+            {
+              "ro": "RO-1003",
+              "eta": 45,
+              "dealer": "D2",
+              "part": "BP-100"
+            }
+          ],
+          "rejected": [],
+          "alternatives": []
+        }
+      ],
+      "ready": {
+        "RO-1003": 45
+      },
+      "schedule": {
+        "RO-1003": {
+          "deferred": false,
+          "tech": "T2",
+          "bay": "B1",
+          "start": 45,
+          "end": 135,
+          "late": 0
+        }
+      },
+      "solver": {
+        "status": "OPTIMAL",
+        "optimal": true,
+        "schedule": {
+          "RO-1003": {
+            "deferred": false,
+            "tech": "T2",
+            "bay": "B1",
+            "start": 45,
+            "end": 135,
+            "late": 0
+          }
+        },
+        "solve_ms": 3,
+        "objective": 0,
+        "bound": 0
+      },
+      "violations": [],
+      "kpis": {
+        "repair_orders": 1,
+        "scheduled": 1,
+        "deferred": 0,
+        "on_time": 1,
+        "late_orders": 0,
+        "total_lateness_min": 0,
+        "weighted_lateness": 0,
+        "avg_turnaround_min": 135,
+        "avg_parts_wait_min": 45,
+        "tech_utilization_pct": 16.7,
+        "bay_utilization_pct": 15,
+        "sourcing_cost": 2750,
+        "recovery_time_ms": 3
+      },
+      "explanations": [
+        "1× BP-100 from D2 (45 min). Total ₹2,750, last unit arrives in 45 min, weakest source reliability 95%."
+      ]
+    },
+    "balanced": {
+      "policy": "balanced",
+      "sourcing": [
+        {
+          "part": "BP-100",
+          "feasible": true,
+          "need": 1,
+          "policy": "balanced",
+          "weights": {
+            "eta": 0.65,
+            "cost": 0.15,
+            "rel": 0.2
+          },
+          "lines": [
+            {
+              "dealer": "D2",
+              "dealer_name": "North",
+              "part": "BP-100",
+              "alt": false,
+              "avail": 1,
+              "unit_price": 2400,
+              "fee": 350,
+              "eta": 45,
+              "delay": 0,
+              "rel": 0.95,
+              "km": 18,
+              "qty": 1
+            }
+          ],
+          "metrics": {
+            "cost": 2750,
+            "max_eta": 45,
+            "mean_eta": 45,
+            "min_rel": 0.95
+          },
+          "score": 0.81,
+          "alloc": [
+            {
+              "ro": "RO-1003",
+              "eta": 45,
+              "dealer": "D2",
+              "part": "BP-100"
+            }
+          ],
+          "rejected": [],
+          "alternatives": []
+        }
+      ],
+      "ready": {
+        "RO-1003": 45
+      },
+      "schedule": {
+        "RO-1003": {
+          "deferred": false,
+          "tech": "T2",
+          "bay": "B1",
+          "start": 45,
+          "end": 135,
+          "late": 0
+        }
+      },
+      "solver": {
+        "status": "OPTIMAL",
+        "optimal": true,
+        "schedule": {
+          "RO-1003": {
+            "deferred": false,
+            "tech": "T2",
+            "bay": "B1",
+            "start": 45,
+            "end": 135,
+            "late": 0
+          }
+        },
+        "solve_ms": 3,
+        "objective": 0,
+        "bound": 0
+      },
+      "violations": [],
+      "kpis": {
+        "repair_orders": 1,
+        "scheduled": 1,
+        "deferred": 0,
+        "on_time": 1,
+        "late_orders": 0,
+        "total_lateness_min": 0,
+        "weighted_lateness": 0,
+        "avg_turnaround_min": 135,
+        "avg_parts_wait_min": 45,
+        "tech_utilization_pct": 16.7,
+        "bay_utilization_pct": 15,
+        "sourcing_cost": 2750,
+        "recovery_time_ms": 3
+      },
+      "explanations": [
+        "1× BP-100 from D2 (45 min). Total ₹2,750, last unit arrives in 45 min, weakest source reliability 95%."
+      ]
+    }
+  },
+  "baseline": {
+    "policy": "baseline",
+    "lines": [
+      {
+        "dealer": "D2",
+        "part": "BP-100",
+        "qty": 1
+      }
+    ],
+    "ready": {
+      "RO-1003": 45
+    },
+    "schedule": {
+      "RO-1003": {
+        "deferred": false,
+        "tech": "T2",
+        "bay": "B1",
+        "start": 45,
+        "end": 135,
+        "late": 0
+      }
+    },
+    "violations": [],
+    "kpis": {
+      "repair_orders": 1,
+      "scheduled": 1,
+      "deferred": 0,
+      "on_time": 1,
+      "late_orders": 0,
+      "total_lateness_min": 0,
+      "weighted_lateness": 0,
+      "avg_turnaround_min": 135,
+      "avg_parts_wait_min": 45,
+      "tech_utilization_pct": 16.7,
+      "bay_utilization_pct": 15,
+      "sourcing_cost": 2750,
+      "recovery_time_ms": 3
+    }
+  }
+}
