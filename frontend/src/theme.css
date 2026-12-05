@@ -104,3 +104,10 @@ select:focus, input:focus { outline: none; border-color: #8b8ff0; box-shadow: 0 
 .ct-fold > :not(summary) { margin: 16px; }
 .ct-fold .live-simulator-panel { box-shadow: none; border: 0; }
 .ct-today { gap: 14px; }
+
+.header-next { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 650; color: #fff; text-decoration: none; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 16px rgb(99 102 241 / 28%); transition: transform .12s, box-shadow .12s; }
+.header-next:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgb(99 102 241 / 36%); }
+.flow-bar { display: none; }
+/* loading cards fill the page, not a shrunken box */
+.sk-block { width: 100%; }
+.dashboard-state, .analytics-state, .repair-orders-state, .parts-state, .rc-state { display: block; width: 100%; }

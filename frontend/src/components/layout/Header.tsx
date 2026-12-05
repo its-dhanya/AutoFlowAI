@@ -1,17 +1,18 @@
-import { Bell, MapPin } from "lucide-react";
+import { ArrowRight, Bell, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useOperationsState } from "../../hooks/useOperationsState";
 
 type HeaderProps = {
   title: string;
+  next?: { label: string; to: string };
 };
 
 type Note = { id: string; tone: "bad" | "warn" | "info"; text: string; link?: string };
 
 const SEEN_KEY = "autoflow.notifications.seen";
 
-function Header({ title }: HeaderProps) {
+function Header({ title, next }: HeaderProps) {
   const { state } = useOperationsState(15000);
   const s = state.data;
   const [open, setOpen] = useState(false);
@@ -81,6 +82,11 @@ function Header({ title }: HeaderProps) {
       </div>
 
       <div className="header-actions">
+        {next && (
+          <Link className="header-next" to={next.to}>
+            {next.label} <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        )}
         <div className="workshop-context">
           <MapPin size={17} strokeWidth={1.8} aria-hidden="true" />
           <div>
