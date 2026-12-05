@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./recovery.css";
+import "./theme.css";
 import AppLayout from "./components/layout/AppLayout";
 import Analytics from "./pages/Analytics";
 import Assistant from "./pages/Assistant";

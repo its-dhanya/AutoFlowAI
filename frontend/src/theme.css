@@ -1,0 +1,45 @@
+/* Visual refresh layer: loaded last, overrides colours, depth and type scale only. */
+:root { --ink:#171c2e; --muted:#6b7389; --line:#e6e8f2; --brand:#5b5fe0; --brand-2:#8b5cf6; }
+html, body { background: #f3f4fb; }
+body { background: radial-gradient(1200px 500px at 85% -10%, #e9e9ff 0%, transparent 60%), #f3f4fb; color: var(--ink); letter-spacing: -0.005em; }
+
+.sidebar { background: linear-gradient(180deg, #1b1f3a 0%, #12152a 100%); box-shadow: 4px 0 24px rgb(20 24 50 / 14%); }
+.brand-name { font-size: 19px; }
+.nav-link { min-height: 42px; border-radius: 10px; font-size: 13.5px; }
+.nav-link:hover { background: rgb(255 255 255 / 7%); }
+.nav-link.active { background: linear-gradient(90deg, rgb(139 92 246 / 38%), rgb(91 95 224 / 22%)); box-shadow: inset 0 0 0 1px rgb(167 169 255 / 22%); }
+.nav-link.active::before { background: linear-gradient(#a78bfa, #6366f1); }
+
+.workspace-header { background: rgb(255 255 255 / 80%); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); }
+.header-title h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); }
+.workspace-content { padding: 28px 38px 48px; max-width: 1480px; }
+
+.dashboard-panel, .dashboard-metric, .rc-section, .rc-card, .rc-panel, .rc-tab, section.rc-section, .chat-box, .sc-card {
+  border: 1px solid var(--line); border-radius: 16px; background: #fff;
+  box-shadow: 0 1px 2px rgb(30 35 80 / 4%), 0 8px 24px rgb(30 35 80 / 5%);
+}
+.dashboard-metric { transition: transform .15s ease, box-shadow .15s ease; }
+.dashboard-metric:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(30 35 80 / 5%), 0 14px 32px rgb(30 35 80 / 9%); }
+
+h2 { letter-spacing: -0.03em; }
+.rc-kpi { background: linear-gradient(180deg, #fafaff, #f2f3fc); border: 1px solid #eceefa; border-radius: 12px; padding: 12px 14px; }
+.rc-kpi span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rc-kpi strong { font-size: clamp(17px, 1.6vw, 22px); white-space: nowrap; font-weight: 750; letter-spacing: -0.03em; }
+
+.rc-primary, .dashboard-button-primary {
+  min-height: 40px; padding: 0 18px; border-radius: 10px; font-size: 13px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 16px rgb(99 102 241 / 32%);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.rc-primary:hover:not(:disabled) { background: linear-gradient(135deg, #4d51d6, #7c4de8); transform: translateY(-1px); box-shadow: 0 10px 22px rgb(99 102 241 / 38%); }
+.dashboard-button { border-radius: 10px; }
+
+.rc-tab { padding: 14px 18px; transition: transform .12s ease, box-shadow .15s ease, border-color .15s; }
+.rc-tab:hover { transform: translateY(-1px); }
+.rc-tab-on { background: linear-gradient(180deg, #fff, #f5f4ff); border-color: #8b8ff0; box-shadow: 0 0 0 3px rgb(99 102 241 / 14%), 0 8px 22px rgb(99 102 241 / 14%); }
+.rc-tab-on .rc-tab-n { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+
+table th { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; color: var(--muted); }
+table tbody tr { transition: background .1s; }
+table tbody tr:hover { background: #f8f8ff; }
+.rc-empty { padding: 36px 28px; }
