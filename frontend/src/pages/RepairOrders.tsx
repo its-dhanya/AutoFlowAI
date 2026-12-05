@@ -250,19 +250,6 @@ function RepairOrders() {
         </label>
 
         <label className="repair-order-field">
-          Urgency
-          <select
-            onChange={(event) => handleUrgencyChange(event.target.value)}
-            value={urgency ?? ""}
-          >
-            <option value="">All urgencies</option>
-            <option value="1">Urgency 1</option>
-            <option value="2">Urgency 2</option>
-            <option value="3">Urgency 3</option>
-          </select>
-        </label>
-
-        <label className="repair-order-field">
           Rows per page
           <select
             onChange={(event) => handlePageSizeChange(event.target.value)}
@@ -275,6 +262,22 @@ function RepairOrders() {
             ))}
           </select>
         </label>
+      </div>
+
+      <div className="ro-chips" role="tablist" aria-label="Urgency">
+        {([["", "All orders"], ["3", "Urgent · 3"], ["2", "Medium · 2"], ["1", "Routine · 1"]] as const).map(([v, label]) => (
+          <button
+            key={v || "all"}
+            type="button"
+            role="tab"
+            aria-selected={(urgency ?? "") === (v ? Number(v) : "")}
+            className={`ro-chip ro-chip-${v || "all"}${(urgency ?? "") === (v ? Number(v) : "") ? " ro-chip-on" : ""}`}
+            onClick={() => handleUrgencyChange(v)}
+          >
+            {label}
+          </button>
+        ))}
+        {data && <span className="ro-chip-count">{formatCount(data.pagination.total)} shown</span>}
       </div>
 
       {state.status === "loading" && (
@@ -338,11 +341,12 @@ function RepairOrders() {
                   <tbody>
                     {data.items.map((order) => (
                       <tr
-                        className={
+                        className={`${
                           selectedOrder?.ro_id === order.ro_id
                             ? "repair-order-row repair-order-row-selected"
                             : "repair-order-row"
-                        }
+                        } ro-u${order.urgency_1to3}`}
+                        onClick={() => setSelectedOrderId(order.ro_id)}
                         key={order.ro_id}
                       >
                         <td>

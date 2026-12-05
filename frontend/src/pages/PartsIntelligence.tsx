@@ -12,11 +12,9 @@ import type {
   InventoryApiItem,
   PartSearchResponse,
 } from "../types/inventory";
-import { LoadingBars } from "../components/ui/Loading";
+import PartsExplorer from "../components/parts/PartsExplorer";
 
 const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"] as const;
-const INVENTORY_PAGE_SIZE = 20;
-type DealerFilter = "all" | (typeof DEALER_IDS)[number];
 
 type InventoryState =
   | { status: "loading" }
@@ -43,13 +41,6 @@ function getErrorMessage(error: unknown, fallback: string) {
 }
 
 function PartsIntelligence() {
-  const [dealerFilter, setDealerFilter] = useState<DealerFilter>("all");
-  const [partIdInput, setPartIdInput] = useState("");
-  const [partId, setPartId] = useState("");
-  const [inventoryPage, setInventoryPage] = useState(1);
-  const [selectedInventoryKey, setSelectedInventoryKey] = useState<
-    string | null
-  >(null);
   const [inventoryVersion, setInventoryVersion] = useState(0);
   const [inventoryState, setInventoryState] = useState<InventoryState>({
     status: "loading",
@@ -65,12 +56,11 @@ function PartsIntelligence() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const targetDealers =
-      dealerFilter === "all" ? DEALER_IDS : [dealerFilter];
+    const targetDealers = DEALER_IDS;
 
     Promise.all(
       targetDealers.map((dealerId) =>
-        api.getInventory(dealerId, partId || undefined, controller.signal),
+        api.getInventory(dealerId, undefined, controller.signal),
       ),
     )
       .then((responses) => {
@@ -94,7 +84,7 @@ function PartsIntelligence() {
       });
 
     return () => controller.abort();
-  }, [dealerFilter, partId, inventoryVersion]);
+  }, [inventoryVersion]);
 
   useEffect(() => {
     if (!searchQuery) return;
@@ -122,52 +112,17 @@ function PartsIntelligence() {
     return () => controller.abort();
   }, [searchQuery, searchVersion]);
 
-  const inventoryItems =
-    inventoryState.status === "success" ? inventoryState.items : [];
-  const selectedInventory =
-    inventoryItems.find(
-      (item) =>
-        `${item.location_id}:${item.part_id}` === selectedInventoryKey,
-    ) ??
-    inventoryItems[0] ??
-    null;
-  const inventoryPageCount = Math.ceil(
-    inventoryItems.length / INVENTORY_PAGE_SIZE,
-  );
-  const visibleInventoryItems = inventoryItems.slice(
-    (inventoryPage - 1) * INVENTORY_PAGE_SIZE,
-    inventoryPage * INVENTORY_PAGE_SIZE,
-  );
-  const firstInventoryRow =
-    inventoryItems.length === 0
-      ? 0
-      : (inventoryPage - 1) * INVENTORY_PAGE_SIZE + 1;
-  const lastInventoryRow = Math.min(
-    inventoryPage * INVENTORY_PAGE_SIZE,
-    inventoryItems.length,
-  );
-
   const retryInventory = () => {
     setInventoryState({ status: "loading" });
-    setInventoryPage(1);
-    setSelectedInventoryKey(null);
     setInventoryVersion((version) => version + 1);
   };
 
-  const applyPartFilter = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setInventoryState({ status: "loading" });
-    setSelectedInventoryKey(null);
-    setInventoryPage(1);
-    setPartId(partIdInput.trim());
-    setInventoryVersion((version) => version + 1);
-  };
-
-  const handleDealerChange = (value: DealerFilter) => {
-    setDealerFilter(value);
-    setSelectedInventoryKey(null);
-    setInventoryPage(1);
-    setInventoryState({ status: "loading" });
+  const findSources = (id: string) => {
+    setOemInput(id);
+    setSearchState({ status: "loading" });
+    setSearchQuery({ oem: id, ro: roInput.trim() || undefined });
+    setSearchVersion((version) => version + 1);
+    document.getElementById("part-search-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const submitPartSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -197,301 +152,7 @@ function PartsIntelligence() {
         </div>
       </div>
 
-      <section className="parts-section" aria-labelledby="inventory-title">
-        <div className="parts-section-heading">
-          <div>
-            <span className="parts-section-eyebrow">INVENTORY</span>
-            <h2 id="inventory-title">Dealer stock</h2>
-          </div>
-          {inventoryState.status === "success" && (
-            <span className="parts-result-count">
-              {formatCount(inventoryItems.length)} inventory rows
-            </span>
-          )}
-        </div>
-
-        <div className="parts-inventory-filters">
-          <label className="parts-field">
-            Dealer
-            <select
-              onChange={(event) =>
-                handleDealerChange(event.target.value as DealerFilter)
-              }
-              value={dealerFilter}
-            >
-              <option value="all">All five dealers</option>
-              {DEALER_IDS.map((dealerId) => (
-                <option key={dealerId} value={dealerId}>
-                  {dealerId}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <form className="parts-part-filter" onSubmit={applyPartFilter}>
-            <label className="parts-field">
-              Part ID
-              <input
-                autoComplete="off"
-                maxLength={64}
-                onChange={(event) => setPartIdInput(event.target.value)}
-                placeholder="Exact part ID"
-                value={partIdInput}
-              />
-            </label>
-            <button className="dashboard-button" type="submit">
-              Apply part filter
-            </button>
-          </form>
-        </div>
-
-        {inventoryState.status === "loading" && (
-          <div className="parts-state"><LoadingBars label="Loading dealer stock…" rows={5} /></div>
-        )}
-
-        {inventoryState.status === "error" && (
-          <div className="parts-state parts-state-error" role="alert">
-            <AlertTriangle size={21} aria-hidden="true" />
-            <div>
-              <h3>Inventory is unavailable</h3>
-              <p>{inventoryState.message}</p>
-            </div>
-            <button
-              className="dashboard-button"
-              onClick={retryInventory}
-              type="button"
-            >
-              <RefreshCw size={15} aria-hidden="true" />
-              Retry
-            </button>
-          </div>
-        )}
-
-        {inventoryState.status === "success" &&
-          inventoryState.items.length === 0 && (
-            <div className="parts-state parts-state-empty" role="status">
-              <Boxes size={22} aria-hidden="true" />
-              <div>
-                <h3>No inventory records found</h3>
-                <p>
-                  No stock records match this dealer and part
-                  filter.
-                </p>
-              </div>
-              <button
-                className="dashboard-button"
-                onClick={retryInventory}
-                type="button"
-              >
-                <RefreshCw size={15} aria-hidden="true" />
-                Refresh
-              </button>
-            </div>
-          )}
-
-        {inventoryState.status === "success" &&
-          inventoryState.items.length > 0 && (
-            <div className="parts-inventory-layout">
-              <div className="parts-table-card">
-                <div className="parts-table-scroll">
-                  <table className="parts-table parts-inventory-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Dealer</th>
-                        <th scope="col">Part</th>
-                        <th scope="col">Available</th>
-                        <th scope="col">On hand</th>
-                        <th scope="col">Reserved</th>
-                        <th scope="col">Damaged</th>
-                        <th scope="col">Reorder point</th>
-                        <th scope="col">Unit price</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {visibleInventoryItems.map((item) => {
-                        const key = `${item.location_id}:${item.part_id}`;
-                        return (
-                          <tr
-                            className={
-                              selectedInventory?.location_id ===
-                                item.location_id &&
-                              selectedInventory.part_id === item.part_id
-                                ? "parts-row-selected"
-                                : undefined
-                            }
-                            key={key}
-                          >
-                            <td>
-                              <span className="parts-cell-primary">
-                                {item.dealer_name}
-                              </span>
-                              <span className="parts-cell-secondary">
-                                {item.location_id}
-                              </span>
-                            </td>
-                            <td>
-                              <button
-                                aria-pressed={
-                                  selectedInventory?.location_id ===
-                                    item.location_id &&
-                                  selectedInventory.part_id === item.part_id
-                                }
-                                className="parts-part-id-button"
-                                onClick={() => setSelectedInventoryKey(key)}
-                                type="button"
-                              >
-                                {item.part_id}
-                              </button>
-                              <span className="parts-cell-secondary">
-                                {item.part_name}
-                              </span>
-                            </td>
-                            <td className="parts-stock-available">
-                              {formatCount(item.available)}
-                            </td>
-                            <td>{formatCount(item.on_hand)}</td>
-                            <td>{formatCount(item.reserved)}</td>
-                            <td>{formatCount(item.damaged)}</td>
-                            <td>{formatCount(item.reorder_point)}</td>
-                            <td>{formatCurrency(item.unit_price_inr)}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="parts-inventory-pagination">
-                  <span>
-                    Showing {formatCount(firstInventoryRow)}–
-                    {formatCount(lastInventoryRow)} of{" "}
-                    {formatCount(inventoryItems.length)} inventory rows
-                  </span>
-                  {inventoryPageCount > 1 && (
-                    <div>
-                      <button
-                        aria-label="Previous inventory page"
-                        className="dashboard-button"
-                        disabled={inventoryPage <= 1}
-                        onClick={() =>
-                          setInventoryPage((current) => current - 1)
-                        }
-                        type="button"
-                      >
-                        Previous
-                      </button>
-                      <span>
-                        Page {inventoryPage} of {inventoryPageCount}
-                      </span>
-                      <button
-                        aria-label="Next inventory page"
-                        className="dashboard-button"
-                        disabled={inventoryPage >= inventoryPageCount}
-                        onClick={() =>
-                          setInventoryPage((current) => current + 1)
-                        }
-                        type="button"
-                      >
-                        Next
-                      </button>
-                    </div>
-                  )}
-                </div>
-                <p className="parts-table-note">
-                  Choose All five dealers and filter by Part ID to compare the
-                  same item across dealer records. Missing records are not
-                  treated as zero stock.
-                </p>
-              </div>
-
-              {selectedInventory && (
-                <aside
-                  className="parts-detail-card"
-                  aria-label={`Part details for ${selectedInventory.part_id}`}
-                >
-                  <div className="parts-detail-heading">
-                    <div>
-                      <span className="parts-section-eyebrow">PART DETAILS</span>
-                      <h3>{selectedInventory.part_name}</h3>
-                      <p>{selectedInventory.part_id}</p>
-                    </div>
-                    <Boxes size={19} aria-hidden="true" />
-                  </div>
-
-                  <div className="parts-detail-dealer">
-                    <span>Selected inventory record</span>
-                    <strong>
-                      {selectedInventory.dealer_name} (
-                      {selectedInventory.location_id})
-                    </strong>
-                  </div>
-
-                  <dl className="parts-stock-grid">
-                    <div>
-                      <dt>Available</dt>
-                      <dd>{formatCount(selectedInventory.available)}</dd>
-                    </div>
-                    <div>
-                      <dt>On hand</dt>
-                      <dd>{formatCount(selectedInventory.on_hand)}</dd>
-                    </div>
-                    <div>
-                      <dt>Reserved</dt>
-                      <dd>{formatCount(selectedInventory.reserved)}</dd>
-                    </div>
-                    <div>
-                      <dt>Damaged</dt>
-                      <dd>{formatCount(selectedInventory.damaged)}</dd>
-                    </div>
-                    <div>
-                      <dt>Reorder point</dt>
-                      <dd>{formatCount(selectedInventory.reorder_point)}</dd>
-                    </div>
-                    <div>
-                      <dt>Unit price</dt>
-                      <dd>{formatCurrency(selectedInventory.unit_price_inr)}</dd>
-                    </div>
-                  </dl>
-
-                  {dealerFilter === "all" ? (
-                    <div className="parts-comparison">
-                      <span className="parts-section-eyebrow">
-                        AVAILABLE BY DEALER
-                      </span>
-                      <ul>
-                        {DEALER_IDS.map((dealerId) => {
-                          const record = inventoryItems.find(
-                            (item) =>
-                              item.location_id === dealerId &&
-                              item.part_id === selectedInventory.part_id,
-                          );
-                          return (
-                            <li key={dealerId}>
-                              <span>
-                                {record
-                                  ? `${record.dealer_name} (${dealerId})`
-                                  : dealerId}
-                              </span>
-                              <strong>
-                                {record
-                                  ? formatCount(record.available)
-                                  : "No inventory record"}
-                              </strong>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ) : (
-                    <p className="parts-comparison-hint">
-                      Select All five dealers to compare this part across the
-                      dealer network.
-                    </p>
-                  )}
-                </aside>
-              )}
-            </div>
-          )}
-      </section>
+      <PartsExplorer state={inventoryState} onRetry={retryInventory} onFindSources={findSources} />
 
       <section className="parts-section" aria-labelledby="part-search-title">
         <div className="parts-section-heading">
