@@ -301,7 +301,7 @@ def test_assistant_gemini_provider_runs_the_tool_loop(monkeypatch):
     assert A.provider() is None
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("LLM_API_KEY", "k")
-    assert A.provider() == "gemini" and A.model_name() == "gemini-flash-latest"
+    assert A.provider() == "gemini" and A.model_name() == "gemini-flash-lite-latest"
     sent = []
 
     def fake_post(url, key, body):
@@ -314,7 +314,7 @@ def test_assistant_gemini_provider_runs_the_tool_loop(monkeypatch):
         return {"choices": [{"message": {"content": "ten orders", "tool_calls": None}}]}
     monkeypatch.setattr(A, "_post", fake_post)
     r = A.ask("Which orders are blocked?")
-    assert r["mode"] == "llm" and r["answer"] == "ten orders" and r["model"] == "gemini-flash-latest"
+    assert r["mode"] == "llm" and r["answer"] == "ten orders" and r["model"] == "gemini-flash-lite-latest"
     assert [c["name"] for c in r["tool_calls"]] == ["list_blocked_orders"]
     assert sent[0][0].endswith("/v1beta/openai/chat/completions") and sent[0][1] == "k"
     assert sent[0][2]["tools"][0]["type"] == "function" and sent[0][2]["messages"][0]["role"] == "system"

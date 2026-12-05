@@ -20,7 +20,7 @@ from .parts import avail
 # Which language model answers. Anthropic by default; Gemini (free tier) or any OpenAI-compatible service
 # (Groq, OpenRouter, ...) through LLM_PROVIDER + LLM_API_KEY. See .env.example.
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
-DEFAULT_MODELS = {"anthropic": "claude-sonnet-5-5", "gemini": "gemini-flash-latest", "openai": "gpt-4o-mini"}
+DEFAULT_MODELS = {"anthropic": "claude-sonnet-5-5", "gemini": "gemini-flash-lite-latest", "openai": "gpt-4o-mini"}
 
 
 def provider():
