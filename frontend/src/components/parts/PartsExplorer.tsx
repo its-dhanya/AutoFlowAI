@@ -32,6 +32,7 @@ function group(items: InventoryApiItem[]): Part[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+const category = (p: Part) => p.name.split(" - ")[0];
 const tone = (it?: InventoryApiItem) => (!it ? "none" : it.available === 0 ? "out" : it.available <= it.reorder_point ? "low" : "ok");
 
 type Props = {
@@ -45,18 +46,24 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
   const [q, setQ] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const [cat, setCat] = useState("all");
 
   const parts = useMemo(() => (state.status === "success" ? group(state.items) : []), [state]);
   const counts = useMemo(
     () => ({ all: parts.length, low: parts.filter((p) => p.state === "low").length, out: parts.filter((p) => p.state === "out").length }),
     [parts],
   );
+  const cats = useMemo(() => {
+    const m = new Map<string, number>();
+    parts.forEach((p) => m.set(category(p), (m.get(category(p)) ?? 0) + 1));
+    return [...m.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+  }, [parts]);
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return parts.filter(
-      (p) => (filter === "all" || p.state === filter) && (!needle || p.id.toLowerCase().includes(needle) || p.name.toLowerCase().includes(needle)),
+      (p) => (filter === "all" || p.state === filter) && (cat === "all" || category(p) === cat) && (!needle || p.id.toLowerCase().includes(needle) || p.name.toLowerCase().includes(needle)),
     );
-  }, [parts, filter, q]);
+  }, [parts, filter, q, cat]);
   const selected = parts.find((p) => p.id === selectedId) ?? list[0] ?? null;
 
   if (state.status === "loading") return <LoadingBars label="Loading stock across dealers…" rows={6} />;
@@ -92,8 +99,17 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
         ))}
       </div>
 
+      <div className="px-cats" role="tablist" aria-label="Part category">
+        <button type="button" role="tab" aria-selected={cat === "all"} className={`px-cat${cat === "all" ? " px-cat-on" : ""}`} onClick={() => { setCat("all"); setShown(PAGE); }}>Every category</button>
+        {cats.map(([c, n]) => (
+          <button key={c} type="button" role="tab" aria-selected={cat === c} className={`px-cat${cat === c ? " px-cat-on" : ""}`} onClick={() => { setCat(c); setShown(PAGE); }}>
+            {c} <span>{n}</span>
+          </button>
+        ))}
+      </div>
+
       <p className="rc-muted px-legend">
-        The five boxes are dealers D1–D5: <i className="px-dot px-dot-ok">1</i> in stock <i className="px-dot px-dot-low">2</i> low <i className="px-dot px-dot-out">3</i> out <i className="px-dot px-dot-none">4</i> no record. Click a part for details.
+        Each row shows units available at every dealer: <i className="px-dot px-dot-ok"><span>D1</span>5</i> in stock <i className="px-dot px-dot-low"><span>D2</span>1</i> low <i className="px-dot px-dot-out"><span>D3</span>0</i> out. Click a part for details.
       </p>
 
       <div className="px-body">
@@ -107,7 +123,7 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
               </span>
               <span className="px-dots" aria-label="Stock by dealer">
                 {DEALERS.map((d) => (
-                  <i key={d} className={`px-dot px-dot-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "no record"}`}>{d.slice(1)}</i>
+                  <i key={d} className={`px-dot px-dot-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "no record"}`}><span>{d}</span>{p.by[d]?.available ?? "–"}</i>
                 ))}
               </span>
               <span className={`px-total px-total-${p.state}`}>{p.total}<small>{p.state === "out" ? "out" : p.state === "low" ? "low" : "in stock"}</small></span>

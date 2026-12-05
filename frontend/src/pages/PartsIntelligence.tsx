@@ -251,65 +251,39 @@ function PartsIntelligence() {
                 </div>
               )}
 
-            {searchState.data.offers.length > 0 && (
-              <div className="parts-table-card parts-offers-card">
-                <div className="parts-table-scroll">
-                  <table className="parts-table parts-offers-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Source</th>
-                        <th scope="col">Part</th>
-                        <th scope="col">Type</th>
-                        <th scope="col">Available</th>
-                        <th scope="col">Unit price</th>
-                        <th scope="col">Transfer fee</th>
-                        <th scope="col">ETA</th>
-                        <th scope="col">Delay</th>
-                        <th scope="col">Reliability</th>
-                        <th scope="col">Distance</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {searchState.data.offers.map((offer) => (
-                        <tr key={`${offer.dealer}:${offer.part}`}>
-                          <td>
-                            <span className="parts-cell-primary">
-                              {offer.dealer_name}
-                            </span>
-                            <span className="parts-cell-secondary">
-                              {offer.dealer}
-                            </span>
-                          </td>
-                          <td>{offer.part}</td>
-                          <td>
-                            <span
-                              className={
-                                offer.alt
-                                  ? "parts-offer-type parts-offer-alternate"
-                                  : "parts-offer-type"
-                              }
-                            >
-                              {offer.alt ? "Approved alternate" : "Requested OEM"}
-                            </span>
-                          </td>
-                          <td>{formatCount(offer.avail)}</td>
-                          <td>{formatCurrency(offer.unit_price)}</td>
-                          <td>{formatCurrency(offer.fee)}</td>
-                          <td>{formatCount(offer.eta)} min</td>
-                          <td>{formatCount(offer.delay)} min</td>
-                          <td>{formatReliability(offer.rel)}</td>
-                          <td>{formatCount(offer.km)} km</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+            {searchState.data.offers.length > 0 && (() => {
+              const offers = [...searchState.data.offers].sort(
+                (x, y) => x.unit_price + x.fee - (y.unit_price + y.fee) || x.eta - y.eta,
+              );
+              const best = offers.find((o) => o.avail > 0) ?? offers[0];
+              return (
+                <div className="of-grid">
+                  {offers.map((o) => {
+                    const isBest = o === best;
+                    return (
+                      <article key={`${o.dealer}:${o.part}`} className={`of-card${isBest ? " of-best" : ""}`}>
+                        {isBest && <span className="of-badge">Best value</span>}
+                        <header>
+                          <strong>{o.dealer_name}</strong>
+                          <span className="of-id">{o.dealer} · {o.part}</span>
+                        </header>
+                        <div className="of-price">{formatCurrency(o.unit_price + o.fee)}<small> landed</small></div>
+                        <p className="of-split">{formatCurrency(o.unit_price)} part + {formatCurrency(o.fee)} transfer</p>
+                        <div className="of-chips">
+                          <span className={o.alt ? "of-chip of-alt" : "of-chip"}>{o.alt ? "Approved alternate" : "Requested OEM"}</span>
+                          <span className={o.avail > 0 ? "of-chip of-ok" : "of-chip of-out"}>{o.avail > 0 ? `${formatCount(o.avail)} in stock` : "Out of stock"}</span>
+                        </div>
+                        <dl className="of-facts">
+                          <div><dt>Arrives in</dt><dd>{formatCount(o.eta)} min{o.delay > 0 && <em> +{formatCount(o.delay)} delay</em>}</dd></div>
+                          <div><dt>Reliability</dt><dd>{formatReliability(o.rel)}</dd></div>
+                          <div><dt>Distance</dt><dd>{formatCount(o.km)} km</dd></div>
+                        </dl>
+                      </article>
+                    );
+                  })}
                 </div>
-                <p className="parts-table-note">
-                  Price, transfer fee, arrival time, delay, reliability and
-                  distance for each source dealer.
-                </p>
-              </div>
-            )}
+              );
+            })()}
 
             {searchState.data.rejected.length > 0 && (
               <div className="parts-rejected-list">
