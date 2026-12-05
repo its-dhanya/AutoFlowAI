@@ -1,14 +1,102 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import SQLAlchemyError
 from typing import Optional
-from . import orchestrator as O, shortage, parts, kpi
+from . import orchestrator as O, shortage, kpi
 from .data import PARTS, DEALERS, TRANSFER, HOME, INTERCHANGE, DAY_END
 from .parts import avail
+from .api.routes.read import router as read_api_router
+from .api.routes.simulator import (
+    background_simulator,
+    router as simulator_router,
+)
+from .db.connection import (
+    DatabaseUnavailableError,
+    shutdown_database,
+    test_connection,
+)
+from .schemas.read import ApiErrorResponse, ValidationErrorDetail
+from .services.errors import ResourceNotFound
 
-app = FastAPI(title="AutoFlowAI")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        yield
+    finally:
+        background_simulator.shutdown()
+        shutdown_database()
+
+app = FastAPI(title="AutoFlowAI", lifespan=lifespan)
+app.include_router(read_api_router)
+app.include_router(simulator_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_error(
+    _: Request,
+    exc: RequestValidationError,
+) -> JSONResponse:
+    errors = [
+        ValidationErrorDetail(
+            loc=list(error["loc"]),
+            msg=error["msg"],
+            type=error["type"],
+        )
+        for error in exc.errors()
+    ]
+    return JSONResponse(
+        status_code=422,
+        content=jsonable_encoder(
+            ApiErrorResponse(detail=errors, code="validation_error")
+        ),
+    )
+
+
+@app.exception_handler(ResourceNotFound)
+async def resource_not_found(_: Request, exc: ResourceNotFound) -> JSONResponse:
+    return JSONResponse(
+        status_code=404,
+        content=jsonable_encoder(
+            ApiErrorResponse(detail=str(exc), code="not_found")
+        ),
+    )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_error(_: Request, __: SQLAlchemyError) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content=jsonable_encoder(
+            ApiErrorResponse(
+                detail="Database unavailable",
+                code="database_unavailable",
+            )
+        ),
+    )
+
+
+@app.exception_handler(DatabaseUnavailableError)
+async def database_unavailable(
+    _: Request,
+    __: DatabaseUnavailableError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content=jsonable_encoder(
+            ApiErrorResponse(
+                detail="Database unavailable",
+                code="database_unavailable",
+            )
+        ),
+    )
 
 
 @app.middleware("http")
@@ -17,6 +105,15 @@ async def no_cache(request, call_next):
     if not request.url.path.startswith("/api"):
         resp.headers["Cache-Control"] = "no-store"
     return resp
+
+
+@app.get("/health/db")
+def database_health():
+    try:
+        test_connection()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Database unavailable") from exc
+    return {"status": "ok", "database": "reachable"}
 
 
 class Plan(BaseModel):
@@ -63,15 +160,6 @@ def state():
                  "interchange": INTERCHANGE, "parts": PARTS,
                  "kpis": kpi.compute(s["schedule"] or cur["schedule"], s["ros"], s["techs"], s["bays"],
                                      (s["approved"] or {}).get("ready", ready), 0, 0, det["blocked"])})
-
-
-@app.get("/api/parts/search")
-def search(oem: str, ro: Optional[str] = None):
-    if oem not in PARTS:
-        raise HTTPException(404, "unknown part")
-    veh = next((r["vehicle"] for r in O.STATE["ros"] if r["id"] == ro), None)
-    offers, rejected = parts.network_search(O.STATE, oem, veh)
-    return {"offers": offers, "rejected": rejected}
 
 
 @app.post("/api/recovery/plan")

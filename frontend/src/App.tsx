@@ -1,0 +1,27 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import "./App.css";
+import AppLayout from "./components/layout/AppLayout";
+import Analytics from "./pages/Analytics";
+import ControlTower from "./pages/ControlTower";
+import PartsIntelligence from "./pages/PartsIntelligence";
+import RecoveryCenter from "./pages/RecoveryCenter";
+import RepairOrders from "./pages/RepairOrders";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<ControlTower />} />
+          <Route path="/repair-orders" element={<RepairOrders />} />
+          <Route path="/parts-intelligence" element={<PartsIntelligence />} />
+          <Route path="/recovery-center" element={<RecoveryCenter />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

@@ -1,5 +1,8 @@
-"""Synthetic demo data. All times are minutes since 08:00 on the demo day.
-Replace this module with a DB-backed repository in the full prototype."""
+"""Synthetic seed data for the legacy in-memory demo workflow.
+
+All times are minutes since 08:00 on the demo day. PostgreSQL-backed read APIs
+use the SQLAlchemy models and repositories instead of this module.
+"""
 import copy
 
 HOME = "D1"

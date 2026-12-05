@@ -1,0 +1,188 @@
+{
+  "ros": [
+    {
+      "id": "RO-1003",
+      "customer": "S. Khan",
+      "vehicle": {
+        "make": "Maruti",
+        "model": "Swift",
+        "year": 2019
+      },
+      "job": "Front brake pads",
+      "parts": [
+        {
+          "part": "BP-100",
+          "qty": 1
+        }
+      ],
+      "duration": 90,
+      "skill": "brakes",
+      "bay_types": ["lift"],
+      "promised": 200,
+      "urgency": 3
+    }
+  ],
+  "techs": {
+    "T2": {
+      "name": "Anita",
+      "skills": ["brakes", "engine", "general"],
+      "start": 0,
+      "end": 540
+    }
+  },
+  "bays": {
+    "B1": {
+      "name": "Bay 1",
+      "type": "lift"
+    }
+  },
+  "inventory": [
+    {
+      "dealer": "D1",
+      "dealer_name": "Central (home)",
+      "part": "BP-100",
+      "name": "Front brake pad set",
+      "on_hand": 1,
+      "reserved": 1,
+      "damaged": 0,
+      "available": 0
+    },
+    {
+      "dealer": "D2",
+      "dealer_name": "North",
+      "part": "BP-100",
+      "name": "Front brake pad set",
+      "on_hand": 1,
+      "reserved": 0,
+      "damaged": 0,
+      "available": 1
+    }
+  ],
+  "shortages": {
+    "groups": [
+      {
+        "part": "BP-100",
+        "short_qty": 1,
+        "ros": [
+          {
+            "ro": "RO-1003",
+            "short": 1
+          }
+        ],
+        "severity": "critical",
+        "shared": false,
+        "max_urgency": 3,
+        "min_slack": 110,
+        "local_available": 0,
+        "vehicles": [
+          {
+            "make": "Maruti",
+            "model": "Swift",
+            "year": 2019
+          }
+        ]
+      }
+    ],
+    "per_ro": {
+      "RO-1003": [
+        {
+          "part": "BP-100",
+          "need": 1,
+          "covered": 0,
+          "short": 1
+        }
+      ]
+    },
+    "blocked": ["RO-1003"],
+    "low_stock": [
+      {
+        "part": "BP-100",
+        "available": 0,
+        "reorder_level": 3
+      }
+    ]
+  },
+  "status": {
+    "RO-1003": "blocked"
+  },
+  "approved": null,
+  "schedule": {
+    "RO-1003": {
+      "deferred": true,
+      "tech": null,
+      "bay": null,
+      "start": null,
+      "end": null,
+      "late": 0
+    }
+  },
+  "schedule_is_recovery": false,
+  "pre_recovery_schedule": {
+    "RO-1003": {
+      "deferred": true,
+      "tech": null,
+      "bay": null,
+      "start": null,
+      "end": null,
+      "late": 0
+    }
+  },
+  "events": [],
+  "history": [],
+  "pending": false,
+  "dealers": {
+    "D1": {
+      "name": "Central (home)"
+    },
+    "D2": {
+      "name": "North"
+    }
+  },
+  "transfer": {
+    "D2": {
+      "eta": 45,
+      "fee": 350,
+      "rel": 0.95,
+      "km": 18
+    }
+  },
+  "home": "D1",
+  "day_end": 600,
+  "interchange": [
+    ["BP-100", "BP-101", true],
+    ["BP-100", "BP-102", true]
+  ],
+  "parts": {
+    "BP-100": {
+      "name": "Front brake pad set",
+      "price": 2400,
+      "fits": [
+        ["Maruti", "Swift", 2017, 2022],
+        ["Maruti", "Baleno", 2018, 2022]
+      ]
+    },
+    "BP-101": {
+      "name": "Front brake pad set (OE-equivalent)",
+      "price": 2900,
+      "fits": [
+        ["Maruti", "Swift", 2017, 2022],
+        ["Maruti", "Baleno", 2018, 2022]
+      ]
+    }
+  },
+  "kpis": {
+    "repair_orders": 1,
+    "scheduled": 0,
+    "deferred": 1,
+    "on_time": 0,
+    "late_orders": 0,
+    "total_lateness_min": 0,
+    "weighted_lateness": 0,
+    "avg_turnaround_min": null,
+    "avg_parts_wait_min": 0,
+    "tech_utilization_pct": 0,
+    "bay_utilization_pct": 0,
+    "sourcing_cost": 0,
+    "recovery_time_ms": 0
+  }
+}
