@@ -162,7 +162,9 @@ read-only backend tools (blocked orders, order detail, why a source was chosen, 
 qualified technicians, network stock, KPIs, a transfer-delay what-if run on a copy). Every reply lists the tool calls
 it made. The system prompt forbids stating anything a tool did not return.
 
-Set `ANTHROPIC_API_KEY` in `.env` (optionally `ASSISTANT_MODEL`). Without a key the same tools are driven by a
+Pick a provider in `.env`: free Gemini (`LLM_PROVIDER=gemini`, `LLM_API_KEY=` from aistudio.google.com/apikey), any
+OpenAI-compatible service (`LLM_PROVIDER=openai`, `LLM_API_KEY`, `LLM_BASE_URL`), or Anthropic (`ANTHROPIC_API_KEY`).
+`ASSISTANT_MODEL` overrides the default model. Without a key the same tools are driven by a
 keyword router ("offline mode"): it covers the example questions but not free-form language, and the page says so.
 
 ## Scheduler benchmark

@@ -223,11 +223,16 @@ def test_recommended_plan_is_never_dearer_than_the_alternatives():
         assert shown["total_rs"] == tot["balanced"]
 
 
+def _no_llm(monkeypatch):
+    for k in ("ANTHROPIC_API_KEY", "LLM_PROVIDER", "LLM_API_KEY", "GEMINI_API_KEY", "LLM_BASE_URL"):
+        monkeypatch.delenv(k, raising=False)
+
+
 # ---- the recovery assistant -------------------------------------------------------------------------------------
 
 def test_assistant_tools_answer_from_the_planner_state(monkeypatch):
     from backend.app import assistant as A
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    _no_llm(monkeypatch)
     O.reset(source="dataset", day=0)
     det = shortage.detect(O.STATE)
     blocked = A.run_tool("list_blocked_orders", {})
@@ -249,7 +254,7 @@ def test_assistant_tools_answer_from_the_planner_state(monkeypatch):
 
 def test_assistant_what_if_changes_nothing_and_offline_mode_answers(monkeypatch):
     from backend.app import assistant as A
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    _no_llm(monkeypatch)
     O.reset(source="dataset", day=0)
     O.approve("fastest")
     import copy
@@ -266,6 +271,7 @@ def test_assistant_llm_loop_runs_tools_and_returns_their_calls(monkeypatch):
     import types
     from backend.app import assistant as A
     O.reset(source="dataset", day=0)
+    _no_llm(monkeypatch)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     seen = []
 
@@ -285,3 +291,34 @@ def test_assistant_llm_loop_runs_tools_and_returns_their_calls(monkeypatch):
     r = A.ask("Which repair orders are blocked?")
     assert r["mode"] == "llm" and r["answer"] == "done" and [c["name"] for c in r["tool_calls"]] == ["list_blocked_orders"]
     assert seen[0]["tools"] and "Never invent" in seen[0]["system"]
+
+
+def test_assistant_gemini_provider_runs_the_tool_loop(monkeypatch):
+    import json
+    from backend.app import assistant as A
+    O.reset(source="dataset", day=0)
+    _no_llm(monkeypatch)
+    assert A.provider() is None
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    assert A.provider() == "gemini" and A.model_name() == "gemini-flash-latest"
+    sent = []
+
+    def fake_post(url, key, body):
+        sent.append((url, key, body))
+        if len(sent) == 1:
+            return {"choices": [{"message": {"content": None, "tool_calls": [
+                {"id": "c1", "type": "function", "function": {"name": "list_blocked_orders", "arguments": "{}"}}]}}]}
+        tool_msg = body["messages"][-1]
+        assert tool_msg["role"] == "tool" and tool_msg["tool_call_id"] == "c1" and "blocked_count" in tool_msg["content"]
+        return {"choices": [{"message": {"content": "ten orders", "tool_calls": None}}]}
+    monkeypatch.setattr(A, "_post", fake_post)
+    r = A.ask("Which orders are blocked?")
+    assert r["mode"] == "llm" and r["answer"] == "ten orders" and r["model"] == "gemini-flash-latest"
+    assert [c["name"] for c in r["tool_calls"]] == ["list_blocked_orders"]
+    assert sent[0][0].endswith("/v1beta/openai/chat/completions") and sent[0][1] == "k"
+    assert sent[0][2]["tools"][0]["type"] == "function" and sent[0][2]["messages"][0]["role"] == "system"
+    # a failing provider falls back to the offline router instead of an empty page
+    monkeypatch.setattr(A, "_post", lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
+    out = A.ask("Which repair orders are blocked?")
+    assert out["mode"] == "offline" and "unavailable" in out["note"]

@@ -17,7 +17,32 @@ from . import data, orchestrator as O, shortage, sourcing, scheduler, kpi
 from .data import DEALERS, PARTS, INTERCHANGE, REORDER
 from .parts import avail
 
-MODEL = os.getenv("ASSISTANT_MODEL", "claude-sonnet-5-5")
+# Which language model answers. Anthropic by default; Gemini (free tier) or any OpenAI-compatible service
+# (Groq, OpenRouter, ...) through LLM_PROVIDER + LLM_API_KEY. See .env.example.
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_MODELS = {"anthropic": "claude-sonnet-5-5", "gemini": "gemini-flash-latest", "openai": "gpt-4o-mini"}
+
+
+def provider():
+    """'anthropic' | 'gemini' | 'openai' (any OpenAI-compatible URL) | None when no key is set."""
+    p = (os.getenv("LLM_PROVIDER") or "").strip().lower()
+    if p in ("gemini", "google"):
+        return "gemini" if (os.getenv("LLM_API_KEY") or os.getenv("GEMINI_API_KEY")) else None
+    if p in ("openai", "openai-compatible", "groq", "openrouter"):
+        return "openai" if os.getenv("LLM_API_KEY") else None
+    if p in ("", "anthropic"):
+        if os.getenv("ANTHROPIC_API_KEY"):
+            return "anthropic"
+        if not p and os.getenv("GEMINI_API_KEY"):
+            return "gemini"
+    return None
+
+
+def model_name():
+    return os.getenv("ASSISTANT_MODEL") or DEFAULT_MODELS.get(provider() or "anthropic")
+
+
+MODEL = model_name()    # for display only; read again on each call
 MAX_STEPS = 6
 
 
@@ -284,7 +309,7 @@ Recovery Center.
 # ---- LLM loop ---------------------------------------------------------------------------------------------------
 
 def llm_available():
-    return bool(os.getenv("ANTHROPIC_API_KEY"))
+    return provider() is not None
 
 
 def _summ(result):
@@ -293,7 +318,51 @@ def _summ(result):
     return json.dumps(result, default=str)[:160] + ("…" if len(json.dumps(result, default=str)) > 160 else "")
 
 
+def _post(url, key, body):
+    import httpx
+    r = httpx.post(url, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+def ask_openai_compatible(question, history=None):
+    """The same tool loop over the OpenAI chat-completions format (Gemini, Groq, OpenRouter, ...)."""
+    prov = provider()
+    key = os.getenv("LLM_API_KEY") or os.getenv("GEMINI_API_KEY")
+    base = (GEMINI_URL if prov == "gemini" else os.getenv("LLM_BASE_URL") or "").rstrip("/")
+    if not base:
+        raise ValueError("Set LLM_BASE_URL for an OpenAI-compatible provider.")
+    model = model_name()
+    tools = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                               "parameters": t["input_schema"]}} for t in tool_specs()]
+    messages = [{"role": "system", "content": SYSTEM}]
+    messages += [{"role": m["role"], "content": m["content"]} for m in (history or [])
+                 if m.get("role") in ("user", "assistant") and m.get("content")]
+    messages.append({"role": "user", "content": question})
+    calls = []
+    for _ in range(MAX_STEPS):
+        msg = _post(f"{base}/chat/completions", key,
+                    {"model": model, "messages": messages, "tools": tools, "max_tokens": 1200})["choices"][0]["message"]
+        uses = msg.get("tool_calls") or []
+        if not uses:
+            return {"answer": (msg.get("content") or "").strip() or "I could not produce an answer.",
+                    "tool_calls": calls, "mode": "llm", "model": model}
+        messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": uses})
+        for u in uses:
+            try:
+                args = json.loads(u["function"].get("arguments") or "{}")
+            except ValueError:
+                args = {}
+            out = run_tool(u["function"]["name"], args)
+            calls.append({"name": u["function"]["name"], "input": args, "result": out, "summary": _summ(out)})
+            messages.append({"role": "tool", "tool_call_id": u["id"], "content": json.dumps(out, default=str)[:12000]})
+    return {"answer": "I needed too many steps to answer that. Try a narrower question.", "tool_calls": calls,
+            "mode": "llm", "model": model}
+
+
 def ask_llm(question, history=None):
+    if provider() in ("gemini", "openai"):
+        return ask_openai_compatible(question, history)
     import anthropic
     client = anthropic.Anthropic()
     messages = [{"role": m["role"], "content": m["content"]} for m in (history or [])
@@ -301,12 +370,12 @@ def ask_llm(question, history=None):
     messages.append({"role": "user", "content": question})
     calls = []
     for _ in range(MAX_STEPS):
-        resp = client.messages.create(model=MODEL, max_tokens=1200, system=SYSTEM, tools=tool_specs(),
+        resp = client.messages.create(model=model_name(), max_tokens=1200, system=SYSTEM, tools=tool_specs(),
                                       messages=messages)
         uses = [b for b in resp.content if b.type == "tool_use"]
         if not uses:
             text = "".join(b.text for b in resp.content if b.type == "text").strip()
-            return {"answer": text or "I could not produce an answer.", "tool_calls": calls, "mode": "llm", "model": MODEL}
+            return {"answer": text or "I could not produce an answer.", "tool_calls": calls, "mode": "llm", "model": model_name()}
         messages.append({"role": "assistant", "content": resp.content})
         results = []
         for u in uses:
@@ -317,7 +386,7 @@ def ask_llm(question, history=None):
                             **({"is_error": True} if isinstance(out, dict) and "error" in out else {})})
         messages.append({"role": "user", "content": results})
     return {"answer": "I needed too many steps to answer that. Try a narrower question.", "tool_calls": calls,
-            "mode": "llm", "model": MODEL}
+            "mode": "llm", "model": model_name()}
 
 
 # ---- offline mode: the same tools, driven by keywords ------------------------------------------------------------

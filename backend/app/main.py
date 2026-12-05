@@ -224,7 +224,7 @@ class Ask(BaseModel):
 
 @app.get("/api/assistant")
 def assistant_info():
-    return {"mode": "llm" if assistant.llm_available() else "offline", "model": assistant.MODEL if assistant.llm_available() else None,
+    return {"mode": "llm" if assistant.llm_available() else "offline", "model": assistant.model_name() if assistant.llm_available() else None, "provider": assistant.provider(),
             "tools": [t["name"] for t in assistant.tool_specs()]}
 
 
