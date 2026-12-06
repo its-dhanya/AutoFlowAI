@@ -493,3 +493,18 @@ body { font-size: 14px; line-height: 1.5; }
 .chat-done { color: #15803d; } .chat-done a { color: var(--brand); font-weight: 600; margin-left: 4px; }
 .ro-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .rc-why { font-size: 12px; font-weight: 600; color: var(--brand); text-decoration: none; margin-left: 4px; }
+
+/* Network graph */
+.ng { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (min-width: 1280px) { .ng { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); } }
+.ng svg { width: 100%; height: auto; display: block; background: radial-gradient(circle at 50% 50%, #f6f5ff, #fff 70%); border-radius: 16px; }
+.ng-edge { fill: none; stroke: #9b8ff8; stroke-opacity: .75; stroke-linecap: round; stroke-dasharray: 8 6; animation: ng-flow 1.2s linear infinite; }
+@keyframes ng-flow { to { stroke-dashoffset: -14; } }
+.ng-dim { opacity: .28; }
+.ng-node { cursor: pointer; outline: none; transition: opacity .2s; }
+.ng-halo { fill: #5b4ce6; opacity: 0; transition: opacity .2s; } .ng-node:hover .ng-halo, .ng-node:focus .ng-halo, .ng-halo-on { opacity: .18; }
+.ng-dot { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 4px 8px rgba(30, 30, 80, .25)); }
+.ng-id { font-size: 16px; font-weight: 700; fill: #fff; pointer-events: none; } .ng-sub { font-size: 12px; fill: var(--muted); pointer-events: none; }
+.ng-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ng-list { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } .ng-list small { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .ng-edge { animation: none; } }

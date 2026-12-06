@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowRight, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import NetworkGraph from "../components/network/NetworkGraph";
 import { LoadingBars } from "../components/ui/Loading";
 import { api } from "../services/api";
 import type { NetworkResponse, NetworkStatus } from "../types/network";
@@ -18,6 +19,7 @@ function Network() {
   const [state, setState] = useState<State>({ status: "loading" });
   const [filter, setFilter] = useState<NetworkStatus | "all">("all");
   const [version, setVersion] = useState(0);
+  const [focus, setFocus] = useState<string | null>(null);
 
   useEffect(() => {
     const c = new AbortController();
@@ -28,7 +30,7 @@ function Network() {
   }, [version]);
 
   const data = state.status === "ok" ? state.data : null;
-  const list = useMemo(() => (data ? data.parts.filter((p) => filter === "all" || p.status === filter) : []), [data, filter]);
+  const list = useMemo(() => (data ? data.parts.filter((p) => (filter === "all" || p.status === filter) && (!focus || p.recipients.some((r) => r.dealer === focus) || p.donors.some((x) => x.dealer === focus))) : []), [data, filter, focus]);
 
   if (state.status === "loading") return <section className="dashboard-state"><LoadingBars label="Reading every dealer’s stock and orders…" rows={5} /></section>;
   if (state.status === "error") {
@@ -63,6 +65,11 @@ function Network() {
       </div>
 
       <section className="dashboard-panel">
+        <div className="dashboard-panel-heading"><div><span className="dashboard-panel-eyebrow">NETWORK MAP</span><h2>Who can supply whom</h2></div></div>
+        <NetworkGraph data={d} active={focus} onPick={setFocus} />
+      </section>
+
+      <section className="dashboard-panel">
         <div className="dashboard-panel-heading"><div><span className="dashboard-panel-eyebrow">BY DEALER</span><h2>Where the jobs are stuck</h2></div></div>
         <div className="nw-dealers">
           {d.dealers.map((x) => (
@@ -81,6 +88,7 @@ function Network() {
         <div className="dashboard-panel-heading">
           <div><span className="dashboard-panel-eyebrow">SUPPLY AND DEMAND</span><h2>Shortages and who can fill them</h2></div>
         </div>
+        {focus && <div className="hg-focus">Showing parts that involve {focus}. <button type="button" onClick={() => setFocus(null)}>Clear</button></div>}
         <div className="px-pills" role="tablist" aria-label="Filter">
           {(["all", "no_supply", "contested", "partial", "covered"] as const).map((k) => (
             <button key={k} type="button" role="tab" aria-selected={filter === k} className={`px-pill${filter === k ? " px-pill-on" : ""}`} onClick={() => setFilter(k)} title={k === "all" ? "" : STATUS[k].tip}>
