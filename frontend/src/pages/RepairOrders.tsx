@@ -691,7 +691,10 @@ function RepairOrders() {
                     </ul>
                   )}
                 </div>
-                <Link className="ro-goto" to="/recovery-center">Open in Recovery Center</Link>
+                <div className="ro-links">
+                  <Link className="ro-goto" to={`/assistant?q=${encodeURIComponent(`Why is ${selectedOrder.ro_id} scheduled where it is, and where do its parts come from?`)}`}>Ask the assistant why</Link>
+                  <Link className="ro-goto" to="/recovery-center">Open in Recovery Center</Link>
+                </div>
               </aside>
             )}
           </div>

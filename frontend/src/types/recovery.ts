@@ -132,6 +132,8 @@ export interface SourcingDecision {
   options_evaluated: number;
   search: "exhaustive" | "local";
   versus: Partial<Record<"fastest" | "cheapest", SourcingOptionCost>>;
+  /** Source mixes no other evaluated mix beats (quick estimates), for the price-of-lateness slider. */
+  frontier?: { parts_rs: number; lateness_pts: number; deferred: number; dealers: string[] }[];
   ms: number;
 }
 

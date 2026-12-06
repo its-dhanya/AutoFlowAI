@@ -279,6 +279,16 @@ SA_EXHAUSTIVE = 64        # up to this many source mixes, try them all; beyond, 
 SA_BUDGET_S = 8.0        # total time for the search; the final plan still gets its full solve afterwards
 
 
+def _frontier(options):
+    """The source mixes no other evaluated mix beats on parts cost, weighted lateness and jobs carried over at once.
+    The front end re-prices them to show how the choice moves with the price of a late minute, without solving
+    again. Lateness here is in the same units as the plan's own figures (jobs carried over are counted, not priced)."""
+    pts = {(o["parts_rs"], o["real_late"], o["deferred"], tuple(o.get("dealers", ()))) for o in options}
+    keep = [p for p in pts if not any(q != p and q[0] <= p[0] and q[1] <= p[1] and q[2] <= p[2] for q in pts)]
+    keep.sort()
+    return [{"parts_rs": a, "lateness_pts": b, "deferred": c, "dealers": list(d)} for a, b, c, d in keep[:24]]
+
+
 def _schedule_aware(s, det, weights, prev, workers):
     t0 = time.time()
     budget = SA_BUDGET_S if prev is None else REPLAN_SECONDS / 2   # replans must stay quick
@@ -305,8 +315,14 @@ def _schedule_aware(s, det, weights, prev, workers):
             # A 1-second solve can leave jobs unplaced on a full day; the (deterministic) greedy plan is a floor, so a
             # starved evaluation cannot make a source mix look worse than it is.
             greedy = scheduler._greedy_plan(s["ros"], s["techs"], s["bays"], ready, tries=scheduler.FLOOR_TRIES)
-            late = min(scheduler.plan_cost(sol["schedule"], s["ros"]), scheduler.plan_cost(greedy, s["ros"]))
-            cache[pick] = {"parts_rs": _parts_cost(res), "lateness_pts": late,
+            c_sol, c_greedy = scheduler.plan_cost(sol["schedule"], s["ros"]), scheduler.plan_cost(greedy, s["ros"])
+            late = min(c_sol, c_greedy)
+            best_sched = sol["schedule"] if c_sol <= c_greedy else greedy
+            by_id = {r["id"]: r for r in s["ros"]}
+            real_late = sum(scheduler.W[by_id[k]["urgency"]] * v["late"] for k, v in best_sched.items() if not v["deferred"])
+            cache[pick] = {"dealers": sorted({l["dealer"] for r in res for l in r.get("lines", [])}),
+                           "real_late": real_late, "deferred": sum(1 for v in best_sched.values() if v["deferred"]),
+                           "parts_rs": _parts_cost(res), "lateness_pts": late,
                            "lateness_rs": LATE_RS_PER_MIN * late,
                            "total_rs": _parts_cost(res) + LATE_RS_PER_MIN * late}
         return cache[pick]["total_rs"]
@@ -339,6 +355,7 @@ def _schedule_aware(s, det, weights, prev, workers):
     decision = {"rs_per_weighted_late_min": LATE_RS_PER_MIN, "chosen": cache[best], "options_evaluated": len(cache),
                 "search": "exhaustive" if exhaustive else "local",
                 "versus": {p: cache[r] for p, r in refs.items() if r != best and p != "balanced"},
+                "frontier": _frontier(cache.values()),
                 "ms": int((time.time() - t0) * 1000)}
     return res, decision
 
@@ -517,7 +534,16 @@ def approve(policy, weights=None, prev=None, proposal=None):
     s["events"].append(f"Approved '{policy}' recovery plan: " + "; ".join(
         f"{l['qty']}× {l['part']} from {l['dealer']}" for r in pl["sourcing"] for l in r.get("lines", [])))
     s["history"].append({"n": len(s["history"]) + 1, "policy": policy, "kpis": pl["kpis"], "trigger": "initial shortage"})
+    audit("approved", f"Approved the {policy} plan: {pl['kpis']['scheduled']} jobs scheduled, {pl['kpis']['late_orders']} late",
+          scheduled=pl["kpis"]["scheduled"], late=pl["kpis"]["late_orders"], cost=pl["kpis"]["sourcing_cost"])
     return s["approved"]
+
+
+def audit(kind, text, **detail):
+    """Timestamped record of what happened on the floor (in memory, like the plan itself)."""
+    log_ = STATE.setdefault("audit", [])
+    log_.append({"at": time.strftime("%H:%M:%S"), "kind": kind, "text": text, **detail})
+    del log_[:-200]
 
 
 def release_approved():
@@ -601,6 +627,7 @@ def _disrupt(s, kind, params):
         raise ValueError("unknown disruption")
     proposal = plan(policy, prev=prev_sched)
     s["events"].append("DISRUPTION: " + desc)
+    audit("disruption", desc + ": replan proposed")
     ros = {r["id"]: r for r in s["ros"]}
     changes = []
     for i, new in proposal["schedule"].items():
@@ -626,6 +653,10 @@ def approve_pending():
     approve(p["policy"], proposal=p["proposal"])
     s["history"][-1]["trigger"] = "disruption replan"
     s["pending"] = None
+    if s.get("audit"):
+        s["audit"].pop()      # approve() just logged this as a plain approval; record it once, as a replan
+    k = s["approved"]["kpis"]
+    audit("replan", f"Approved the replan after the disruption: {k['scheduled']} jobs scheduled, {k['late_orders']} late")
     return s["approved"]
 
 

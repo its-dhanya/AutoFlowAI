@@ -173,7 +173,7 @@ def state():
     return _ser({"ros": s["ros"], "techs": s["techs"], "bays": s["bays"], "inventory": inv, "shortages": det,
                  "status": status, "approved": s["approved"], "schedule": s["schedule"] or cur["schedule"],
                  "schedule_is_recovery": bool(s["schedule"]), "pre_recovery_schedule": cur["schedule"],
-                 "events": s["events"], "history": s["history"], "pending": bool(s.get("pending")),
+                 "events": s["events"], "audit": s.get("audit", []), "history": s["history"], "pending": bool(s.get("pending")),
                  "dealers": DEALERS, "transfer": TRANSFER, "home": data.HOME, "day_end": DAY_END,
                  "interchange": INTERCHANGE, "parts": PARTS, "source": sources.ACTIVE,
                  "replan_needed": bool(s.get("replan_needed")),

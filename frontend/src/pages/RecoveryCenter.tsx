@@ -11,8 +11,10 @@ import {
   Zap,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import BeforeAfter from "../components/recovery/BeforeAfter";
 import RecoveryHistory from "../components/recovery/RecoveryHistory";
+import PriceSensitivity from "../components/recovery/PriceSensitivity";
 import PartsNetwork from "../components/recovery/PartsNetwork";
 import WhyChoice from "../components/recovery/WhyChoice";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
@@ -156,6 +158,7 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
       <p className="rc-muted">
         Lateness priced at ₹{d.rs_per_weighted_late_min} per minute × urgency weight (1 / 3 / 6).
       </p>
+      <PriceSensitivity decision={d} />
     </div>
   );
 }
@@ -600,7 +603,8 @@ function RecoveryCenter() {
                   <span className={e.reason === "carried_over" ? "rc-tag" : "rc-tag rc-tag-bad"}>
                     {e.label ?? (s.shortages.blocked.includes(id) ? "Waiting on parts" : "Not scheduled")}
                   </span>{" "}
-                  {id} · {byId.get(id)?.job}
+                  {id} · {byId.get(id)?.job}{" "}
+                  <Link className="rc-why" to={`/assistant?q=${encodeURIComponent(`Why is ${id} not on today's schedule?`)}`}>Why?</Link>
                 </li>
               ))}
             </ul>
@@ -769,9 +773,16 @@ function RecoveryCenter() {
         {s.events.length === 0 ? (
           <p className="rc-muted">No activity yet. Generate a recovery plan to begin.</p>
         ) : (
-          <ul className="rc-log">
-            {[...s.events].reverse().map((e, i) => (
-              <li key={`${i}-${e}`} className={e.startsWith("DISRUPTION") ? "rc-log-bad" : ""}>{e}</li>
+          <ul className="rc-log rc-audit">
+            {(s.audit?.length
+              ? [...s.audit].reverse().map((a) => ({ key: `${a.at}-${a.text}`, at: a.at, kind: a.kind, text: a.text }))
+              : [...s.events].reverse().map((e, i) => ({ key: `${i}-${e}`, at: "", kind: e.startsWith("DISRUPTION") ? "disruption" : "approved", text: e }))
+            ).map((a) => (
+              <li key={a.key} className={a.kind === "disruption" ? "rc-log-bad" : ""}>
+                {a.at && <time>{a.at}</time>}
+                <span className={`rc-audit-kind rc-audit-${a.kind}`}>{a.kind === "approved" ? "Approved" : a.kind === "replan" ? "Replan approved" : "Disruption"}</span>
+                {a.text}
+              </li>
             ))}
           </ul>
         )}

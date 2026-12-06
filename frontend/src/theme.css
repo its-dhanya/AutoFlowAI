@@ -471,3 +471,25 @@ body { font-size: 14px; line-height: 1.5; }
 .nw-chip { font-size: 14px; border-radius: 8px; padding: 2px 8px; } .nw-chip b { font-weight: 700; }
 .nw-chip-need { background: #fee2e2; color: #991b1b; } .nw-chip-spare { background: #dcfce7; color: #166534; }
 .nw-arrow { color: var(--muted); }
+
+/* Price sensitivity */
+.ps { border: 1px dashed #cfc9ff; border-radius: 14px; padding: 16px; margin-top: 16px; background: #fbfaff; display: flex; flex-direction: column; gap: 8px; }
+.ps-head { display: flex; flex-direction: column; gap: 4px; }
+.ps-slider { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ps-slider input { flex: 1 1 200px; accent-color: var(--brand); }
+.ps-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+.ps-cards > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ps-cards span { font-size: 12px; color: var(--muted); } .ps-cards strong { font-size: 18px; } .ps-cards small { font-size: 12px; color: var(--muted); }
+.ps-note { font-size: 12px; margin: 0; }
+
+.rc-audit li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.rc-audit time { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); }
+.rc-audit-kind { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; background: #dcfce7; color: #15803d; }
+.rc-audit-disruption { background: #fee2e2; color: #b91c1c; } .rc-audit-replan { background: #e0e7ff; color: #3730a3; }
+
+.chat-action { margin: 8px 0 0 48px; padding: 16px; border-radius: 14px; border: 1px solid #e1ddff; background: #f8f7ff; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.chat-action svg { vertical-align: -3px; color: var(--brand); }
+.chat-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chat-done { color: #15803d; } .chat-done a { color: var(--brand); font-weight: 600; margin-left: 4px; }
+.ro-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.rc-why { font-size: 12px; font-weight: 600; color: var(--brand); text-decoration: none; margin-left: 4px; }

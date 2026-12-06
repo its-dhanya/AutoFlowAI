@@ -252,7 +252,8 @@ def what_if_transfer_delay(minutes, dealer=None, part=None):
     elif after["weighted_lateness"] < before["weighted_lateness"]:
         caveat = ("The replan is a fresh time-limited search and found a better arrangement than the approved plan, "
                   f"so lateness does not rise even though {len(delayed)} order(s) get their parts later.")
-    return {"scenario": f"{part} from {dealer} ({DEALERS[dealer]['name']}) arrives {minutes} min late",
+    return {"dealer": dealer, "part": part, "minutes": minutes,
+            "scenario": f"{part} from {dealer} ({DEALERS[dealer]['name']}) arrives {minutes} min late",
             "orders_whose_parts_arrive_later": delayed, "caveat": caveat,
             "before": pick(before), "after_replan": after, "orders_changed": len(changed),
             "changes": changed[:12], "new_sources": [_line(l) for r in new["sourcing"] for l in r.get("lines", [])],

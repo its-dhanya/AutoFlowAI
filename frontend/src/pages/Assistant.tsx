@@ -1,7 +1,8 @@
-import { Bot, ChevronDown, LoaderCircle, SendHorizontal, Wrench } from "lucide-react";
+import { Bot, CheckCircle2, ChevronDown, LoaderCircle, SendHorizontal, Wrench, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../services/api";
-import type { AssistantInfo, ChatTurn } from "../types/assistant";
+import type { AssistantInfo, AssistantToolCall, ChatTurn } from "../types/assistant";
 import { errorText } from "../utils/ops";
 
 const SUGGESTIONS = [
@@ -11,13 +12,56 @@ const SUGGESTIONS = [
   "Which technician can handle the first blocked order?",
 ];
 
+type WhatIf = { dealer: string; part: string; minutes: number; scenario: string };
+
+function whatIfOf(calls?: AssistantToolCall[]): WhatIf | null {
+  const c = calls?.find((x) => x.name === "what_if_transfer_delay");
+  const r = c?.result as Partial<WhatIf> | undefined;
+  return r && r.dealer && r.part && r.minutes ? (r as WhatIf) : null;
+}
+
+/** The assistant only simulates; applying a what-if is a separate, confirmed step that still ends in a manager's approval. */
+function ActionCard({ w }: { w: WhatIf }) {
+  const [step, setStep] = useState<"idle" | "confirm" | "busy" | "done" | "error">("idle");
+  const [msg, setMsg] = useState("");
+  const apply = async () => {
+    setStep("busy");
+    try {
+      const r = await api.createDisruption({ kind: "transfer_delay", dealer: w.dealer, part: w.part, minutes: w.minutes });
+      setMsg(`Replan proposed: ${r.changes.length} jobs move, late jobs ${r.proposal.kpis.late_orders}. Nothing is final until you approve it.`);
+      setStep("done");
+    } catch (error: unknown) {
+      setMsg(errorText(error, "The replan could not be created."));
+      setStep("error");
+    }
+  };
+  return (
+    <div className="chat-action">
+      <div><Zap size={15} aria-hidden="true" /> <strong>Make this real?</strong> <span className="rc-muted">{w.scenario}</span></div>
+      {step === "idle" && <button type="button" className="dashboard-button" onClick={() => setStep("confirm")}>Apply to today’s plan…</button>}
+      {step === "confirm" && (
+        <div className="chat-confirm">
+          <span>This releases the approved plan and proposes a replan. You will review it and approve it in the Recovery Center.</span>
+          <button type="button" className="rc-primary" onClick={() => void apply()}>Yes, create the replan</button>
+          <button type="button" className="dashboard-button" onClick={() => setStep("idle")}>Cancel</button>
+        </div>
+      )}
+      {step === "busy" && <span className="rc-muted"><LoaderCircle className="dashboard-spinner" size={14} /> Replanning…</span>}
+      {step === "done" && <span className="chat-done"><CheckCircle2 size={15} aria-hidden="true" /> {msg} <Link to="/recovery-center">Review in Recovery Center</Link></span>}
+      {step === "error" && <span className="rc-bad-text">{msg}</span>}
+    </div>
+  );
+}
+
 function Turn({ turn }: { turn: ChatTurn }) {
+  const whatIf = turn.role === "assistant" && !turn.error ? whatIfOf(turn.calls) : null;
   return (
     <div className={`chat-turn chat-${turn.role}${turn.error ? " chat-error" : ""}`}>
       <div className="chat-bubble">
         <p>{turn.content}</p>
         {turn.note && <p className="rc-muted chat-note">{turn.note}</p>}
       </div>
+      {whatIf && <ActionCard w={whatIf} />}
       {turn.calls && turn.calls.length > 0 && (
         <details className="chat-tools">
           <summary>
@@ -46,6 +90,8 @@ function Assistant() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const [params] = useSearchParams();
+  const asked = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,6 +122,16 @@ function Assistant() {
       setBusy(false);
     }
   };
+
+  // Arriving from a "Why?" link: ask that question straight away.
+  const preset = params.get("q");
+  useEffect(() => {
+    if (preset && !asked.current) {
+      asked.current = true;
+      void ask(preset);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preset]);
 
   return (
     <div className="rc-page chat-page">

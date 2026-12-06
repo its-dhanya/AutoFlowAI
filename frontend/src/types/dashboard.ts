@@ -73,6 +73,8 @@ export interface DashboardState {
   schedule_is_recovery: boolean;
   pre_recovery_schedule: Schedule;
   events: string[];
+  /** Timestamped activity (in memory on the backend). */
+  audit?: { at: string; kind: "approved" | "disruption" | "replan"; text: string }[];
   history: RecoveryHistoryEntry[];
   pending: boolean;
   dealers: Record<string, Dealer>;
