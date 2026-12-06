@@ -1,11 +1,15 @@
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { api } from "../../services/api";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
+import ConnectionBanner from "../ui/ConnectionBanner";
 
 const pageTitles: Record<string, string> = {
   "/": "Control Tower",
   "/repair-orders": "Repair Orders",
   "/parts-intelligence": "Parts Intelligence",
+  "/network": "Dealer Network",
   "/recovery-center": "Recovery Center",
   "/analytics": "Analytics",
   "/assistant": "AI Assistant",
@@ -18,7 +22,16 @@ const flow = [
   { path: "/analytics", label: "Review impact", next: "" },
 ];
 
+let warmed = false;
+
 function AppLayout() {
+  // Start the first recovery plan as soon as the app opens: by the time you reach the Recovery Center it is cached.
+  useEffect(() => {
+    if (warmed) return;
+    warmed = true;
+    api.planRecovery().catch(() => { warmed = false; });
+  }, []);
+
   const { pathname } = useLocation();
   const step = flow.findIndex((f) => f.path === pathname);
 
@@ -27,6 +40,7 @@ function AppLayout() {
       <Sidebar />
       <div className="workspace">
         <Header title={pageTitles[pathname] ?? "Control Tower"} next={step >= 0 && step < flow.length - 1 ? { label: flow[step].next, to: flow[step + 1].path } : undefined} />
+        <ConnectionBanner />
         <main className="workspace-content">
           <Outlet />
         </main>

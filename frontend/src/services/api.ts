@@ -19,6 +19,7 @@ import type {
   RepairOrdersQuery,
   RepairOrdersResponse,
 } from "../types/repairOrders";
+import type { NetworkResponse } from "../types/network";
 import type {
   DisruptionResponse,
   RecoveryPlanResponse,
@@ -31,6 +32,14 @@ import type {
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 
+const RETRYABLE = new Set([502, 503, 504]);
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Tell the connection banner whether the server is being retried. */
+function announce(retrying: boolean) {
+  window.dispatchEvent(new CustomEvent("api-retry", { detail: retrying }));
+}
+
 async function request<T>(
   path: string,
   init: RequestInit = {},
@@ -40,18 +49,41 @@ async function request<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers,
-  });
-
-  if (!response.ok) {
+  // Reads are safe to repeat: ride out a server that is starting up or a database that is briefly busy.
+  const canRetry = (init.method ?? "GET") === "GET";
+  const attempts = canRetry ? 4 : 1;
+  let lastError: Error = new Error("API request failed");
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response: Response;
+    try {
+      response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+    } catch (error) {
+      if (init.signal?.aborted) throw error;
+      lastError = new Error("The server is not reachable.");
+      if (attempt < attempts) {
+        announce(true);
+        await delay(600 * attempt);
+        continue;
+      }
+      throw lastError;
+    }
+    if (response.ok) {
+      if (attempt > 1) announce(false);
+      return (await response.json()) as T;
+    }
     const details = await response.text();
     const message = `API request failed (${response.status} ${response.statusText})`;
-    throw new Error(details ? `${message}: ${details}` : message);
+    lastError = new Error(details ? `${message}: ${details}` : message);
+    if (RETRYABLE.has(response.status) && attempt < attempts) {
+      announce(true);
+      await delay(600 * attempt);
+      continue;
+    }
+    if (attempt > 1) announce(false);
+    throw lastError;
   }
-
-  return (await response.json()) as T;
+  announce(false);
+  throw lastError;
 }
 
 function post<T>(path: string, body?: unknown): Promise<T> {
@@ -66,6 +98,8 @@ function post<T>(path: string, body?: unknown): Promise<T> {
  * is called.
  */
 export const api = {
+  getNetwork: (signal?: AbortSignal) => request<NetworkResponse>("/api/network", { signal }),
+
   getDashboardState: (signal?: AbortSignal) =>
     request<DashboardState>("/api/state", { signal, cache: "no-store" }),
 

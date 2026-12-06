@@ -1,6 +1,7 @@
 import {
   BarChart3,
   Boxes,
+  Share2,
   ClipboardList,
   LayoutDashboard,
   MessageSquareText,
@@ -24,6 +25,7 @@ const groups = [
     items: [
       { label: "Repair Orders", hint: "", path: "/repair-orders", icon: ClipboardList },
       { label: "Parts Intelligence", hint: "", path: "/parts-intelligence", icon: Boxes },
+      { label: "Dealer Network", hint: "", path: "/network", icon: Share2 },
     ],
   },
   {

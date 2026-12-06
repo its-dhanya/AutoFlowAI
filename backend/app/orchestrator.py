@@ -627,3 +627,78 @@ def approve_pending():
     s["history"][-1]["trigger"] = "disruption replan"
     s["pending"] = None
     return s["approved"]
+
+
+# ---- Network view: every dealer's shortages against every other dealer's spare stock -------------------------
+_NETWORK = {}
+NETWORK_TTL = 60.0
+
+
+def network_overview():
+    """Read-only picture of the whole network for the planned day: what each dealer is short of when it can use
+    only its own stock, who holds spare stock (above that dealer's own orders), and where dealers compete for the
+    same donor stock. No solver, no change to the state recovery is planning, so it is quick and safe to call."""
+    a = sources.ACTIVE
+    key = (a["source"], a["day"])
+    hit = _NETWORK.get(key)
+    if hit and time.time() - hit[0] < NETWORK_TTL:
+        return hit[1]
+    dealers = [d for d in DEALERS if d.startswith("D")]
+    states, date = {}, None
+    csv = None
+    for d in dealers:
+        try:
+            if a["source"] == "db":
+                ds = sources.rows_from_db(d, a["day"])
+            else:
+                csv = csv or sources.rows_from_csv()
+                ds = csv
+            st, date = sources.state(ds, d, a["day"])
+        except Exception as exc:
+            log.warning("Network view: %s unavailable: %s", d, exc)
+            continue
+        states[d] = st
+    inv = next(iter(states.values()))["inv"] if states else {}
+    demand = {d: {} for d in states}
+    for d, st in states.items():
+        for ro in st["ros"]:
+            for line in ro["parts"]:
+                demand[d][line["part"]] = demand[d].get(line["part"], 0) + line["qty"]
+
+    out_dealers, short = [], {}
+    for d, st in states.items():
+        left, blocked, parts = {}, set(), {}
+        for ro in sorted(st["ros"], key=shortage.priority_key):
+            for line in ro["parts"]:
+                p = line["part"]
+                left.setdefault(p, avail(inv, d, p))
+                miss = max(0, line["qty"] - left[p])
+                left[p] -= min(left[p], line["qty"])
+                if miss:
+                    blocked.add(ro["id"])
+                    parts[p] = parts.get(p, 0) + miss
+        for p, q in parts.items():
+            short.setdefault(p, []).append({"dealer": d, "short": q})
+        out_dealers.append({"id": d, "name": DEALERS[d]["name"], "orders": len(st["ros"]), "blocked": len(blocked),
+                            "short_parts": len(parts)})
+
+    rows = []
+    for p, recipients in short.items():
+        donors = []
+        for d in DEALERS:
+            spare = avail(inv, d, p) - demand.get(d, {}).get(p, 0)
+            if spare > 0 and d not in {r["dealer"] for r in recipients}:
+                donors.append({"dealer": d, "name": DEALERS[d]["name"], "spare": spare})
+        need = sum(r["short"] for r in recipients)
+        have = sum(x["spare"] for x in donors)
+        status = "no_supply" if have == 0 else ("covered" if have >= need else "contested" if len(recipients) > 1 else "partial")
+        rows.append({"part": p, "name": PARTS.get(p, {}).get("name", p), "need": need, "spare": have,
+                     "recipients": sorted(recipients, key=lambda r: -r["short"]),
+                     "donors": sorted(donors, key=lambda x: -x["spare"]), "status": status})
+    rank = {"no_supply": 0, "contested": 1, "partial": 2, "covered": 3}
+    rows.sort(key=lambda r: (rank[r["status"]], -r["need"]))
+    totals = {"blocked": sum(d["blocked"] for d in out_dealers), "parts": len(rows),
+              **{s: sum(1 for r in rows if r["status"] == s) for s in rank}}
+    out = {"day": a["day"], "date": a.get("date") or date, "dealers": out_dealers, "parts": rows, "totals": totals}
+    _NETWORK[key] = (time.time(), out)
+    return out

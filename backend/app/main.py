@@ -254,6 +254,11 @@ def scenario_run(sid: str):
         raise HTTPException(409, str(e))
 
 
+@app.get("/api/network")
+def network():
+    return O.network_overview()
+
+
 @app.post("/api/reset")
 def reset(body: Optional[Reset] = None):
     try:
