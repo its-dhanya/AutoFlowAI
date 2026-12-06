@@ -5,14 +5,17 @@ import {
   RefreshCw,
   Search,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "../services/api";
 import type {
   InventoryApiItem,
   PartSearchResponse,
 } from "../types/inventory";
+import { useSearchParams } from "react-router-dom";
 import PartsExplorer from "../components/parts/PartsExplorer";
+import type { Demand } from "../components/parts/PartsExplorer";
+import { useOperationsState } from "../hooks/useOperationsState";
 
 const DEALER_IDS = ["D1", "D2", "D3", "D4", "D5"] as const;
 
@@ -41,6 +44,29 @@ function getErrorMessage(error: unknown, fallback: string) {
 }
 
 function PartsIntelligence() {
+  const [params] = useSearchParams();
+  const initialPart = params.get("part");
+  const { state: opsState } = useOperationsState(30000);
+  const ops = opsState.data;
+  const demand = useMemo(() => {
+    const out: Record<string, Demand> = {};
+    for (const ro of ops?.ros ?? []) {
+      for (const p of ro.parts) {
+        const d = (out[p.part] ??= { jobs: 0, urgent: 0, ros: [] });
+        d.jobs += 1;
+        if (ro.urgency === 3) d.urgent += 1;
+        d.ros.push({ id: ro.id, job: ro.job, urgency: ro.urgency });
+      }
+    }
+    return out;
+  }, [ops]);
+  const alternates = useMemo(() => {
+    const out: Record<string, string[]> = {};
+    for (const [need, cand, ok] of ops?.interchange ?? []) {
+      if (ok && need !== cand) (out[need] ??= []).push(cand);
+    }
+    return out;
+  }, [ops]);
   const [inventoryVersion, setInventoryVersion] = useState(0);
   const [inventoryState, setInventoryState] = useState<InventoryState>({
     status: "loading",
@@ -152,7 +178,7 @@ function PartsIntelligence() {
         </div>
       </div>
 
-      <PartsExplorer state={inventoryState} onRetry={retryInventory} onFindSources={findSources} />
+      <PartsExplorer demand={demand} alternates={alternates} initialPart={initialPart} state={inventoryState} onRetry={retryInventory} onFindSources={findSources} />
 
       <section className="parts-section" aria-labelledby="part-search-title">
         <div className="parts-section-heading">

@@ -1,5 +1,6 @@
-import { Search, Truck } from "lucide-react";
+import { LayoutGrid, List, Search, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import type { InventoryApiItem } from "../../types/inventory";
 import { LoadingBars } from "../ui/Loading";
 
@@ -35,16 +36,24 @@ function group(items: InventoryApiItem[]): Part[] {
 const category = (p: Part) => p.name.split(" - ")[0];
 const tone = (it?: InventoryApiItem) => (!it ? "none" : it.available === 0 ? "out" : it.available <= it.reorder_point ? "low" : "ok");
 
+export type Demand = { jobs: number; urgent: number; ros: { id: string; job: string; urgency: number }[] };
+
 type Props = {
+  /** Open repair orders that need each part (from today's floor). */
+  demand?: Record<string, Demand>;
+  /** Approved interchange: part id -> alternates that can replace it. */
+  alternates?: Record<string, string[]>;
+  initialPart?: string | null;
   state: { status: "loading" } | { status: "error"; message: string } | { status: "success"; items: InventoryApiItem[] };
   onRetry: () => void;
   onFindSources: (partId: string) => void;
 };
 
-function PartsExplorer({ state, onRetry, onFindSources }: Props) {
+function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates = {}, initialPart = null }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
-  const [q, setQ] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [q, setQ] = useState(initialPart ?? "");
+  const [selectedId, setSelectedId] = useState<string | null>(initialPart);
+  const [view, setView] = useState<"list" | "map">("list");
   const [shown, setShown] = useState(PAGE);
   const [cat, setCat] = useState("all");
 
@@ -91,6 +100,11 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
         </label>
       </div>
 
+      <div className="px-viewbar">
+        <button type="button" className={`px-view${view === "list" ? " px-view-on" : ""}`} onClick={() => setView("list")}><List size={14} aria-hidden="true" /> List</button>
+        <button type="button" className={`px-view${view === "map" ? " px-view-on" : ""}`} onClick={() => setView("map")}><LayoutGrid size={14} aria-hidden="true" /> Network heatmap</button>
+      </div>
+
       <div className="px-pills" role="tablist" aria-label="Stock level">
         {([["all", "All parts"], ["low", "Running low"], ["out", "Out across the network"]] as const).map(([k, label]) => (
           <button key={k} type="button" role="tab" aria-selected={filter === k} className={`px-pill px-pill-${k}${filter === k ? " px-pill-on" : ""}`} onClick={() => pick(k)}>
@@ -113,13 +127,36 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
       </p>
 
       <div className="px-body">
+        {view === "map" ? (
+          <div className="px-map-wrap">
+            <div className="px-map" role="table" aria-label="Stock by dealer">
+              <div className="px-map-row px-map-head" role="row">
+                <span role="columnheader">Part</span>
+                {DEALERS.map((d) => <span key={d} role="columnheader">{d}</span>)}
+              </div>
+              {list.slice(0, shown).map((p) => (
+                <button key={p.id} type="button" role="row" className={`px-map-row${selected?.id === p.id ? " px-map-on" : ""}`} onClick={() => setSelectedId(p.id)}>
+                  <span className="px-map-name"><strong>{p.name}</strong><small>{p.id}{demand[p.id] ? ` · ${demand[p.id].jobs} job${demand[p.id].jobs === 1 ? "" : "s"} need it` : ""}</small></span>
+                  {DEALERS.map((d) => (
+                    <i key={d} role="cell" className={`px-cell px-cell-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "no record"}`}>{p.by[d]?.available ?? "–"}</i>
+                  ))}
+                </button>
+              ))}
+              {list.length > shown && (
+                <button type="button" className="px-more" onClick={() => setShown((n) => n + PAGE)}>Show more ({list.length - shown} left)</button>
+              )}
+              {list.length === 0 && <div className="px-empty"><strong>No parts match</strong><span>Try a different search or filter.</span></div>}
+            </div>
+            <p className="rc-muted px-legend">Dark red = out, amber = at or below the reorder point, green = healthy, grey = not stocked.</p>
+          </div>
+        ) : (
         <div className="px-list" role="listbox" aria-label="Parts">
           {list.length === 0 && <div className="px-empty"><strong>No parts match</strong><span>Try a different search or filter.</span></div>}
           {list.slice(0, shown).map((p) => (
             <button key={p.id} type="button" role="option" aria-selected={selected?.id === p.id} className={`px-row${selected?.id === p.id ? " px-row-on" : ""}`} onClick={() => setSelectedId(p.id)}>
               <span className="px-row-main">
                 <strong>{p.name}</strong>
-                <small>{p.id}</small>
+                <small>{p.id}{demand[p.id] && <em className="px-need"> · {demand[p.id].jobs} job{demand[p.id].jobs === 1 ? "" : "s"} need it</em>}</small>
               </span>
               <span className="px-dots" aria-label="Stock by dealer">
                 {DEALERS.map((d) => (
@@ -133,6 +170,7 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
             <button type="button" className="px-more" onClick={() => setShown((n) => n + PAGE)}>Show more ({list.length - shown} left)</button>
           )}
         </div>
+        )}
 
         {selected && (
           <aside className="px-detail" aria-label={`Part details for ${selected.id}`}>
@@ -156,6 +194,38 @@ function PartsExplorer({ state, onRetry, onFindSources }: Props) {
             <p className="rc-muted px-fine">
               Available = on hand − reserved − damaged. Reorder point per dealer: {DEALERS.map((d) => selected.by[d]?.reorder_point ?? "–").join(" · ")}.
             </p>
+            {demand[selected.id] && (
+              <div className="px-extra">
+                <span className="repair-order-detail-label">JOBS THAT NEED IT ({demand[selected.id].jobs})</span>
+                <ul>
+                  {demand[selected.id].ros.slice(0, 5).map((r) => (
+                    <li key={r.id}>
+                      <Link to={`/repair-orders?q=${encodeURIComponent(r.id)}`}>{r.id}</Link>
+                      <span>{r.job}</span>
+                      <b className={`px-u px-u-${r.urgency}`}>U{r.urgency}</b>
+                    </li>
+                  ))}
+                </ul>
+                {demand[selected.id].ros.length > 5 && <small className="rc-muted">and {demand[selected.id].ros.length - 5} more</small>}
+              </div>
+            )}
+            {(alternates[selected.id] ?? []).length > 0 && (
+              <div className="px-extra">
+                <span className="repair-order-detail-label">APPROVED ALTERNATES</span>
+                <ul>
+                  {(alternates[selected.id] ?? []).map((id) => {
+                    const alt = parts.find((x) => x.id === id);
+                    return (
+                      <li key={id}>
+                        <button type="button" className="px-link" onClick={() => { setSelectedId(id); setQ(id); setShown(PAGE); }}>{id}</button>
+                        <span>{alt ? alt.name : "not stocked in the network"}</span>
+                        <b className={`px-u px-t-${alt?.state ?? "out"}`}>{alt ? `${alt.total} avail.` : "0"}</b>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
             <button className="rc-primary" type="button" onClick={() => onFindSources(selected.id)}>
               <Truck size={15} aria-hidden="true" /> Find sources &amp; offers
             </button>
