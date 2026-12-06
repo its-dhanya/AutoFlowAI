@@ -13,6 +13,7 @@ import {
 import { useMemo, useState } from "react";
 import BeforeAfter from "../components/recovery/BeforeAfter";
 import RecoveryHistory from "../components/recovery/RecoveryHistory";
+import PartsNetwork from "../components/recovery/PartsNetwork";
 import WhyChoice from "../components/recovery/WhyChoice";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
 import { useOperationsState } from "../hooks/useOperationsState";
@@ -529,6 +530,7 @@ function RecoveryCenter() {
                 <p className="rc-muted">No parts are short: every job can use local stock.</p>
               ) : (
                 <>
+                  <PartsNetwork results={current.sourcing} home={s.home} />
                   <WhyChoice results={current.sourcing} />
                   <details className="ct-fold">
                     <summary>See the sourcing as a table</summary>
