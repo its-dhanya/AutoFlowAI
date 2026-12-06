@@ -320,3 +320,28 @@ body { font-size: 14px; line-height: 1.5; }
   .px-dots { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
   .px-row-main strong { white-space: normal; }
 }
+
+/* Why this source */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-bottom: 16px; }
+.why-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.why-card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.why-card header strong { font-size: 16px; }
+.why-for { font-size: 12px; color: var(--muted); }
+.why-sources, .why-reasons, .why-rejected { list-style: none; margin: 0; padding: 0; }
+.why-sources li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 14px; }
+.why-sources li > svg { color: #15803d; margin-top: 3px; }
+.why-sources b { font-weight: 600; }
+.why-sources em { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
+.why-alt { margin-left: 6px; font-style: normal; font-size: 12px; background: #eef; color: var(--brand); border-radius: 6px; padding: 1px 6px; }
+.why-when { font-size: 12px; color: var(--ink); white-space: nowrap; }
+.why-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
+.why-reasons li { font-size: 14px; line-height: 1.5; padding-left: 14px; position: relative; color: var(--ink); }
+.why-reasons li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+.why-toggle, .why-more { align-self: flex-start; background: none; border: 0; color: var(--brand); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; }
+.why-more { margin: 0 0 16px; font-size: 14px; }
+.why-rejected li { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.why-blocked { border: 1px dashed #f0b4b4; background: #fff7f7; border-radius: 12px; padding: 16px; font-size: 14px; margin-bottom: 16px; }
+.why-blocked ul { margin: 8px 0 0; padding-left: 18px; }
+
+.rc-whatif { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; margin-bottom: 16px; border-radius: 14px; background: linear-gradient(135deg, #f4f2ff, #fafaff); border: 1px solid #e1ddff; }
+.rc-whatif > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 240px; }

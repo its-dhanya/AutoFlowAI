@@ -13,6 +13,7 @@ import {
 import { useMemo, useState } from "react";
 import BeforeAfter from "../components/recovery/BeforeAfter";
 import RecoveryHistory from "../components/recovery/RecoveryHistory";
+import WhyChoice from "../components/recovery/WhyChoice";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
 import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
@@ -225,6 +226,15 @@ function RecoveryCenter() {
             : { kind, dealer: dealer || null, part: part || null, minutes },
         ),
       );
+    });
+  const quickDelay = () =>
+    run("disrupt", async () => {
+      const [dealer, part] = (approvedLines[0] || "|").split("|");
+      setKind("transfer_delay");
+      setMinutes(120);
+      setLine(approvedLines[0] ?? "");
+      setBefore(approved);
+      setDisruption(await api.createDisruption({ kind: "transfer_delay", dealer: dealer || null, part: part || null, minutes: 120 }));
     });
   const approveReplan = () =>
     run("approve-replan", async () => {
@@ -515,7 +525,17 @@ function RecoveryCenter() {
             <div className="rc-detail">
               <h3>{POLICY_LABEL[selected]}: where the parts come from</h3>
               <DecisionNote plan={current} />
-              <SourcingTable results={current.sourcing} />
+              {current.sourcing.length === 0 ? (
+                <p className="rc-muted">No parts are short: every job can use local stock.</p>
+              ) : (
+                <>
+                  <WhyChoice results={current.sourcing} />
+                  <details className="ct-fold">
+                    <summary>See the sourcing as a table</summary>
+                    <SourcingTable results={current.sourcing} />
+                  </details>
+                </>
+              )}
               {current.explanations.length > 0 && (
                 <ul className="dashboard-notes">
                   {current.explanations.map((e, i) => <li key={`${i}-${e}`}>{e}</li>)}
@@ -596,6 +616,20 @@ function RecoveryCenter() {
             </div>
             <Route size={18} aria-hidden="true" />
           </div>
+          {!disruption && approvedLines.length > 0 && (
+            <div className="rc-whatif">
+              <div>
+                <strong>Try it: what if a transfer runs 2 hours late?</strong>
+                <span className="rc-muted">
+                  AutoFlow re-sources, replans and shows exactly which jobs move.
+                </span>
+              </div>
+              <button className="rc-primary" type="button" onClick={quickDelay} disabled={busy !== null}>
+                {busy === "disrupt" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <Zap size={15} />}
+                {busy === "disrupt" ? "Replanning…" : "Delay a transfer by 2 h"}
+              </button>
+            </div>
+          )}
           <div className="rc-form">
             <label>
               What happened
