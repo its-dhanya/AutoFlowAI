@@ -405,3 +405,25 @@ body { font-size: 14px; line-height: 1.5; }
 .px-viewbar { display: inline-flex; gap: 0; margin: 0; padding: 4px; border-radius: 999px; background: #eef0f6; align-self: center; }
 .px-view { border: 0; background: transparent; padding: 8px 16px; font-weight: 600; }
 .px-view-on { background: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(91, 76, 230, .3); }
+
+/* Heatmap */
+.hm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.hm-card { border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px; display: flex; flex-direction: column; gap: 4px; background: #fff; }
+.hm-card small { font-size: 12px; color: var(--muted); }
+.hm-stack { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #eef0f6; }
+.hm-stack i { display: block; height: 100%; }
+.hm-s-out { background: #ef4444; } .hm-s-low { background: #f59e0b; } .hm-s-ok { background: #22c55e; }
+.hm-t-out { color: #b91c1c; } .hm-t-low { color: #b45309; }
+.hm { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.hm-row { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 36px) 64px; gap: 4px; align-items: center; padding: 2px 8px; background: none; border: 0; text-align: left; font: inherit; cursor: pointer; }
+.hm-row:hover, .hm-on { background: #f4f2ff; }
+.hm-head { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px; cursor: default; background: #fafbff; position: sticky; top: 0; }
+.hm-head span:not(:first-child) { text-align: center; }
+.hm-cat { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); padding: 8px; background: #f8f8fd; border-top: 1px solid var(--line); }
+.hm-cat span { color: var(--muted); font-weight: 400; }
+.hm-name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.hm-cell { font-style: normal; font-size: 12px; font-weight: 700; text-align: center; line-height: 24px; height: 24px; border-radius: 6px; }
+.hm-ok { background: #bbf7d0; color: #14532d; } .hm-low { background: #fde68a; color: #78350f; }
+.hm-out { background: #f87171; color: #fff; } .hm-none { background: #f1f5f9; color: #94a3b8; }
+.hm-lend { font-size: 12px; font-weight: 600; color: var(--brand); text-align: right; }
+.hm-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 12px; vertical-align: -2px; }

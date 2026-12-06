@@ -54,6 +54,7 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
   const [q, setQ] = useState(initialPart ?? "");
   const [selectedId, setSelectedId] = useState<string | null>(initialPart);
   const [view, setView] = useState<"list" | "map">("list");
+  const [mapShown, setMapShown] = useState(6);
   const [shown, setShown] = useState(PAGE);
   const [cat, setCat] = useState("all");
 
@@ -73,6 +74,34 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
       (p) => (filter === "all" || p.state === filter) && (cat === "all" || category(p) === cat) && (!needle || p.id.toLowerCase().includes(needle) || p.name.toLowerCase().includes(needle)),
     );
   }, [parts, filter, q, cat]);
+  const dealerStats = useMemo(() => {
+    const out: Record<string, { out: number; low: number; ok: number }> = {};
+    for (const d of DEALERS) out[d] = { out: 0, low: 0, ok: 0 };
+    for (const p of parts) for (const d of DEALERS) {
+      const t = tone(p.by[d]);
+      if (t !== "none") out[d][t] += 1;
+    }
+    return out;
+  }, [parts]);
+  /** The dealer with the most spare stock (above its reorder point), when some dealer is short. */
+  const lender = (p: Part) => {
+    if (!DEALERS.some((d) => tone(p.by[d]) === "out" || tone(p.by[d]) === "low")) return null;
+    let best: { d: string; n: number } | null = null;
+    for (const d of DEALERS) {
+      const it = p.by[d];
+      const spare = it ? it.available - it.reorder_point : 0;
+      if (spare > 0 && (!best || spare > best.n)) best = { d, n: spare };
+    }
+    return best;
+  };
+  const mapGroups = useMemo(() => {
+    const sev = (p: Part) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2);
+    const m = new Map<string, Part[]>();
+    for (const p of [...list].sort((a, b) => sev(a) - sev(b) || a.name.localeCompare(b.name))) {
+      (m.get(category(p)) ?? m.set(category(p), []).get(category(p))!).push(p);
+    }
+    return [...m.entries()].sort((x, y) => Math.min(...x[1].map((p) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2))) - Math.min(...y[1].map((p) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2))) || x[0].localeCompare(y[0]));
+  }, [list]);
   const selected = parts.find((p) => p.id === selectedId) ?? list[0] ?? null;
 
   if (state.status === "loading") return <LoadingBars label="Loading stock across dealers…" rows={6} />;
@@ -128,25 +157,55 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
       <div className="px-body">
         {view === "map" ? (
           <div className="px-map-wrap">
-            <div className="px-map" role="table" aria-label="Stock by dealer">
-              <div className="px-map-row px-map-head" role="row">
+            <div className="hm-cards">
+              {DEALERS.map((d) => {
+                const st = dealerStats[d];
+                const n = Math.max(1, st.out + st.low + st.ok);
+                return (
+                  <div key={d} className="hm-card">
+                    <strong>{d}</strong>
+                    <span className="hm-stack" aria-hidden="true">
+                      <i className="hm-s-out" style={{ width: `${(st.out / n) * 100}%` }} />
+                      <i className="hm-s-low" style={{ width: `${(st.low / n) * 100}%` }} />
+                      <i className="hm-s-ok" style={{ width: `${(st.ok / n) * 100}%` }} />
+                    </span>
+                    <small><b className="hm-t-out">{st.out}</b> out · <b className="hm-t-low">{st.low}</b> low · {st.ok} ok</small>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="hm" role="table" aria-label="Stock by dealer">
+              <div className="hm-row hm-head" role="row">
                 <span role="columnheader">Part</span>
                 {DEALERS.map((d) => <span key={d} role="columnheader">{d}</span>)}
+                <span role="columnheader">Can lend</span>
               </div>
-              {list.slice(0, shown).map((p) => (
-                <button key={p.id} type="button" role="row" className={`px-map-row${selected?.id === p.id ? " px-map-on" : ""}`} onClick={() => setSelectedId(p.id)}>
-                  <span className="px-map-name"><strong>{p.name}</strong><small>{p.id}{demand[p.id] ? ` · ${demand[p.id].jobs} job${demand[p.id].jobs === 1 ? "" : "s"} need it` : ""}</small></span>
-                  {DEALERS.map((d) => (
-                    <i key={d} role="cell" className={`px-cell px-cell-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "no record"}`}>{p.by[d]?.available ?? "–"}</i>
-                  ))}
-                </button>
+              {mapGroups.slice(0, mapShown).map(([c, ps]) => (
+                <div key={c} className="hm-group">
+                  <div className="hm-cat">{c} <span>{ps.length}</span></div>
+                  {ps.map((p) => {
+                    const lend = lender(p);
+                    return (
+                      <button key={p.id} type="button" role="row" className={`hm-row${selected?.id === p.id ? " hm-on" : ""}`} onClick={() => setSelectedId(p.id)}>
+                        <span className="hm-name" title={p.name}>{p.name.includes(" - ") ? p.name.split(" - ").slice(1).join(" - ") : p.name}</span>
+                        {DEALERS.map((d) => (
+                          <i key={d} role="cell" className={`hm-cell hm-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "not stocked"}`}>{p.by[d]?.available ?? ""}</i>
+                        ))}
+                        <span className="hm-lend">{lend ? `${lend.d} · ${lend.n}` : p.state === "ok" ? "" : "—"}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               ))}
-              {list.length > shown && (
-                <button type="button" className="px-more" onClick={() => setShown((n) => n + PAGE)}>Show more ({list.length - shown} left)</button>
+              {mapGroups.length > mapShown && (
+                <button type="button" className="px-more" onClick={() => setMapShown((n) => n + 6)}>Show more categories ({mapGroups.length - mapShown} left)</button>
               )}
               {list.length === 0 && <div className="px-empty"><strong>No parts match</strong><span>Try a different search or filter.</span></div>}
             </div>
-            <p className="rc-muted px-legend">Dark red = out, amber = at or below the reorder point, green = healthy, grey = not stocked.</p>
+            <p className="rc-muted px-legend">
+              <i className="hm-key hm-out" /> out <i className="hm-key hm-low" /> at or below reorder point <i className="hm-key hm-ok" /> healthy <i className="hm-key hm-none" /> not stocked.
+              &ldquo;Can lend&rdquo; names the dealer with the most spare stock when another dealer is short.
+            </p>
           </div>
         ) : (
         <div className="px-list" role="listbox" aria-label="Parts">
