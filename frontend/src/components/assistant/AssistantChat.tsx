@@ -1,9 +1,9 @@
 import { Bot, CheckCircle2, ChevronDown, LoaderCircle, SendHorizontal, Wrench, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { api } from "../services/api";
-import type { AssistantInfo, AssistantToolCall, ChatTurn } from "../types/assistant";
-import { errorText } from "../utils/ops";
+import { Link } from "react-router-dom";
+import { api } from "../../services/api";
+import type { AssistantInfo, AssistantToolCall, ChatTurn } from "../../types/assistant";
+import { errorText } from "../../utils/ops";
 
 const SUGGESTIONS = [
   "Which repair orders are currently blocked?",
@@ -84,14 +84,12 @@ function Turn({ turn }: { turn: ChatTurn }) {
   );
 }
 
-function Assistant() {
+export default function AssistantChat({ pending, onConsumed }: { pending: string | null; onConsumed: () => void }) {
   const [info, setInfo] = useState<AssistantInfo | null>(null);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  const [params] = useSearchParams();
-  const asked = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -112,10 +110,7 @@ function Assistant() {
     setBusy(true);
     try {
       const r = await api.askAssistant(q, history);
-      setTurns((t) => [
-        ...t,
-        { role: "assistant", content: r.answer, calls: r.tool_calls, mode: r.mode, note: r.note },
-      ]);
+      setTurns((t) => [...t, { role: "assistant", content: r.answer, calls: r.tool_calls, mode: r.mode, note: r.note }]);
     } catch (error: unknown) {
       setTurns((t) => [...t, { role: "assistant", content: errorText(error, "The assistant could not answer."), error: true }]);
     } finally {
@@ -123,77 +118,43 @@ function Assistant() {
     }
   };
 
-  // Arriving from a "Why?" link: ask that question straight away.
-  const preset = params.get("q");
   useEffect(() => {
-    if (preset && !asked.current) {
-      asked.current = true;
-      void ask(preset);
+    if (pending) {
+      onConsumed();
+      void ask(pending);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [preset]);
+  }, [pending]);
 
   return (
-    <div className="rc-page chat-page">
-      <div className="rc-topbar">
-        <div className="rc-source">
-          <Bot size={15} aria-hidden="true" />
-          <span>
-            {info?.mode === "llm" ? `Language model · ${info.model}` : info ? "Offline mode (no API key): fixed patterns" : "Assistant"}
-          </span>
-          <span className="rc-dot" />
-          <span>Answers come from backend tools, not from memory</span>
-        </div>
+    <div className="dock-chat">
+      <div className="dock-mode">
+        <Bot size={14} aria-hidden="true" />
+        {info?.mode === "llm" ? `Language model · ${info.model}` : info ? "Offline mode: fixed patterns" : "Assistant"}
+        <span className="rc-dot" /> answers come from backend tools
       </div>
-
-      <section className="dashboard-panel chat-panel" aria-label="Conversation">
+      <div className="dock-scroll">
         {turns.length === 0 && (
           <div className="chat-empty">
             <h2>Ask about today’s floor</h2>
-            <p className="rc-muted">
-              Blocked orders, why a source was chosen, what a transfer delay would do, who can do a job. Each answer
-              lists the backend tools it called.
-            </p>
+            <p className="rc-muted">Blocked orders, why a source was chosen, what a transfer delay would do, who can do a job.</p>
             <div className="chat-suggestions">
-              {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" className="dashboard-button" onClick={() => void ask(s)} disabled={busy}>
-                  {s}
-                </button>
+              {SUGGESTIONS.map((q) => (
+                <button key={q} type="button" className="dashboard-button" onClick={() => void ask(q)} disabled={busy}>{q}</button>
               ))}
             </div>
           </div>
         )}
-        {turns.map((t, i) => (
-          <Turn key={`${i}-${t.role}`} turn={t} />
-        ))}
-        {busy && (
-          <p className="rc-muted">
-            <LoaderCircle className="dashboard-spinner" size={14} /> Checking the planner…
-          </p>
-        )}
+        {turns.map((t, i) => <Turn key={`${i}-${t.role}`} turn={t} />)}
+        {busy && <p className="rc-muted"><LoaderCircle className="dashboard-spinner" size={14} /> Checking the planner…</p>}
         <div ref={end} />
-      </section>
-
-      <form
-        className="chat-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void ask(text);
-        }}
-      >
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Ask, e.g. Why was D2 selected for RO-U009879?"
-          aria-label="Question"
-          disabled={busy}
-        />
-        <button className="dashboard-button" type="submit" disabled={busy || !text.trim()}>
-          <SendHorizontal size={15} aria-hidden="true" /> Send
+      </div>
+      <form className="chat-form" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask, e.g. Why was D2 selected?" aria-label="Question" disabled={busy} />
+        <button className="dashboard-button" type="submit" disabled={busy || !text.trim()} aria-label="Send">
+          <SendHorizontal size={15} aria-hidden="true" />
         </button>
       </form>
     </div>
   );
 }
-
-export default Assistant;

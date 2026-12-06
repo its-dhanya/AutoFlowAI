@@ -11,12 +11,12 @@ import {
   Zap,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import BeforeAfter from "../components/recovery/BeforeAfter";
 import RecoveryHistory from "../components/recovery/RecoveryHistory";
 import PriceSensitivity from "../components/recovery/PriceSensitivity";
 import PartsNetwork from "../components/recovery/PartsNetwork";
 import WhyChoice from "../components/recovery/WhyChoice";
+import { askAssistant } from "../components/assistant/ask";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
 import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
@@ -28,6 +28,7 @@ import type {
   RecoveryPolicy,
   RecoveryPolicyPlan,
   SourcingResult,
+  SourcingTuple,
 } from "../types/recovery";
 import type { KpiSnapshot } from "../types/scheduling";
 import {
@@ -604,7 +605,7 @@ function RecoveryCenter() {
                     {e.label ?? (s.shortages.blocked.includes(id) ? "Waiting on parts" : "Not scheduled")}
                   </span>{" "}
                   {id} · {byId.get(id)?.job}{" "}
-                  <Link className="rc-why" to={`/assistant?q=${encodeURIComponent(`Why is ${id} not on today's schedule?`)}`}>Why?</Link>
+                  <button type="button" className="rc-why" onClick={() => askAssistant(`Why is ${id} not on today's schedule?`)}>Why?</button>
                 </li>
               ))}
             </ul>
@@ -705,8 +706,24 @@ function RecoveryCenter() {
                 <Kpi label="Late jobs" value={`${approved.kpis.late_orders} → ${disruption.proposal.kpis.late_orders}`} />
                 <Kpi label="Weighted lateness" value={`${count(approved.kpis.weighted_lateness)} → ${count(disruption.proposal.kpis.weighted_lateness)}`} />
                 <Kpi label="Scheduled" value={`${approved.kpis.scheduled} → ${disruption.proposal.kpis.scheduled}`} />
-                <Kpi label="Jobs moved" value={count(disruption.changes.length)} />
+                <Kpi label="Jobs moved" value={`${count(disruption.changes.filter((c) => Object.keys(c.diff).some((k) => k !== "bay")).length)}${disruption.changes.some((c) => Object.keys(c.diff).every((k) => k === "bay")) ? ` (+${disruption.changes.filter((c) => Object.keys(c.diff).every((k) => k === "bay")).length} bay swaps)` : ""}`} />
               </div>
+              {(() => {
+                const key = (l: SourcingTuple) => `${l[0]}|${l[1]}|${l[2]}|${l[3]}`;
+                const was = new Set(disruption.previous_sourcing.map(key));
+                const now = new Set(disruption.new_sourcing.map(key));
+                const out = disruption.previous_sourcing.filter((l) => !now.has(key(l)));
+                const into = disruption.new_sourcing.filter((l) => !was.has(key(l)));
+                const fmt = (l: SourcingTuple) => `${l[2]} × ${l[1]} from ${l[0]} (arrives ${clock(l[3])})`;
+                return (
+                  <p className="rc-muted">
+                    {out.length || into.length
+                      ? `Sourcing changed: ${out.map(fmt).join("; ") || "nothing dropped"} → ${into.map(fmt).join("; ") || "nothing added"}.`
+                      : "The same parts are sourced from the same places, only the arrival times moved."}
+                    {disruption.changes.length === 0 && " No job is affected, so the schedule stays as it is."}
+                  </p>
+                );
+              })()}
               {disruption.changes.length > 0 && (
                 <div className="rc-table-scroll">
                   <table className="rc-table">

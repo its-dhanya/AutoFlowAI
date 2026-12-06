@@ -4,6 +4,7 @@ import { api } from "../../services/api";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import ConnectionBanner from "../ui/ConnectionBanner";
+import AssistantDock from "../assistant/AssistantDock";
 
 const pageTitles: Record<string, string> = {
   "/": "Control Tower",
@@ -12,7 +13,6 @@ const pageTitles: Record<string, string> = {
   "/network": "Dealer Network",
   "/recovery-center": "Recovery Center",
   "/analytics": "Analytics",
-  "/assistant": "AI Assistant",
   "/demo": "Demo scenarios",
 };
 
@@ -45,6 +45,7 @@ function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <AssistantDock />
     </div>
   );
 }

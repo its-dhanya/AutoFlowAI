@@ -4,7 +4,6 @@ import {
   Share2,
   ClipboardList,
   LayoutDashboard,
-  MessageSquareText,
   PlayCircle,
   RotateCcw,
 } from "lucide-react";
@@ -29,9 +28,8 @@ const groups = [
     ],
   },
   {
-    heading: "ASK & DEMO",
+    heading: "DEMO",
     items: [
-      { label: "AI Assistant", hint: "", path: "/assistant", icon: MessageSquareText },
       { label: "Demo scenarios", hint: "", path: "/demo", icon: PlayCircle },
     ],
   },

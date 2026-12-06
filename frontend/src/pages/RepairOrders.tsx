@@ -19,6 +19,7 @@ import type {
   RepairOrdersResponse,
 } from "../types/repairOrders";
 import { LoadingBars } from "../components/ui/Loading";
+import { askAssistant } from "../components/assistant/ask";
 
 type StatusKey = "all" | "attention" | "scheduled" | "late" | "waiting" | "carried";
 type SortKey = "ro_id" | "urgency" | "date" | "duration";
@@ -692,7 +693,7 @@ function RepairOrders() {
                   )}
                 </div>
                 <div className="ro-links">
-                  <Link className="ro-goto" to={`/assistant?q=${encodeURIComponent(`Why is ${selectedOrder.ro_id} scheduled where it is, and where do its parts come from?`)}`}>Ask the assistant why</Link>
+                  <button type="button" className="ro-goto" onClick={() => askAssistant(`Why is ${selectedOrder.ro_id} scheduled where it is, and where do its parts come from?`)}>Ask the assistant why</button>
                   <Link className="ro-goto" to="/recovery-center">Open in Recovery Center</Link>
                 </div>
               </aside>
