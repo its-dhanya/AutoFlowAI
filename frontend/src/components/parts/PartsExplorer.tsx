@@ -54,7 +54,7 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
   const [q, setQ] = useState(initialPart ?? "");
   const [selectedId, setSelectedId] = useState<string | null>(initialPart);
   const [view, setView] = useState<"list" | "map">("list");
-  const [mapShown, setMapShown] = useState(6);
+  const [focus, setFocus] = useState<string | null>(null); // dealer whose short parts to show
   const [shown, setShown] = useState(PAGE);
   const [cat, setCat] = useState("all");
 
@@ -71,9 +71,9 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return parts.filter(
-      (p) => (filter === "all" || p.state === filter) && (cat === "all" || category(p) === cat) && (!needle || p.id.toLowerCase().includes(needle) || p.name.toLowerCase().includes(needle)),
+      (p) => (filter === "all" || p.state === filter) && (!focus || tone(p.by[focus]) === "out" || tone(p.by[focus]) === "low") && (cat === "all" || category(p) === cat) && (!needle || p.id.toLowerCase().includes(needle) || p.name.toLowerCase().includes(needle)),
     );
-  }, [parts, filter, q, cat]);
+  }, [parts, filter, q, cat, focus]);
   const dealerStats = useMemo(() => {
     const out: Record<string, { out: number; low: number; ok: number }> = {};
     for (const d of DEALERS) out[d] = { out: 0, low: 0, ok: 0 };
@@ -83,25 +83,28 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
     }
     return out;
   }, [parts]);
-  /** The dealer with the most spare stock (above its reorder point), when some dealer is short. */
-  const lender = (p: Part) => {
-    if (!DEALERS.some((d) => tone(p.by[d]) === "out" || tone(p.by[d]) === "low")) return null;
-    let best: { d: string; n: number } | null = null;
-    for (const d of DEALERS) {
-      const it = p.by[d];
-      const spare = it ? it.available - it.reorder_point : 0;
-      if (spare > 0 && (!best || spare > best.n)) best = { d, n: spare };
+  /** Category x dealer: how many parts are out / low / ok. */
+  const grid = useMemo(() => {
+    const m = new Map<string, Record<string, { out: number; low: number; ok: number }>>();
+    for (const p of parts) {
+      const row = m.get(category(p)) ?? Object.fromEntries(DEALERS.map((d) => [d, { out: 0, low: 0, ok: 0 }]));
+      for (const d of DEALERS) {
+        const t = tone(p.by[d]);
+        if (t !== "none") row[d][t] += 1;
+      }
+      m.set(category(p), row);
     }
-    return best;
+    const bad = (r: Record<string, { out: number; low: number; ok: number }>) => DEALERS.reduce((n, d) => n + r[d].out * 2 + r[d].low, 0);
+    return [...m.entries()].sort((x, y) => bad(y[1]) - bad(x[1]));
+  }, [parts]);
+  const drill = (c: string, d: string) => {
+    setCat(c);
+    setFocus(d);
+    setFilter("all");
+    setQ("");
+    setShown(PAGE);
+    setView("list");
   };
-  const mapGroups = useMemo(() => {
-    const sev = (p: Part) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2);
-    const m = new Map<string, Part[]>();
-    for (const p of [...list].sort((a, b) => sev(a) - sev(b) || a.name.localeCompare(b.name))) {
-      (m.get(category(p)) ?? m.set(category(p), []).get(category(p))!).push(p);
-    }
-    return [...m.entries()].sort((x, y) => Math.min(...x[1].map((p) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2))) - Math.min(...y[1].map((p) => (p.state === "out" ? 0 : p.state === "low" ? 1 : 2))) || x[0].localeCompare(y[0]));
-  }, [list]);
   const selected = parts.find((p) => p.id === selectedId) ?? list[0] ?? null;
 
   if (state.status === "loading") return <LoadingBars label="Loading stock across dealers…" rows={6} />;
@@ -117,7 +120,7 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
   const pick = (f: Filter) => { setFilter(f); setShown(PAGE); };
 
   return (
-    <section className="px">
+    <section className={`px${view === "map" ? " px-map-view" : ""}`}>
       <div className="px-head">
         <div>
           <span className="page-eyebrow">STOCK</span>
@@ -150,6 +153,13 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
         ))}
       </div>
 
+      {focus && (
+        <div className="hg-focus">
+          Showing parts {focus} is out of or low on{cat !== "all" ? ` in ${cat}` : ""}.
+          <button type="button" onClick={() => { setFocus(null); setCat("all"); }}>Clear</button>
+        </div>
+      )}
+
       <p className="rc-muted px-legend">
         Each row shows units available at every dealer: <i className="px-dot px-dot-ok"><span>D1</span>5</i> in stock <i className="px-dot px-dot-low"><span>D2</span>1</i> low <i className="px-dot px-dot-out"><span>D3</span>0</i> out. Click a part for details.
       </p>
@@ -174,37 +184,30 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
                 );
               })}
             </div>
-            <div className="hm" role="table" aria-label="Stock by dealer">
-              <div className="hm-row hm-head" role="row">
-                <span role="columnheader">Part</span>
+            <div className="hg" role="table" aria-label="Where stock is short, by category and dealer">
+              <div className="hg-row hg-head" role="row">
+                <span role="columnheader">Category</span>
                 {DEALERS.map((d) => <span key={d} role="columnheader">{d}</span>)}
-                <span role="columnheader">Can lend</span>
               </div>
-              {mapGroups.slice(0, mapShown).map(([c, ps]) => (
-                <div key={c} className="hm-group">
-                  <div className="hm-cat">{c} <span>{ps.length}</span></div>
-                  {ps.map((p) => {
-                    const lend = lender(p);
+              {grid.map(([c, row]) => (
+                <div key={c} className="hg-row" role="row">
+                  <span className="hg-name">{c}</span>
+                  {DEALERS.map((d) => {
+                    const x = row[d];
+                    const n = x.out + x.low + x.ok;
+                    const share = n ? (x.out + x.low) / n : 0;
+                    const t = !n ? "none" : share >= 0.5 ? "out" : share >= 0.25 ? "low" : "ok";
                     return (
-                      <button key={p.id} type="button" role="row" className={`hm-row${selected?.id === p.id ? " hm-on" : ""}`} onClick={() => setSelectedId(p.id)}>
-                        <span className="hm-name" title={p.name}>{p.name.includes(" - ") ? p.name.split(" - ").slice(1).join(" - ") : p.name}</span>
-                        {DEALERS.map((d) => (
-                          <i key={d} role="cell" className={`hm-cell hm-${tone(p.by[d])}`} title={`${d}: ${p.by[d]?.available ?? "not stocked"}`}>{p.by[d]?.available ?? ""}</i>
-                        ))}
-                        <span className="hm-lend">{lend ? `${lend.d} · ${lend.n}` : p.state === "ok" ? "" : "—"}</span>
+                      <button key={d} type="button" role="cell" disabled={!x.out && !x.low} className={`hg-cell hg-${t}`} title={`${d} · ${c}: ${x.out} out, ${x.low} low, ${x.ok} healthy`} onClick={() => drill(c, d)}>
+                        {n ? <><b>{x.out + x.low}</b><small>of {n}</small></> : "–"}
                       </button>
                     );
                   })}
                 </div>
               ))}
-              {mapGroups.length > mapShown && (
-                <button type="button" className="px-more" onClick={() => setMapShown((n) => n + 6)}>Show more categories ({mapGroups.length - mapShown} left)</button>
-              )}
-              {list.length === 0 && <div className="px-empty"><strong>No parts match</strong><span>Try a different search or filter.</span></div>}
             </div>
             <p className="rc-muted px-legend">
-              <i className="hm-key hm-out" /> out <i className="hm-key hm-low" /> at or below reorder point <i className="hm-key hm-ok" /> healthy <i className="hm-key hm-none" /> not stocked.
-              &ldquo;Can lend&rdquo; names the dealer with the most spare stock when another dealer is short.
+              Each cell is the number of parts a dealer is out of or low on, out of the parts it stocks in that category. <i className="hm-key hm-out" /> half or more short <i className="hm-key hm-low" /> a quarter or more <i className="hm-key hm-ok" /> mostly healthy. Click a cell to list those parts.
             </p>
           </div>
         ) : (
