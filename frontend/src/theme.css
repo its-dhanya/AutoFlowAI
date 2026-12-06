@@ -402,3 +402,6 @@ body { font-size: 14px; line-height: 1.5; }
 .ro-src-good { color: #15803d; } .ro-src-bad { color: #b91c1c; }
 .repair-order-required-parts a { color: var(--brand); text-decoration: none; }
 .ro-goto { display: inline-block; margin-top: 16px; color: var(--brand); font-weight: 600; font-size: 14px; text-decoration: none; }
+.px-viewbar { display: inline-flex; gap: 0; margin: 0; padding: 4px; border-radius: 999px; background: #eef0f6; align-self: center; }
+.px-view { border: 0; background: transparent; padding: 8px 16px; font-weight: 600; }
+.px-view-on { background: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(91, 76, 230, .3); }

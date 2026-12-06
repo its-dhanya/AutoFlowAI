@@ -94,15 +94,14 @@ function PartsExplorer({ state, onRetry, onFindSources, demand = {}, alternates 
           <span className="page-eyebrow">STOCK</span>
           <h2>Parts across your dealers</h2>
         </div>
+      <div className="px-viewbar" role="group" aria-label="View">
+        <button type="button" className={`px-view${view === "list" ? " px-view-on" : ""}`} onClick={() => setView("list")}><List size={14} aria-hidden="true" /> List</button>
+        <button type="button" className={`px-view${view === "map" ? " px-view-on" : ""}`} onClick={() => setView("map")}><LayoutGrid size={14} aria-hidden="true" /> Heatmap by dealer</button>
+      </div>
         <label className="px-search">
           <Search size={16} aria-hidden="true" />
           <input value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="Search a part name or ID" />
         </label>
-      </div>
-
-      <div className="px-viewbar">
-        <button type="button" className={`px-view${view === "list" ? " px-view-on" : ""}`} onClick={() => setView("list")}><List size={14} aria-hidden="true" /> List</button>
-        <button type="button" className={`px-view${view === "map" ? " px-view-on" : ""}`} onClick={() => setView("map")}><LayoutGrid size={14} aria-hidden="true" /> Network heatmap</button>
       </div>
 
       <div className="px-pills" role="tablist" aria-label="Stock level">
