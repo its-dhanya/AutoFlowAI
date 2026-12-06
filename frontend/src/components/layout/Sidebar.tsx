@@ -1,9 +1,9 @@
 import {
   BarChart3,
   Boxes,
+  Share2,
   ClipboardList,
   LayoutDashboard,
-  MessageSquareText,
   PlayCircle,
   RotateCcw,
 } from "lucide-react";
@@ -24,12 +24,12 @@ const groups = [
     items: [
       { label: "Repair Orders", hint: "", path: "/repair-orders", icon: ClipboardList },
       { label: "Parts Intelligence", hint: "", path: "/parts-intelligence", icon: Boxes },
+      { label: "Dealer Network", hint: "", path: "/network", icon: Share2 },
     ],
   },
   {
-    heading: "ASK & DEMO",
+    heading: "DEMO",
     items: [
-      { label: "AI Assistant", hint: "", path: "/assistant", icon: MessageSquareText },
       { label: "Demo scenarios", hint: "", path: "/demo", icon: PlayCircle },
     ],
   },

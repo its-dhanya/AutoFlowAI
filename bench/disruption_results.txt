@@ -1,0 +1,53 @@
+D1: 49 orders, approved plan has 9 transfers, 14 busy technicians
+  1 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 13 jobs moved, late 1, rules 999 | 8.1s
+  2 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 999 | 3.2s
+  3 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-NEX-OE', 'minutes': 30} | 14 jobs moved, late 1, rules 997 | 8.1s
+  4 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 999 | 3.2s
+  5 PASS technician_absent  {'tech': 'D1-T04', 'from': 30} | 5 jobs moved, late 2, rules 997 | 4.6s
+  6 PASS transfer_delay     {'dealer': 'WH', 'part': 'ACC-SEL-AM', 'minutes': 180} | 9 jobs moved, late 0, rules 1001 | 7.8s
+  7 PASS transfer_delay     {'dealer': 'WH', 'part': 'TMB-I20-AM', 'minutes': 30} | 1 jobs moved, late 2, rules 995 | 3.6s
+  8 PASS technician_absent  {'tech': 'D1-T07', 'from': 30} | 15 jobs moved, late 2, rules 1001 | 8.7s
+  9 PASS technician_absent  {'tech': 'D1-T02', 'from': 210} | 15 jobs moved, late 2, rules 987 | 8.4s
+ 10 PASS technician_absent  {'tech': 'D1-T11', 'from': 30} | 15 jobs moved, late 2, rules 997 | 7.9s
+ 11 PASS technician_absent  {'tech': 'D1-T10', 'from': 360} | 2 jobs moved, late 2, rules 997 | 5.0s
+ 12 PASS transfer_delay     {'dealer': 'WH', 'part': 'TMB-I20-AM', 'minutes': 30} | 1 jobs moved, late 2, rules 995 | 2.9s
+ 13 PASS technician_absent  {'tech': 'D1-T15', 'from': 120} | 4 jobs moved, late 2, rules 993 | 3.3s
+ 14 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 999 | 3.3s
+ 15 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-NEX-OE', 'minutes': 30} | 14 jobs moved, late 1, rules 997 | 8.1s
+ 16 PASS technician_absent  {'tech': 'D1-T05', 'from': 150} | 5 jobs moved, late 2, rules 999 | 8.0s
+ 17 PASS transfer_delay     {'dealer': 'WH', 'part': 'TMB-I20-AM', 'minutes': 120} | 2 jobs moved, late 3, rules 985 | 2.9s
+ 18 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-NEX-OE', 'minutes': 30} | 13 jobs moved, late 1, rules 997 | 8.1s
+ 19 PASS technician_absent  {'tech': 'D1-T01', 'from': 180} | 4 jobs moved, late 2, rules 999 | 3.3s
+ 20 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-NEX-OE'} | 1 jobs moved, late 2, rules 999 | 3.1s
+ 21 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-BRE-AM'} | 1 jobs moved, late 2, rules 999 | 3.3s
+ 22 PASS part_unavailable   {'dealer': 'D3', 'part': 'OIL-SWI-AM'} | 6 jobs moved, late 1, rules 1001 | 8.1s
+ 23 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-BRE-OE'} | 1 jobs moved, late 2, rules 999 | 3.4s
+ 24 PASS transfer_delay     {'dealer': 'WH', 'part': 'AIR-HIL-AM', 'minutes': 60} | 13 jobs moved, late 1, rules 997 | 8.1s
+ 25 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-BRE-OE', 'minutes': 240} | 14 jobs moved, late 1, rules 997 | 7.9s
+ 26 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-BRE-AM'} | 1 jobs moved, late 2, rules 999 | 3.0s
+ 27 PASS technician_absent  {'tech': 'D1-T08', 'from': 270} | 5 jobs moved, late 2, rules 997 | 4.3s
+ 28 PASS technician_absent  {'tech': 'D1-T02', 'from': 90} | 10 jobs moved, late 2, rules 989 | 8.1s
+ 29 PASS technician_absent  {'tech': 'D1-T07', 'from': 150} | 3 jobs moved, late 2, rules 999 | 3.4s
+ 30 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 11 jobs moved, late 1, rules 997 | 8.1s
+ 31 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 999 | 3.3s
+ 32 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-NEX-AM', 'minutes': 240} | 14 jobs moved, late 1, rules 997 | 8.1s
+ 33 PASS technician_absent  {'tech': 'D1-T14', 'from': 300} | 4 jobs moved, late 2, rules 997 | 3.1s
+ 34 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-BRE-AM'} | 1 jobs moved, late 2, rules 999 | 3.3s
+ 35 PASS technician_absent  {'tech': 'D1-T08', 'from': 420} | 3 jobs moved, late 2, rules 997 | 5.7s
+ 36 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-NEX-AM', 'minutes': 120} | 15 jobs moved, late 1, rules 997 | 7.9s
+ 37 PASS part_unavailable   {'dealer': 'D3', 'part': 'OIL-NEX-AM'} | 7 jobs moved, late 1, rules 1001 | 7.7s
+ 38 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-BRE-OE', 'minutes': 240} | 7 jobs moved, late 1, rules 1001 | 7.7s
+ 39 PASS technician_absent  {'tech': 'D1-T15', 'from': 420} | 1 jobs moved, late 2, rules 999 | 2.9s
+ 40 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 999 | 2.9s
+ 41 PASS technician_absent  {'tech': 'D1-T06', 'from': 0} | 4 jobs moved, late 2, rules 995 | 3.3s
+ 42 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-BRE-AM'} | 1 jobs moved, late 2, rules 999 | 3.2s
+ 43 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-NEX-AM', 'minutes': 180} | 7 jobs moved, late 1, rules 1001 | 8.2s
+ 44 PASS transfer_delay     {'dealer': 'WH', 'part': 'TMB-I20-AM', 'minutes': 120} | 2 jobs moved, late 3, rules 985 | 3.3s
+ 45 PASS transfer_delay     {'dealer': 'WH', 'part': 'TMB-I20-AM', 'minutes': 180} | 14 jobs moved, late 1, rules 997 | 8.0s
+ 46 PASS part_unavailable   {'dealer': 'D3', 'part': 'OIL-SWI-AM'} | 14 jobs moved, late 1, rules 997 | 7.7s
+ 47 PASS transfer_delay     {'dealer': 'WH', 'part': 'AIR-HIL-AM', 'minutes': 180} | 7 jobs moved, late 1, rules 1001 | 7.8s
+ 48 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-NEX-OE'} | 1 jobs moved, late 2, rules 999 | 2.9s
+ 49 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 2 jobs moved, late 1, rules 1001 | 8.1s
+ 50 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-NEX-OE'} | 1 jobs moved, late 2, rules 999 | 3.4s
+
+50/50 disruptions replanned into a valid, Z3-verified plan (seed 7, dealer D1)

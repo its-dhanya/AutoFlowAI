@@ -1,11 +1,15 @@
 import {
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  Download,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
   Search,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
 import type { DashboardState } from "../types/dashboard";
@@ -15,6 +19,51 @@ import type {
   RepairOrdersResponse,
 } from "../types/repairOrders";
 import { LoadingBars } from "../components/ui/Loading";
+import { askAssistant } from "../components/assistant/ask";
+
+type StatusKey = "all" | "attention" | "scheduled" | "late" | "waiting" | "carried";
+type SortKey = "ro_id" | "urgency" | "date" | "duration";
+
+/** Coarse plan status of an order on today's floor (null when the planner is not covering it). */
+function statusKey(ops: DashboardState, id: string): Exclude<StatusKey, "all" | "attention"> | null {
+  const e = ops.schedule[id];
+  if (e && !e.deferred && e.start !== null) return e.late ? "late" : "scheduled";
+  if (!ops.approved && ops.shortages.blocked.includes(id)) return "waiting";
+  if (e?.deferred) return e.reason === "carried_over" ? "carried" : "waiting";
+  return null;
+}
+
+/** A floor order in the same shape the repair-orders API returns, so one table can show either. */
+function fromFloor(ops: DashboardState, r: DashboardState["ros"][number]): RepairOrderApiItem {
+  return {
+    ro_id: r.id,
+    dealer_id: ops.source?.dealer ?? ops.home,
+    vehicle: { vehicle_id: r.vehicle.id ?? r.customer, make: r.vehicle.make, model: r.vehicle.model, year: r.vehicle.year, mileage_km: 0 },
+    job: r.job,
+    skill: r.skill,
+    duration_min: r.duration,
+    bay_types: r.bay_types,
+    urgency_1to3: r.urgency,
+    reason: r.reason ?? "",
+    day_index: ops.source?.day ?? 0,
+    date: ops.source?.date ?? "",
+    arrival_min: r.arrival ?? 0,
+    promised_min: r.promised,
+    required_parts: r.parts.map((x) => ({ part_id: x.part, name: ops.parts[x.part]?.name ?? x.part, qty: x.qty })),
+  };
+}
+
+/** Where one required part comes from for one order. */
+function partSource(ops: DashboardState | null, roId: string, partId: string) {
+  if (!ops || !ops.ros.some((r) => r.id === roId)) return null;
+  const short = ops.shortages.per_ro[roId]?.find((x) => x.part === partId && x.short > 0);
+  if (!short) return { tone: "good", text: "In stock at this dealer" };
+  const res = ops.approved?.sourcing.find((x) => x.part === partId);
+  if (res && res.feasible) {
+    return { tone: "good", text: `Sourced from ${res.lines.map((l) => `${l.dealer} (arrives ${clock(l.eta)})`).join(", ")}` };
+  }
+  return { tone: "bad", text: ops.approved ? "No source found" : "Short here, needs a recovery plan" };
+}
 
 const INITIAL_DEALER_ID = "D1";
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
@@ -76,11 +125,15 @@ function planStatus(ops: DashboardState | null, id: string) {
 function RepairOrders() {
   const { state: opsState } = useOperationsState(15000);
   const ops = opsState.data;
+  const [params] = useSearchParams();
+  const initialQuery = params.get("q") ?? "";
+  const [statusFilter, setStatusFilter] = useState<StatusKey>("all");
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const [day, setDay] = useState<number | undefined>(0);
   const [, setDealerInput] = useState(INITIAL_DEALER_ID);
   const [dealerId, setDealerId] = useState(INITIAL_DEALER_ID);
-  const [searchText, setSearchText] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [searchText, setSearchText] = useState(initialQuery);
+  const [debouncedSearch, setDebouncedSearch] = useState(initialQuery);
   const [urgency, setUrgency] = useState<number | undefined>();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
@@ -173,13 +226,73 @@ function RepairOrders() {
   };
 
   const data = state.status === "success" ? state.data : null;
-  const selectedOrder =
-    data?.items.find((order) => order.ro_id === selectedOrderId) ??
-    data?.items[0] ??
-    null;
-  const total = data?.pagination.total ?? 0;
+
+  // Plan status is only known for the dealer and day the recovery planner is working on.
+  const plannable = !!ops && (ops.source?.dealer ?? ops.home) === dealerId && (day === undefined || day === (ops.source?.day ?? 0));
+  const counts = useMemo(() => {
+    const c = { scheduled: 0, late: 0, waiting: 0, carried: 0, attention: 0 };
+    if (!ops) return c;
+    for (const r of ops.ros) {
+      const k = statusKey(ops, r.id);
+      if (k) c[k] += 1;
+      if (r.urgency === 3 && (k === "late" || k === "waiting" || k === "carried")) c.attention += 1;
+    }
+    return c;
+  }, [ops]);
+  const useStatus = statusFilter !== "all" && plannable;
+  const statusRows = useMemo(() => {
+    if (!useStatus || !ops) return [];
+    const needle = debouncedSearch.toLowerCase();
+    return ops.ros
+      .filter((r) => {
+        const k = statusKey(ops, r.id);
+        const ok = statusFilter === "attention" ? r.urgency === 3 && (k === "late" || k === "waiting" || k === "carried") : k === statusFilter;
+        return (
+          ok &&
+          (urgency === undefined || r.urgency === urgency) &&
+          (!needle || `${r.id} ${r.job} ${r.reason ?? ""} ${r.vehicle.make} ${r.vehicle.model}`.toLowerCase().includes(needle))
+        );
+      })
+      .sort((a, b) => a.promised - b.promised)
+      .map((r) => fromFloor(ops, r));
+  }, [useStatus, ops, statusFilter, urgency, debouncedSearch]);
+  const total = useStatus ? statusRows.length : data?.pagination.total ?? 0;
+  const totalPages = useStatus ? Math.max(1, Math.ceil(total / pageSize)) : data?.pagination.total_pages ?? 1;
+  const hasData = useStatus || !!data;
+  const rows = useMemo(() => {
+    const base = useStatus ? statusRows.slice((page - 1) * pageSize, page * pageSize) : data?.items ?? [];
+    if (!sort) return base;
+    const val = (o: RepairOrderApiItem) =>
+      sort.key === "ro_id" ? o.ro_id : sort.key === "urgency" ? o.urgency_1to3 : sort.key === "date" ? o.date : o.duration_min;
+    return [...base].sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * sort.dir);
+  }, [useStatus, statusRows, data, page, pageSize, sort]);
+  const selectedOrder = rows.find((order) => order.ro_id === selectedOrderId) ?? rows[0] ?? null;
   const firstResult = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const lastResult = Math.min(page * pageSize, total);
+
+  const pickStatus = (k: StatusKey) => {
+    setStatusFilter(k);
+    setPage(1);
+    setSelectedOrderId(null);
+  };
+  const toggleSort = (key: SortKey) =>
+    setSort((cur) => (cur?.key !== key ? { key, dir: 1 } : cur.dir === 1 ? { key, dir: -1 } : null));
+  const sortMark = (key: SortKey) =>
+    sort?.key === key ? sort.dir === 1 ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" /> : null;
+  const exportCsv = () => {
+    const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+    const head = ["RO", "Vehicle", "Job", "Skill", "Urgency", "Date", "Duration (min)", "Plan", "Parts"];
+    const lines = rows.map((o) => {
+      const p = planStatus(ops, o.ro_id);
+      return [o.ro_id, `${o.vehicle.year} ${o.vehicle.make} ${o.vehicle.model}`, o.job, o.skill, o.urgency_1to3, o.date, o.duration_min, p ? p.text : "", o.required_parts.map((x) => `${x.part_id}x${x.qty}`).join(" ")].map(esc).join(",");
+    });
+    const url = URL.createObjectURL(new Blob([[head.map(esc).join(","), ...lines].join("\n")], { type: "text/csv" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `repair-orders-${dealerId}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="repair-orders-page">
@@ -188,9 +301,9 @@ function RepairOrders() {
           <span className="page-eyebrow">WORKSHOP RECORDS</span>
           <p>Every repair order for dealer {dealerId}.</p>
         </div>
-        {data && (
+        {hasData && (
           <span className="repair-orders-total">
-            {formatCount(data.pagination.total)} orders
+            {formatCount(total)} orders
           </span>
         )}
       </div>
@@ -277,14 +390,46 @@ function RepairOrders() {
             {label}
           </button>
         ))}
-        {data && <span className="ro-chip-count">{formatCount(data.pagination.total)} shown</span>}
+        {hasData && <span className="ro-chip-count">{formatCount(total)} shown</span>}
+        {hasData && rows.length > 0 && (
+          <button type="button" className="ro-export" onClick={exportCsv}>
+            <Download size={14} aria-hidden="true" /> Export CSV
+          </button>
+        )}
       </div>
 
-      {state.status === "loading" && (
+      {plannable ? (
+        <div className="ro-status" role="tablist" aria-label="Plan status">
+          {([
+            ["all", "All", null],
+            ["attention", "Needs attention", counts.attention],
+            ["scheduled", "Scheduled on time", counts.scheduled],
+            ["late", "Late", counts.late],
+            ["waiting", "Waiting on parts", counts.waiting],
+            ["carried", "Carried to tomorrow", counts.carried],
+          ] as const).map(([k, label, n]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={statusFilter === k}
+              className={`ro-stat ro-stat-${k}${statusFilter === k ? " ro-stat-on" : ""}`}
+              onClick={() => pickStatus(k)}
+            >
+              {n !== null && <b>{formatCount(n)}</b>}
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        ops && <p className="rc-muted ro-status-note">Plan status shows for the dealer and day the Recovery Center is planning ({ops.source?.dealer ?? ops.home}, day {ops.source?.day ?? 0}).</p>
+      )}
+
+      {!useStatus && state.status === "loading" && (
         <section className="repair-orders-state"><LoadingBars label="Loading repair orders…" rows={7} /></section>
       )}
 
-      {state.status === "error" && (
+      {!useStatus && state.status === "error" && (
         <section
           className="repair-orders-state repair-orders-state-error"
           role="alert"
@@ -301,7 +446,7 @@ function RepairOrders() {
         </section>
       )}
 
-      {data && data.items.length === 0 && (
+      {hasData && rows.length === 0 && !(!useStatus && state.status === "loading") && (
         <section className="repair-orders-state" role="status">
           <div>
             <h2>No repair orders found</h2>
@@ -317,7 +462,7 @@ function RepairOrders() {
         </section>
       )}
 
-      {data && data.items.length > 0 && (
+      {hasData && rows.length > 0 && (
         <>
           <div className="repair-orders-workspace">
             <section
@@ -328,18 +473,18 @@ function RepairOrders() {
                 <table className="repair-orders-table">
                   <thead>
                     <tr>
-                      <th scope="col">RO ID</th>
+                      <th scope="col"><button type="button" className="ro-sort" onClick={() => toggleSort("ro_id")}>RO ID{sortMark("ro_id")}</button></th>
                       <th scope="col">Vehicle</th>
                       <th scope="col">Job / skill</th>
-                      <th scope="col">Urgency</th>
-                      <th scope="col">Date</th>
-                      <th scope="col">Duration</th>
+                      <th scope="col"><button type="button" className="ro-sort" onClick={() => toggleSort("urgency")}>Urgency{sortMark("urgency")}</button></th>
+                      <th scope="col"><button type="button" className="ro-sort" onClick={() => toggleSort("date")}>Date{sortMark("date")}</button></th>
+                      <th scope="col"><button type="button" className="ro-sort" onClick={() => toggleSort("duration")}>Duration{sortMark("duration")}</button></th>
                       <th scope="col">Plan</th>
                       <th scope="col">Required parts</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {data.items.map((order) => (
+                    {rows.map((order) => (
                       <tr
                         className={`${
                           selectedOrder?.ro_id === order.ro_id
@@ -425,12 +570,12 @@ function RepairOrders() {
                     Previous
                   </button>
                   <span>
-                    Page {page} of {data.pagination.total_pages}
+                    Page {page} of {totalPages}
                   </span>
                   <button
                     aria-label="Next page"
                     className="dashboard-button"
-                    disabled={page >= data.pagination.total_pages}
+                    disabled={page >= totalPages}
                     onClick={() => handlePageChange(page + 1)}
                     type="button"
                   >
@@ -533,13 +678,23 @@ function RepairOrders() {
                         <li key={part.part_id}>
                           <span>
                             <strong>{part.name}</strong>
-                            <small>{part.part_id}</small>
+                            <small>
+                              <Link to={`/parts-intelligence?part=${encodeURIComponent(part.part_id)}`}>{part.part_id}</Link>
+                            </small>
+                            {(() => {
+                              const src = partSource(ops, selectedOrder.ro_id, part.part_id);
+                              return src ? <small className={`ro-src ro-src-${src.tone}`}>{src.text}</small> : null;
+                            })()}
                           </span>
                           <span>×{part.qty}</span>
                         </li>
                       ))}
                     </ul>
                   )}
+                </div>
+                <div className="ro-links">
+                  <button type="button" className="ro-goto" onClick={() => askAssistant(`Why is ${selectedOrder.ro_id} scheduled where it is, and where do its parts come from?`)}>Ask the assistant why</button>
+                  <Link className="ro-goto" to="/recovery-center">Open in Recovery Center</Link>
                 </div>
               </aside>
             )}

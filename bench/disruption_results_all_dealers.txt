@@ -1,0 +1,120 @@
+=== D2 seed 11 ===
+D2: 38 orders, approved plan has 2 transfers, 12 busy technicians
+  1 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-CIT-OE'} | 1 jobs moved, late 0, rules 622 | 3.0s
+  2 PASS part_unavailable   {'dealer': 'WH', 'part': 'OIL-SEL-OE'} | 1 jobs moved, late 0, rules 622 | 2.8s
+  3 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-CIT-OE', 'minutes': 240} | 1 jobs moved, late 1, rules 608 | 2.8s
+  4 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 622 | 2.9s
+  5 PASS part_unavailable   {'dealer': 'WH', 'part': 'OIL-SEL-OE'} | 1 jobs moved, late 0, rules 622 | 2.7s
+  6 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 240} | 1 jobs moved, late 0, rules 622 | 2.7s
+  7 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-CIT-OE'} | 1 jobs moved, late 0, rules 622 | 2.7s
+  8 PASS technician_absent  {'tech': 'D2-T12', 'from': 150} | 1 jobs moved, late 0, rules 622 | 2.8s
+  9 PASS technician_absent  {'tech': 'D2-T01', 'from': 60} | 13 jobs moved, late 0, rules 620 | 7.6s
+ 10 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 60} | 3 jobs moved, late 0, rules 612 | 2.9s
+ 11 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 622 | 2.8s
+ 12 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-CIT-OE'} | 1 jobs moved, late 0, rules 622 | 2.7s
+ 13 PASS technician_absent  {'tech': 'D2-T04', 'from': 210} | 1 jobs moved, late 0, rules 622 | 2.7s
+ 14 PASS technician_absent  {'tech': 'D2-T05', 'from': 450} | 0 jobs moved, late 0, rules 622 | 2.8s
+ 15 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 622 | 2.9s
+ 16 PASS technician_absent  {'tech': 'D2-T05', 'from': 390} | 0 jobs moved, late 0, rules 622 | 2.8s
+ 17 PASS technician_absent  {'tech': 'D2-T02', 'from': 240} | 2 jobs moved, late 0, rules 622 | 2.8s
+ 18 PASS part_unavailable   {'dealer': 'WH', 'part': 'OIL-SEL-OE'} | 1 jobs moved, late 0, rules 622 | 2.8s
+ 19 PASS technician_absent  {'tech': 'D2-T05', 'from': 0} | 13 jobs moved, late 0, rules 610 | 8.8s
+ 20 PASS transfer_delay     {'dealer': 'WH', 'part': 'OIL-SEL-OE', 'minutes': 180} | 2 jobs moved, late 0, rules 622 | 3.0s
+
+20/20 disruptions replanned into a valid, Z3-verified plan (seed 11, dealer D2)
+=== D3 seed 11 ===
+D3: 37 orders, approved plan has 4 transfers, 12 busy technicians
+  1 PASS part_unavailable   {'dealer': 'D2', 'part': 'WIP-SEL-OE'} | 3 jobs moved, late 0, rules 630 | 3.7s
+  2 PASS part_unavailable   {'dealer': 'D1', 'part': 'BP-BRE-OE'} | 0 jobs moved, late 0, rules 630 | 3.7s
+  3 PASS transfer_delay     {'dealer': 'D2', 'part': 'WIP-SEL-OE', 'minutes': 240} | 3 jobs moved, late 0, rules 630 | 3.4s
+  4 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 630 | 3.6s
+  5 PASS part_unavailable   {'dealer': 'D1', 'part': 'BP-BRE-OE'} | 0 jobs moved, late 0, rules 630 | 3.3s
+  6 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 240} | 1 jobs moved, late 0, rules 630 | 2.8s
+  7 PASS part_unavailable   {'dealer': 'D2', 'part': 'WIP-SEL-OE'} | 3 jobs moved, late 0, rules 630 | 3.1s
+  8 PASS technician_absent  {'tech': 'D3-T12', 'from': 150} | 3 jobs moved, late 0, rules 630 | 3.4s
+  9 PASS technician_absent  {'tech': 'D3-T01', 'from': 60} | 11 jobs moved, late 0, rules 624 | 7.9s
+ 10 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 60} | 4 jobs moved, late 0, rules 634 | 3.6s
+ 11 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 630 | 3.3s
+ 12 PASS part_unavailable   {'dealer': 'D2', 'part': 'WIP-SEL-OE'} | 3 jobs moved, late 0, rules 630 | 3.6s
+ 13 PASS technician_absent  {'tech': 'D3-T04', 'from': 210} | 3 jobs moved, late 0, rules 630 | 3.1s
+ 14 PASS technician_absent  {'tech': 'D3-T05', 'from': 450} | 0 jobs moved, late 0, rules 630 | 3.2s
+ 15 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 630 | 3.5s
+ 16 PASS technician_absent  {'tech': 'D3-T05', 'from': 390} | 0 jobs moved, late 0, rules 630 | 2.9s
+ 17 PASS technician_absent  {'tech': 'D3-T02', 'from': 240} | 1 jobs moved, late 0, rules 630 | 3.5s
+ 18 PASS part_unavailable   {'dealer': 'D1', 'part': 'BP-BRE-OE'} | 0 jobs moved, late 0, rules 630 | 2.9s
+ 19 PASS technician_absent  {'tech': 'D3-T05', 'from': 0} | 14 jobs moved, late 0, rules 622 | 7.7s
+ 20 PASS transfer_delay     {'dealer': 'D1', 'part': 'BD-CIT-OE', 'minutes': 180} | 1 jobs moved, late 0, rules 630 | 3.0s
+
+20/20 disruptions replanned into a valid, Z3-verified plan (seed 11, dealer D3)
+=== D4 seed 11 ===
+D4: 22 orders, approved plan has 5 transfers, 10 busy technicians
+  1 PASS part_unavailable   {'dealer': 'D2', 'part': 'WIP-BAL-OE'} | 3 jobs moved, late 0, rules 280 | 4.3s
+  2 PASS part_unavailable   {'dealer': 'D1', 'part': 'CLT-I20-AM'} | 1 jobs moved, late 0, rules 284 | 2.7s
+  3 PASS technician_absent  {'tech': 'D4-T10', 'from': 180} | 1 jobs moved, late 0, rules 284 | 3.2s
+  4 PASS transfer_delay     {'dealer': 'D2', 'part': 'WIP-BAL-OE', 'minutes': 180} | 3 jobs moved, late 0, rules 280 | 3.4s
+  5 PASS technician_absent  {'tech': 'D4-T10', 'from': 150} | 1 jobs moved, late 0, rules 284 | 3.4s
+  6 PASS transfer_delay     {'dealer': 'D1', 'part': 'CLT-I20-AM', 'minutes': 120} | 1 jobs moved, late 0, rules 284 | 3.0s
+  7 PASS transfer_delay     {'dealer': 'D2', 'part': 'CLT-CRE-OE', 'minutes': 240} | 1 jobs moved, late 1, rules 282 | 3.0s
+  8 PASS technician_absent  {'tech': 'D4-T01', 'from': 360} | 0 jobs moved, late 0, rules 284 | 3.0s
+  9 PASS part_unavailable   {'dealer': 'D2', 'part': 'WIP-BAL-OE'} | 3 jobs moved, late 0, rules 280 | 3.7s
+ 10 PASS technician_absent  {'tech': 'D4-T03', 'from': 0} | 5 jobs moved, late 0, rules 276 | 11.1s
+ 11 PASS technician_absent  {'tech': 'D4-T02', 'from': 30} | 2 jobs moved, late 0, rules 284 | 2.9s
+ 12 PASS transfer_delay     {'dealer': 'D5', 'part': 'ACC-CRE-OE', 'minutes': 60} | 1 jobs moved, late 0, rules 267 | 3.2s
+ 13 PASS technician_absent  {'tech': 'D4-T01', 'from': 420} | 0 jobs moved, late 0, rules 284 | 3.4s
+ 14 PASS part_unavailable   {'dealer': 'D1', 'part': 'CLT-I20-AM'} | 1 jobs moved, late 0, rules 284 | 2.6s
+ 15 PASS technician_absent  {'tech': 'D4-T04', 'from': 210} | 2 jobs moved, late 0, rules 284 | 3.1s
+ 16 PASS technician_absent  {'tech': 'D4-T05', 'from': 450} | 2 jobs moved, late 0, rules 284 | 2.9s
+ 17 PASS transfer_delay     {'dealer': 'D2', 'part': 'CLT-CRE-OE', 'minutes': 180} | 1 jobs moved, late 1, rules 282 | 2.9s
+ 18 PASS technician_absent  {'tech': 'D4-T05', 'from': 390} | 2 jobs moved, late 0, rules 284 | 2.8s
+ 19 PASS technician_absent  {'tech': 'D4-T02', 'from': 240} | 1 jobs moved, late 0, rules 284 | 2.8s
+ 20 PASS part_unavailable   {'dealer': 'D5', 'part': 'ACC-CRE-OE'} | 4 jobs moved, late 0, rules 258 | 3.1s
+
+20/20 disruptions replanned into a valid, Z3-verified plan (seed 11, dealer D4)
+=== D5 seed 11 ===
+D5: 25 orders, approved plan has 1 transfers, 10 busy technicians
+  1 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 2.7s
+  2 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 2.7s
+  3 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 240} | 2 jobs moved, late 0, rules 340 | 2.7s
+  4 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 180} | 2 jobs moved, late 0, rules 340 | 2.7s
+  5 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 2.6s
+  6 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 240} | 2 jobs moved, late 0, rules 340 | 3.4s
+  7 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 3.1s
+  8 PASS technician_absent  {'tech': 'D5-T10', 'from': 150} | 10 jobs moved, late 0, rules 334 | 9.2s
+  9 PASS technician_absent  {'tech': 'D5-T01', 'from': 60} | 10 jobs moved, late 0, rules 336 | 8.7s
+ 10 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 60} | 2 jobs moved, late 0, rules 340 | 2.9s
+ 11 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 180} | 2 jobs moved, late 0, rules 340 | 2.7s
+ 12 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 3.0s
+ 13 PASS technician_absent  {'tech': 'D5-T04', 'from': 210} | 4 jobs moved, late 0, rules 336 | 8.5s
+ 14 PASS technician_absent  {'tech': 'D5-T05', 'from': 450} | 0 jobs moved, late 0, rules 340 | 3.5s
+ 15 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 180} | 2 jobs moved, late 0, rules 340 | 3.1s
+ 16 PASS technician_absent  {'tech': 'D5-T05', 'from': 390} | 0 jobs moved, late 0, rules 340 | 2.9s
+ 17 PASS technician_absent  {'tech': 'D5-T02', 'from': 240} | 4 jobs moved, late 0, rules 336 | 8.4s
+ 18 PASS part_unavailable   {'dealer': 'D2', 'part': 'BP-SEL-AM'} | 2 jobs moved, late 0, rules 340 | 3.0s
+ 19 PASS technician_absent  {'tech': 'D5-T05', 'from': 0} | 7 jobs moved, late 0, rules 338 | 3.0s
+ 20 PASS transfer_delay     {'dealer': 'D2', 'part': 'BP-SEL-AM', 'minutes': 180} | 2 jobs moved, late 0, rules 340 | 2.9s
+
+20/20 disruptions replanned into a valid, Z3-verified plan (seed 11, dealer D5)
+=== D1 seed 23 ===
+D1: 49 orders, approved plan has 9 transfers, 15 busy technicians
+  1 PASS part_unavailable   {'dealer': 'D3', 'part': 'OIL-NEX-AM'} | 15 jobs moved, late 1, rules 1009 | 7.8s
+  2 PASS transfer_delay     {'dealer': 'WH', 'part': 'WIP-BRE-OE', 'minutes': 180} | 11 jobs moved, late 1, rules 1009 | 7.9s
+  3 PASS part_unavailable   {'dealer': 'WH', 'part': 'WIP-NEX-OE'} | 1 jobs moved, late 2, rules 1001 | 3.1s
+  4 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 14 jobs moved, late 1, rules 1007 | 7.8s
+  5 PASS technician_absent  {'tech': 'D1-T04', 'from': 240} | 4 jobs moved, late 2, rules 1001 | 3.2s
+  6 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 1003 | 3.1s
+  7 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-SWI-AM', 'minutes': 30} | 12 jobs moved, late 1, rules 1003 | 7.8s
+  8 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-NEX-AM', 'minutes': 180} | 11 jobs moved, late 1, rules 1003 | 7.8s
+  9 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 1003 | 3.1s
+ 10 PASS technician_absent  {'tech': 'D1-T11', 'from': 390} | 0 jobs moved, late 2, rules 1001 | 3.0s
+ 11 PASS part_unavailable   {'dealer': 'WH', 'part': 'ACC-SEL-AM'} | 2 jobs moved, late 1, rules 1003 | 2.9s
+ 12 PASS transfer_delay     {'dealer': 'WH', 'part': 'ACC-SEL-AM', 'minutes': 240} | 13 jobs moved, late 0, rules 1007 | 7.7s
+ 13 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 2 jobs moved, late 1, rules 1011 | 7.8s
+ 14 PASS technician_absent  {'tech': 'D1-T04', 'from': 330} | 4 jobs moved, late 2, rules 1001 | 3.4s
+ 15 PASS technician_absent  {'tech': 'D1-T13', 'from': 330} | 1 jobs moved, late 2, rules 1001 | 3.0s
+ 16 PASS technician_absent  {'tech': 'D1-T05', 'from': 300} | 3 jobs moved, late 2, rules 999 | 3.3s
+ 17 PASS technician_absent  {'tech': 'D1-T02', 'from': 450} | 2 jobs moved, late 2, rules 1001 | 3.3s
+ 18 PASS transfer_delay     {'dealer': 'D3', 'part': 'OIL-SWI-AM', 'minutes': 240} | 13 jobs moved, late 1, rules 1007 | 8.0s
+ 19 PASS part_unavailable   {'dealer': 'WH', 'part': 'AIR-HIL-AM'} | 12 jobs moved, late 1, rules 1009 | 7.9s
+ 20 PASS transfer_delay     {'dealer': 'WH', 'part': 'AIR-HIL-AM', 'minutes': 240} | 13 jobs moved, late 1, rules 1007 | 7.9s
+
+20/20 disruptions replanned into a valid, Z3-verified plan (seed 23, dealer D1)

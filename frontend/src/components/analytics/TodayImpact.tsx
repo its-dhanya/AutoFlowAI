@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { api } from "../../services/api";
 import type { RecoveryPlanResponse } from "../../types/recovery";
 import type { KpiSnapshot } from "../../types/scheduling";
-import { POLICY_LABEL, rupees } from "../../utils/ops";
+import { POLICY_LABEL, duration, rupees } from "../../utils/ops";
 import BeforeAfter from "../recovery/BeforeAfter";
 import { Bar } from "../ui/Loading";
 
@@ -31,6 +31,28 @@ function Pair({ label, b, a, max, fmt }: { label: string; b: number; a: number; 
         <div className="imp-bar-row"><span className="imp-bar imp-bar-base" style={{ width: `${(b / max) * 100}%` }} /><em>{fmt(b)}</em></div>
         <div className="imp-bar-row"><span className="imp-bar imp-bar-plan" style={{ width: `${(a / max) * 100}%` }} /><em>{fmt(a)}</em></div>
       </div>
+    </div>
+  );
+}
+
+/** The result in everyday terms. Every number is the difference between two simulated runs of today's floor. */
+function PlainSummary({ b, a, rsPerPoint }: { b: KpiSnapshot; a: KpiSnapshot; rsPerPoint?: number }) {
+  const items: { big: string; text: string }[] = [];
+  const onTime = a.on_time - b.on_time;
+  if (onTime > 0) items.push({ big: `+${onTime}`, text: "more cars finished on time today" });
+  const faster = b.avg_turnaround_min != null && a.avg_turnaround_min != null ? Math.round(b.avg_turnaround_min - a.avg_turnaround_min) : 0;
+  if (faster > 0) items.push({ big: duration(faster), text: "sooner out the door per car, on average" });
+  const latePts = b.weighted_lateness - a.weighted_lateness;
+  if (rsPerPoint && latePts > 0) items.push({ big: rupees(Math.round(latePts * rsPerPoint)), text: "of lateness cost avoided" });
+  const techPts = Math.round(a.tech_utilization_pct - b.tech_utilization_pct);
+  if (techPts > 0) items.push({ big: `+${techPts} pts`, text: "more technician time put to work" });
+  if (!items.length) return null;
+  return (
+    <div className="imp-plain" aria-label="Result in plain terms">
+      {items.map((i) => (
+        <div key={i.text}><strong>{i.big}</strong><span>{i.text}</span></div>
+      ))}
+      <small>Simulated: today’s floor planned with and without AutoFlow. Not a forecast.</small>
     </div>
   );
 }
@@ -78,7 +100,7 @@ function TodayImpact({ historicalOnTimePct }: Props) {
   const more = a.scheduled - b.scheduled;
   const cb = perJob(b), ca = perJob(a);
   const costPct = cb ? Math.round(((ca - cb) / cb) * 100) : 0;
-  const lateSame = a.late_orders <= b.late_orders;
+  const lateSame = a.late_orders === b.late_orders;
   const todayOnTime = rate(a.on_time, a.scheduled);
   const uMax = Math.max(100, a.tech_utilization_pct ?? 0, b.tech_utilization_pct ?? 0, a.bay_utilization_pct ?? 0, b.bay_utilization_pct ?? 0);
   const jMax = Math.max(1, a.scheduled, b.scheduled);
@@ -98,6 +120,8 @@ function TodayImpact({ historicalOnTimePct }: Props) {
   return (
     <section className="dashboard-panel impact">
       {head}
+
+      <PlainSummary b={b} a={a} rsPerPoint={plans.plans.balanced.sourcing_decision?.rs_per_weighted_late_min} />
 
       <div className="imp-cards">
         <Headline label="Jobs scheduled" from={String(b.scheduled)} to={String(a.scheduled)} tone={more > 0 ? "good" : more < 0 ? "bad" : "flat"}

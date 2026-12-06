@@ -1,4 +1,6 @@
 export interface Vehicle {
+  /** Present on orders from /api/state. */
+  id?: string;
   make: string;
   model: string;
   year: number;

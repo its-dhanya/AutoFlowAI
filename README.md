@@ -3,6 +3,44 @@
 Working vertical slice of the 15-day plan: shortage detection → compatible-part search → source ranking →
 CP-SAT technician/bay scheduling → manager approval → disruption replanning, with baseline-vs-optimized KPIs.
 
+## Run the demo
+
+```bash
+./demo.sh
+```
+
+Starts the API (8000) and the React app (5173), waits until the API answers, resets today's day, pauses the live
+simulator, pre-computes the recovery plans and opens http://localhost:5173/. `./run.sh` starts the same servers
+without the reset. The first plan takes about 20-30 s; `demo.sh` and the app (on first load) compute it ahead of time.
+
+## How it works
+
+1. **Detect** blocked jobs: orders whose parts the dealer's own stock cannot cover.
+2. **Source** the missing parts from other dealers and the warehouse (fitment checked, approved alternates considered)
+   under three policies: fastest, cheapest, best trade-off (schedule-aware, prices lateness).
+3. **Schedule** technicians and bays with OR-tools CP-SAT, with a greedy floor so a plan always exists.
+4. **Verify** every plan independently with Z3 (about 1,000 rules) before it can be approved.
+5. **Approve** to reserve the stock; **replan** when a transfer is delayed, a source's stock disappears or a
+   technician leaves, and review exactly which jobs move.
+
+The React app follows that flow: Control Tower, Recovery Center (shortages, compare and approve, schedule and replan),
+Analytics (before/after impact), plus Repair Orders, Parts Intelligence, Dealer Network (all five dealers' shortages
+against each other's spare stock, `GET /api/network`), the AI assistant and guided demo scenarios.
+
+## Evidence
+
+- `bench/disruption_robustness.py` applies random disruptions (delayed transfer, stock unavailable, technician
+  leaves) to an approved plan and checks each replan against the constraint checker and Z3.
+  Latest runs: 150 of 150 replans valid and Z3-verified: 50 on D1 (seed 7, `bench/disruption_results.txt`) and 100 across
+  D1-D5 (20 each, seeds 11 and 23, `bench/disruption_results_all_dealers.txt`). Dataset CSVs, day 0, no database.
+- `bench/reliability.py` measures run-to-run scheduler stability (`bench/reliability_results.txt`).
+- `pytest tests` covers the planner, sourcing, verification, the read APIs, the simulator and the network view.
+
+## Known limits
+
+Approvals and replans are held in memory (persistence to Postgres is planned); recovery plans one dealer at a time;
+results are simulated comparisons of the same day planned with and without AutoFlow, not forecasts.
+
 ## Phase 6.1: PostgreSQL read APIs
 
 The new read endpoints use the existing Cloud SQL SQLAlchemy session and imported source tables. Start FastAPI
@@ -170,7 +208,7 @@ technician or bay, skills, bay types, shifts, parts ready, stock accounting, Z3)
 - Not built yet: persistent multi-day scheduling/recovery.
 
 ## AI assistant (Module G)
-`/assistant` in the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
+The "Ask AI" chat in the corner of every page of the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
 read-only backend tools (blocked orders, order detail, why a source was chosen, sourcing options for an order,
 qualified technicians, network stock, KPIs, a transfer-delay what-if run on a copy). Every reply lists the tool calls
 it made. The system prompt forbids stating anything a tool did not return.

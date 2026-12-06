@@ -13,6 +13,10 @@ import {
 import { useMemo, useState } from "react";
 import BeforeAfter from "../components/recovery/BeforeAfter";
 import RecoveryHistory from "../components/recovery/RecoveryHistory";
+import PriceSensitivity from "../components/recovery/PriceSensitivity";
+import PartsNetwork from "../components/recovery/PartsNetwork";
+import WhyChoice from "../components/recovery/WhyChoice";
+import { askAssistant } from "../components/assistant/ask";
 import ScheduleGantt from "../components/recovery/ScheduleGantt";
 import { useOperationsState } from "../hooks/useOperationsState";
 import { api } from "../services/api";
@@ -24,6 +28,7 @@ import type {
   RecoveryPolicy,
   RecoveryPolicyPlan,
   SourcingResult,
+  SourcingTuple,
 } from "../types/recovery";
 import type { KpiSnapshot } from "../types/scheduling";
 import {
@@ -154,6 +159,7 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
       <p className="rc-muted">
         Lateness priced at ₹{d.rs_per_weighted_late_min} per minute × urgency weight (1 / 3 / 6).
       </p>
+      <PriceSensitivity decision={d} />
     </div>
   );
 }
@@ -225,6 +231,15 @@ function RecoveryCenter() {
             : { kind, dealer: dealer || null, part: part || null, minutes },
         ),
       );
+    });
+  const quickDelay = () =>
+    run("disrupt", async () => {
+      const [dealer, part] = (approvedLines[0] || "|").split("|");
+      setKind("transfer_delay");
+      setMinutes(120);
+      setLine(approvedLines[0] ?? "");
+      setBefore(approved);
+      setDisruption(await api.createDisruption({ kind: "transfer_delay", dealer: dealer || null, part: part || null, minutes: 120 }));
     });
   const approveReplan = () =>
     run("approve-replan", async () => {
@@ -515,7 +530,18 @@ function RecoveryCenter() {
             <div className="rc-detail">
               <h3>{POLICY_LABEL[selected]}: where the parts come from</h3>
               <DecisionNote plan={current} />
-              <SourcingTable results={current.sourcing} />
+              {current.sourcing.length === 0 ? (
+                <p className="rc-muted">No parts are short: every job can use local stock.</p>
+              ) : (
+                <>
+                  <PartsNetwork results={current.sourcing} home={s.home} />
+                  <WhyChoice results={current.sourcing} />
+                  <details className="ct-fold">
+                    <summary>See the sourcing as a table</summary>
+                    <SourcingTable results={current.sourcing} />
+                  </details>
+                </>
+              )}
               {current.explanations.length > 0 && (
                 <ul className="dashboard-notes">
                   {current.explanations.map((e, i) => <li key={`${i}-${e}`}>{e}</li>)}
@@ -578,7 +604,8 @@ function RecoveryCenter() {
                   <span className={e.reason === "carried_over" ? "rc-tag" : "rc-tag rc-tag-bad"}>
                     {e.label ?? (s.shortages.blocked.includes(id) ? "Waiting on parts" : "Not scheduled")}
                   </span>{" "}
-                  {id} · {byId.get(id)?.job}
+                  {id} · {byId.get(id)?.job}{" "}
+                  <button type="button" className="rc-why" onClick={() => askAssistant(`Why is ${id} not on today's schedule?`)}>Why?</button>
                 </li>
               ))}
             </ul>
@@ -596,6 +623,20 @@ function RecoveryCenter() {
             </div>
             <Route size={18} aria-hidden="true" />
           </div>
+          {!disruption && approvedLines.length > 0 && (
+            <div className="rc-whatif">
+              <div>
+                <strong>Try it: what if a transfer runs 2 hours late?</strong>
+                <span className="rc-muted">
+                  AutoFlow re-sources, replans and shows exactly which jobs move.
+                </span>
+              </div>
+              <button className="rc-primary" type="button" onClick={quickDelay} disabled={busy !== null}>
+                {busy === "disrupt" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <Zap size={15} />}
+                {busy === "disrupt" ? "Replanning…" : "Delay a transfer by 2 h"}
+              </button>
+            </div>
+          )}
           <div className="rc-form">
             <label>
               What happened
@@ -665,8 +706,24 @@ function RecoveryCenter() {
                 <Kpi label="Late jobs" value={`${approved.kpis.late_orders} → ${disruption.proposal.kpis.late_orders}`} />
                 <Kpi label="Weighted lateness" value={`${count(approved.kpis.weighted_lateness)} → ${count(disruption.proposal.kpis.weighted_lateness)}`} />
                 <Kpi label="Scheduled" value={`${approved.kpis.scheduled} → ${disruption.proposal.kpis.scheduled}`} />
-                <Kpi label="Jobs moved" value={count(disruption.changes.length)} />
+                <Kpi label="Jobs moved" value={`${count(disruption.changes.filter((c) => Object.keys(c.diff).some((k) => k !== "bay")).length)}${disruption.changes.some((c) => Object.keys(c.diff).every((k) => k === "bay")) ? ` (+${disruption.changes.filter((c) => Object.keys(c.diff).every((k) => k === "bay")).length} bay swaps)` : ""}`} />
               </div>
+              {(() => {
+                const key = (l: SourcingTuple) => `${l[0]}|${l[1]}|${l[2]}|${l[3]}`;
+                const was = new Set(disruption.previous_sourcing.map(key));
+                const now = new Set(disruption.new_sourcing.map(key));
+                const out = disruption.previous_sourcing.filter((l) => !now.has(key(l)));
+                const into = disruption.new_sourcing.filter((l) => !was.has(key(l)));
+                const fmt = (l: SourcingTuple) => `${l[2]} × ${l[1]} from ${l[0]} (arrives ${clock(l[3])})`;
+                return (
+                  <p className="rc-muted">
+                    {out.length || into.length
+                      ? `Sourcing changed: ${out.map(fmt).join("; ") || "nothing dropped"} → ${into.map(fmt).join("; ") || "nothing added"}.`
+                      : "The same parts are sourced from the same places, only the arrival times moved."}
+                    {disruption.changes.length === 0 && " No job is affected, so the schedule stays as it is."}
+                  </p>
+                );
+              })()}
               {disruption.changes.length > 0 && (
                 <div className="rc-table-scroll">
                   <table className="rc-table">
@@ -733,9 +790,16 @@ function RecoveryCenter() {
         {s.events.length === 0 ? (
           <p className="rc-muted">No activity yet. Generate a recovery plan to begin.</p>
         ) : (
-          <ul className="rc-log">
-            {[...s.events].reverse().map((e, i) => (
-              <li key={`${i}-${e}`} className={e.startsWith("DISRUPTION") ? "rc-log-bad" : ""}>{e}</li>
+          <ul className="rc-log rc-audit">
+            {(s.audit?.length
+              ? [...s.audit].reverse().map((a) => ({ key: `${a.at}-${a.text}`, at: a.at, kind: a.kind, text: a.text }))
+              : [...s.events].reverse().map((e, i) => ({ key: `${i}-${e}`, at: "", kind: e.startsWith("DISRUPTION") ? "disruption" : "approved", text: e }))
+            ).map((a) => (
+              <li key={a.key} className={a.kind === "disruption" ? "rc-log-bad" : ""}>
+                {a.at && <time>{a.at}</time>}
+                <span className={`rc-audit-kind rc-audit-${a.kind}`}>{a.kind === "approved" ? "Approved" : a.kind === "replan" ? "Replan approved" : "Disruption"}</span>
+                {a.text}
+              </li>
             ))}
           </ul>
         )}
