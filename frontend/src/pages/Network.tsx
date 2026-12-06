@@ -2,6 +2,8 @@ import { AlertTriangle, ArrowRight, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import NetworkGraph from "../components/network/NetworkGraph";
+import type { PlannedTransfer } from "../components/network/NetworkGraph";
+import { useOperationsState } from "../hooks/useOperationsState";
 import { LoadingBars } from "../components/ui/Loading";
 import { api } from "../services/api";
 import type { NetworkResponse, NetworkStatus } from "../types/network";
@@ -20,6 +22,24 @@ function Network() {
   const [filter, setFilter] = useState<NetworkStatus | "all">("all");
   const [version, setVersion] = useState(0);
   const [focus, setFocus] = useState<string | null>(null);
+  const { state: ops } = useOperationsState(20000);
+  const planned = useMemo<PlannedTransfer[] | null>(() => {
+    const o = ops.data;
+    if (!o?.approved) return null;
+    const home = o.source?.dealer ?? o.home;
+    const m = new Map<string, PlannedTransfer>();
+    for (const r of o.approved.sourcing) {
+      if (!r.feasible) continue;
+      for (const l of r.lines) {
+        const t = m.get(l.dealer) ?? { from: l.dealer, fromName: l.dealer_name, to: home, units: 0, parts: 0, eta: 0 };
+        t.units += l.qty;
+        t.parts += 1;
+        t.eta = Math.max(t.eta, l.eta);
+        m.set(l.dealer, t);
+      }
+    }
+    return [...m.values()];
+  }, [ops.data]);
 
   useEffect(() => {
     const c = new AbortController();
@@ -66,7 +86,7 @@ function Network() {
 
       <section className="dashboard-panel">
         <div className="dashboard-panel-heading"><div><span className="dashboard-panel-eyebrow">NETWORK MAP</span><h2>Who can supply whom</h2></div></div>
-        <NetworkGraph data={d} active={focus} onPick={setFocus} />
+        <NetworkGraph data={d} active={focus} onPick={setFocus} planned={planned} />
       </section>
 
       <section className="dashboard-panel">

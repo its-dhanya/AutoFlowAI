@@ -508,3 +508,21 @@ body { font-size: 14px; line-height: 1.5; }
 .ng-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ng-list { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } .ng-list small { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .ng-edge { animation: none; } }
+
+/* Network graph: modes, contested, legend */
+.ng-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 14px; }
+.ng-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: #eef0f6; }
+.ng-toggle button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; color: var(--ink); }
+.ng-toggle button.on { background: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(91, 76, 230, .3); }
+.ng-toggle button:disabled { opacity: .45; cursor: not-allowed; }
+.ng-planned { stroke-dasharray: none; stroke: #5b4ce6; stroke-opacity: .9; animation: none; }
+.ng-contested { stroke: #ea580c; }
+.ng-halo-hot { fill: #ea580c; opacity: .28; animation: ng-pulse 1.4s ease-in-out infinite; }
+@keyframes ng-pulse { 50% { opacity: .08; } }
+.ng-label rect { fill: #fff; stroke: #cfc9ff; } .ng-label text { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.ng-legend { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12px; color: var(--muted); }
+.ng-legend li { display: flex; align-items: center; gap: 8px; }
+.ng-k { display: inline-block; width: 24px; height: 0; border-top: 3px dashed #9b8ff8; } .ng-k-hot { border-top-color: #ea580c; } .ng-k-plan { border-top: 4px solid #5b4ce6; }
+.ng-k-good, .ng-k-bad { width: 12px; height: 12px; border: 0; border-radius: 50%; margin-right: -4px; } .ng-k-good { background: hsl(120 70% 48%); } .ng-k-bad { background: hsl(0 70% 48%); }
+.ng-caption { margin: 8px 0 0; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .ng-halo-hot { animation: none; } }
