@@ -208,7 +208,7 @@ technician or bay, skills, bay types, shifts, parts ready, stock accounting, Z3)
 - Not built yet: persistent multi-day scheduling/recovery.
 
 ## AI assistant (Module G)
-`/assistant` in the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
+The "Ask AI" chat in the corner of every page of the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
 read-only backend tools (blocked orders, order detail, why a source was chosen, sourcing options for an order,
 qualified technicians, network stock, KPIs, a transfer-delay what-if run on a copy). Every reply lists the tool calls
 it made. The system prompt forbids stating anything a tool did not return.
