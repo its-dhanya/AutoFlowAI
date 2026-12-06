@@ -31,7 +31,8 @@ against each other's spare stock, `GET /api/network`), the AI assistant and guid
 
 - `bench/disruption_robustness.py` applies random disruptions (delayed transfer, stock unavailable, technician
   leaves) to an approved plan and checks each replan against the constraint checker and Z3.
-  Latest run: 50 of 50 replans valid and verified (`bench/disruption_results.txt`; dataset CSVs, dealer D1, day 0).
+  Latest runs: 150 of 150 replans valid and Z3-verified: 50 on D1 (seed 7, `bench/disruption_results.txt`) and 100 across
+  D1-D5 (20 each, seeds 11 and 23, `bench/disruption_results_all_dealers.txt`). Dataset CSVs, day 0, no database.
 - `bench/reliability.py` measures run-to-run scheduler stability (`bench/reliability_results.txt`).
 - `pytest tests` covers the planner, sourcing, verification, the read APIs, the simulator and the network view.
 
