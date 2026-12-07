@@ -12,6 +12,7 @@ def _reset_database_state():
 
 def test_engine_uses_cloud_sql_connector_and_is_reused(monkeypatch):
     _reset_database_state()
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("INSTANCE_CONNECTION_NAME", "project:region:instance")
     monkeypatch.setenv("DB_NAME", "autoflow_db")
     monkeypatch.setenv("DB_USER", "autoflow_app")

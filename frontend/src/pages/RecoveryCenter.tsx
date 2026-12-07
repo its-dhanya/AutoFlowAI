@@ -46,7 +46,7 @@ const POLICIES: RecoveryPolicy[] = ["balanced", "fastest", "cheapest"];
 
 type View = "shortages" | "plans" | "schedule";
 
-type Busy = null | "plan" | "approve" | "disrupt" | "approve-replan" | "reset";
+type Busy = null | "plan" | "approve" | "disrupt" | "approve-replan" | "dismiss-replan" | "reset";
 
 function sourceLabel(s: DashboardState["source"]): string {
   if (!s) return "Recovery data";
@@ -170,6 +170,7 @@ function RecoveryCenter() {
   const [selected, setSelected] = useState<RecoveryPolicy>("balanced");
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
+  const [persistenceNotice, setPersistenceNotice] = useState<string | null>(null);
   const [disruption, setDisruption] = useState<DisruptionResponse | null>(null);
   const [chosenView, setView] = useState<View | null>(null);
   // While a replan is pending the backend releases the approved plan; keep it here for the before/after view.
@@ -197,6 +198,7 @@ function RecoveryCenter() {
   const run = async (what: Busy, fn: () => Promise<void>) => {
     setBusy(what);
     setError(null);
+    setPersistenceNotice(null);
     try {
       await fn();
       await refresh();
@@ -216,7 +218,10 @@ function RecoveryCenter() {
     });
   const approve = () =>
     run("approve", async () => {
-      await api.approveRecovery({ policy: selected });
+      const result = await api.approveRecovery({ policy: selected });
+      if (result.durability === "volatile") {
+        setPersistenceNotice("This approval is only in memory and will be lost if the backend restarts.");
+      }
       setPlans(null);
       setView("schedule");
     });
@@ -243,8 +248,17 @@ function RecoveryCenter() {
     });
   const approveReplan = () =>
     run("approve-replan", async () => {
-      await api.approveDisruption();
+      const result = await api.approveDisruption();
+      if (result.durability === "volatile") {
+        setPersistenceNotice("This approval is only in memory and will be lost if the backend restarts.");
+      }
       setDisruption(null);
+    });
+  const dismissReplan = () =>
+    run("dismiss-replan", async () => {
+      await api.dismissDisruption();
+      setDisruption(null);
+      setBefore(null);
     });
   const reset = (dealer?: string) =>
     run("reset", async () => {
@@ -307,7 +321,7 @@ function RecoveryCenter() {
             onChange={(e) => {
               if (
                 !s.approved ||
-                window.confirm(`Switch to ${e.target.value}? The approved plan for ${s.home} is discarded.`)
+                window.confirm(`Switch to ${e.target.value}? Saved plans are preserved; volatile in-memory plans may be lost.`)
               )
                 reset(e.target.value);
             }}
@@ -365,6 +379,9 @@ function RecoveryCenter() {
           <button className="rc-primary" type="button" onClick={approveReplan} disabled={busy !== null}>
             Approve replan
           </button>
+          <button className="rc-secondary" type="button" onClick={dismissReplan} disabled={busy !== null}>
+            Dismiss
+          </button>
         </section>
       )}
 
@@ -372,6 +389,13 @@ function RecoveryCenter() {
         <section className="rc-alert rc-alert-error" role="alert">
           <AlertTriangle size={18} aria-hidden="true" />
           <div>{error}</div>
+        </section>
+      )}
+
+      {persistenceNotice && (
+        <section className="rc-alert" role="status">
+          <CircleAlert size={18} aria-hidden="true" />
+          <div>{persistenceNotice}</div>
         </section>
       )}
 
@@ -760,7 +784,7 @@ function RecoveryCenter() {
                   {busy === "approve-replan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <BadgeCheck size={15} />}
                   Approve replan
                 </button>
-                <button className="dashboard-button" type="button" onClick={() => setDisruption(null)} disabled={busy !== null}>
+                <button className="dashboard-button" type="button" onClick={dismissReplan} disabled={busy !== null}>
                   Dismiss
                 </button>
                 <span className="rc-muted">Changed jobs are outlined on the schedule above.</span>

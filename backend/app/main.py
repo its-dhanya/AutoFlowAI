@@ -24,6 +24,7 @@ from .db.connection import (
     shutdown_database,
     test_connection,
 )
+from .db.repositories.recovery import ReservationConflict
 from .schemas.read import ApiErrorResponse, ValidationErrorDetail
 from .services.errors import ResourceNotFound
 
@@ -31,6 +32,7 @@ from .services.errors import ResourceNotFound
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     from . import orchestrator, data as _data
+    orchestrator.restore_persisted()
     orchestrator.warm_recovery()
     orchestrator.warm_utilization([d for d in _data.DEALERS if d.startswith("D")])
     try:
@@ -99,6 +101,22 @@ async def database_unavailable(
             ApiErrorResponse(
                 detail="Database unavailable",
                 code="database_unavailable",
+            )
+        ),
+    )
+
+
+@app.exception_handler(O.RecoveryPersistenceError)
+async def recovery_persistence_error(
+    _: Request,
+    exc: O.RecoveryPersistenceError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content=jsonable_encoder(
+            ApiErrorResponse(
+                detail=str(exc),
+                code="recovery_persistence_failed",
             )
         ),
     )
@@ -195,10 +213,12 @@ def plan(body: Plan = Plan()):
 @app.post("/api/recovery/approve")
 def approve(body: Approve):
     try:
-        O.approve(body.policy, body.weights)
+        _, durability = O.approve_with_durability(body.policy, body.weights)
+    except ReservationConflict as e:
+        raise HTTPException(409, str(e))
     except ValueError as e:
         raise HTTPException(409, str(e))
-    return {"ok": True}
+    return {"ok": True, "durability": durability}
 
 
 @app.post("/api/disruption")
@@ -213,10 +233,26 @@ def disruption(body: Disrupt):
 @app.post("/api/disruption/approve")
 def approve_pending():
     try:
-        O.approve_pending()
+        _, durability = O.approve_pending_with_durability()
+    except ReservationConflict as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+    return {"ok": True, "durability": durability}
+
+
+@app.post("/api/disruption/dismiss")
+def dismiss_pending():
+    try:
+        O.dismiss_pending()
     except ValueError as e:
         raise HTTPException(409, str(e))
     return {"ok": True}
+
+
+@app.get("/api/recovery/history")
+def recovery_history():
+    return O.recovery_history()
 
 
 class Ask(BaseModel):
@@ -262,7 +298,15 @@ def network():
 @app.post("/api/reset")
 def reset(body: Optional[Reset] = None):
     try:
-        O.reset(body.source if body else None, body.day if body else None, body.dealer if body else None)
+        explicit_reset = body is None or all(
+            value is None for value in (body.source, body.day, body.dealer)
+        )
+        O.reset(
+            body.source if body else None,
+            body.day if body else None,
+            body.dealer if body else None,
+            supersede_current=explicit_reset,
+        )
     except ValueError as e:
         raise HTTPException(409, str(e))
     O.warm_recovery()

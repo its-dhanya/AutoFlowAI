@@ -20,6 +20,7 @@ export interface RecoveryHistoryEntry {
   policy: string;
   kpis: KpiSnapshot;
   trigger: string;
+  status?: "active" | "pending_replan" | "superseded" | "released";
 }
 
 export interface DashboardHistoricalKpis {

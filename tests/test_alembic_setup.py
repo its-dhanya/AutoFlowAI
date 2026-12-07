@@ -24,6 +24,7 @@ EXPECTED_TABLES = {
     "transfer_matrix",
     "vehicles",
 }
+PERSISTENCE_TABLES = {"recovery_approvals", "recovery_replans"}
 
 
 def _config(output_buffer=None):
@@ -31,16 +32,18 @@ def _config(output_buffer=None):
 
 
 def test_alembic_target_metadata_contains_every_source_table():
-    assert set(target_metadata.tables) == EXPECTED_TABLES
+    assert EXPECTED_TABLES <= set(target_metadata.tables)
+    assert PERSISTENCE_TABLES <= set(target_metadata.tables)
 
 
 def test_initial_revision_is_valid_and_has_no_parent():
     script = ScriptDirectory.from_config(_config())
     revisions = list(script.walk_revisions())
 
-    assert [r.revision for r in revisions] == ["c4e8a1f2d7b3", "b7d3c9e6a412"]
+    assert [r.revision for r in revisions] == ["e5c6216f5a90", "c4e8a1f2d7b3", "b7d3c9e6a412"]
     assert revisions[-1].down_revision is None
-    assert revisions[0].down_revision == "b7d3c9e6a412"
+    assert revisions[0].down_revision == "c4e8a1f2d7b3"
+    assert revisions[1].down_revision == "b7d3c9e6a412"
 
 
 def test_part_delay_revision_adds_part_id():
@@ -60,9 +63,9 @@ def test_upgrade_and_downgrade_render_as_postgresql_sql():
     command.upgrade(_config(upgrade_sql), "head", sql=True)
     upgrade = upgrade_sql.getvalue()
     created_tables = {
-        table for table in EXPECTED_TABLES if f"CREATE TABLE {table} " in upgrade
+        table for table in EXPECTED_TABLES | PERSISTENCE_TABLES if f"CREATE TABLE {table} " in upgrade
     }
-    assert created_tables == EXPECTED_TABLES
+    assert created_tables == EXPECTED_TABLES | PERSISTENCE_TABLES
     assert "CREATE INDEX ix_repair_orders_dealer_day" in upgrade
     assert upgrade.index("CREATE TABLE dealers") < upgrade.index("CREATE TABLE bays")
     assert upgrade.index("CREATE TABLE dealers") < upgrade.index("CREATE TABLE parts")
@@ -74,11 +77,12 @@ def test_upgrade_and_downgrade_render_as_postgresql_sql():
     command.downgrade(_config(downgrade_sql), "head:base", sql=True)
     downgrade = downgrade_sql.getvalue()
     dropped_tables = {
-        table for table in EXPECTED_TABLES if f"DROP TABLE {table}" in downgrade
+        table for table in EXPECTED_TABLES | PERSISTENCE_TABLES if f"DROP TABLE {table}" in downgrade
     }
-    assert dropped_tables == EXPECTED_TABLES
+    assert dropped_tables == EXPECTED_TABLES | PERSISTENCE_TABLES
     assert downgrade.index("DROP TABLE ro_parts") < downgrade.index("DROP TABLE repair_orders")
     assert downgrade.index("DROP TABLE dealers") > downgrade.index("DROP TABLE bays")
+    assert downgrade.index("DROP TABLE recovery_replans") < downgrade.index("DROP TABLE recovery_approvals")
 
 
 def test_migration_foreign_keys_are_declared_before_dependents():

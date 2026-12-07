@@ -9,6 +9,156 @@ log = logging.getLogger(__name__)
 
 # One dealer-day: the demo, or the synthetic dataset from the CSVs or PostgreSQL (see sources.py).
 STATE = sources.load()
+_STATE_LOCK = threading.RLock()
+_BASE_RESERVED_STATE_ID = None
+_BASE_RESERVED = {}
+
+
+class RecoveryPersistenceError(RuntimeError):
+    """A recovery transition is in memory but could not be made durable."""
+
+
+def _persistence_enabled():
+    return (
+        os.getenv("AUTOFLOW_RECOVERY_PERSISTENCE", "1").strip().lower() not in ("0", "false", "off", "no")
+        and sources.ACTIVE.get("source") == "db"
+        and sources.ACTIVE.get("requested") == "db"
+        and not sources.ACTIVE.get("fallback_reason")
+        and sources.db_configured()
+    )
+
+
+def approval_durability():
+    """Describe whether a successful approval is stored durably or only in memory."""
+    return "durable" if _persistence_enabled() else "volatile"
+
+
+def _scope():
+    return sources.ACTIVE["dealer"], int(sources.ACTIVE["day"]), sources.ACTIVE.get("date")
+
+
+def _capture_reserved_base():
+    global _BASE_RESERVED_STATE_ID, _BASE_RESERVED
+    if _BASE_RESERVED_STATE_ID != id(STATE):
+        _BASE_RESERVED_STATE_ID = id(STATE)
+        _BASE_RESERVED = {key: int(row.get("reserved", 0)) for key, row in STATE.get("inv", {}).items()}
+
+
+def _state_snapshot(state):
+    pending = copy.deepcopy(state.get("pending"))
+    if pending:
+        pending.pop("_previous_state", None)
+        pending.pop("_record_id", None)
+    return {
+        "ros": copy.deepcopy(state.get("ros", [])),
+        "techs": copy.deepcopy(state.get("techs", {})),
+        "bays": copy.deepcopy(state.get("bays", {})),
+        "inventory": [
+            {"dealer_id": key[0], "part_id": key[1], "on_hand": int(value["on_hand"]),
+             "damaged": int(value["damaged"])}
+            for key, value in sorted(state.get("inv", {}).items())
+        ],
+        "delays": [[dealer, part, int(minutes)] for (dealer, part), minutes in sorted(state.get("delays", {}).items())],
+        "approved": copy.deepcopy(state.get("approved")),
+        "schedule": copy.deepcopy(state.get("schedule")),
+        "replan_needed": bool(state.get("replan_needed")),
+        "events": copy.deepcopy(state.get("events", [])),
+        "pending": pending,
+    }
+
+
+def _apply_snapshot(snapshot):
+    if not snapshot:
+        return
+    _capture_reserved_base()
+    old_inventory = STATE.get("inv", {})
+    inventory = {}
+    for item in snapshot.get("inventory", []):
+        key = (item["dealer_id"], item["part_id"])
+        inventory[key] = {
+            "on_hand": int(item["on_hand"]),
+            "reserved": _BASE_RESERVED.get(key, int(old_inventory.get(key, {}).get("reserved", 0))),
+            "damaged": int(item["damaged"]),
+        }
+    for key, value in old_inventory.items():
+        if key not in inventory:
+            inventory[key] = {**value, "reserved": _BASE_RESERVED.get(key, int(value.get("reserved", 0)))}
+    STATE.update(
+        ros=copy.deepcopy(snapshot.get("ros", STATE.get("ros", []))),
+        techs=copy.deepcopy(snapshot.get("techs", STATE.get("techs", {}))),
+        bays=copy.deepcopy(snapshot.get("bays", STATE.get("bays", {}))),
+        inv=inventory,
+        delays={(dealer, part): minutes for dealer, part, minutes in snapshot.get("delays", [])},
+        approved=copy.deepcopy(snapshot.get("approved")),
+        schedule=copy.deepcopy(snapshot.get("schedule")),
+        replan_needed=bool(snapshot.get("replan_needed", False)),
+        events=copy.deepcopy(snapshot.get("events", [])),
+        pending=copy.deepcopy(snapshot.get("pending")),
+        proposals=None,
+    )
+
+
+def _apply_persisted_claims(claims):
+    _capture_reserved_base()
+    for key, row in STATE.get("inv", {}).items():
+        row["reserved"] = _BASE_RESERVED.get(key, 0)
+    for claim in claims:
+        key = (claim["dealer_id"], claim["part_id"])
+        if key in STATE.get("inv", {}):
+            STATE["inv"][key]["reserved"] += int(claim["qty"])
+
+
+def _restore_memory_reservations(reserved_before, approved):
+    """Restore pre-dismiss runtime claims plus the approval represented by the restored snapshot."""
+    _capture_reserved_base()
+    for key, row in STATE.get("inv", {}).items():
+        row["reserved"] = int(reserved_before.get(key, _BASE_RESERVED.get(key, 0)))
+    from .db.repositories.recovery import reservations_from_approval
+    for claim in reservations_from_approval(approved):
+        key = (claim["dealer_id"], claim["part_id"])
+        if key in STATE.get("inv", {}):
+            STATE["inv"][key]["reserved"] += int(claim["qty"])
+
+
+def restore_persisted():
+    """Restore the current dealer-day and all active reservations, idempotently."""
+    if not _persistence_enabled():
+        return False
+    from .db.repositories import recovery as recovery_repository
+
+    dealer_id, day_index, _ = _scope()
+    try:
+        view = recovery_repository.read_view(dealer_id=dealer_id, day_index=day_index)
+    except Exception as exc:
+        log.error("Recovery restore failed; continuing with in-memory source state (%s)", type(exc).__name__)
+        return False
+    if view["snapshot"]:
+        _apply_snapshot(view["snapshot"])
+    _apply_persisted_claims(view["claims"])
+    STATE["history"] = view["history"]
+    if STATE.get("pending") and view["pending_replan_id"] is not None:
+        STATE["pending"]["_record_id"] = view["pending_replan_id"]
+        STATE["pending"]["_previous_state"] = view["previous_state"]
+    return bool(view["snapshot"])
+
+
+def recovery_history():
+    if _persistence_enabled():
+        from .db.repositories import recovery as recovery_repository
+        dealer_id, day_index, _ = _scope()
+        try:
+            return recovery_repository.recovery_history(dealer_id=dealer_id, day_index=day_index)
+        except Exception as exc:
+            log.error("Recovery history read failed; returning in-memory history (%s)", type(exc).__name__)
+    return copy.deepcopy(STATE.get("history", []))
+
+
+def _persist_or_raise(message, operation):
+    try:
+        operation()
+    except Exception as exc:
+        log.error("%s; state remains only in memory and may be lost on restart (%s)", message, type(exc).__name__)
+        raise RecoveryPersistenceError(message) from exc
 
 # Solver time budgets. A full plan runs rarely (morning plan, shortage recovery) and benefits from more time:
 # on hard 150-order benchmarks 30 s gives ~3-4x lower weighted lateness than 5 s (bench/quality.py).
@@ -23,14 +173,32 @@ CURRENT_SECONDS = 3.0
 _CURRENT = {}
 
 
-def reset(source=None, day=None, dealer=None):
+def reset(source=None, day=None, dealer=None, *, supersede_current=True):
     """Fresh state. Keeps the current data source, day and dealer unless new ones are given."""
     global STATE
-    STATE = sources.load(source or sources.ACTIVE.get("requested") or sources.ACTIVE["source"],
-                         sources.ACTIVE["day"] if day is None else day,
-                         dealer or sources.ACTIVE["dealer"])
-    _LIVE["last"] = 0.0
-    return STATE
+    with _STATE_LOCK:
+        old_scope = (sources.ACTIVE.get("dealer"), sources.ACTIVE.get("day"))
+        old_persistence_enabled = _persistence_enabled()
+        requested = source or sources.ACTIVE.get("requested") or sources.ACTIVE["source"]
+        STATE = sources.load(requested, sources.ACTIVE["day"] if day is None else day,
+                             dealer or sources.ACTIVE["dealer"])
+        _capture_reserved_base()
+        _LIVE["last"] = 0.0
+        scopes = []
+        new_persistence_enabled = _persistence_enabled()
+        new_scope = (sources.ACTIVE.get("dealer"), sources.ACTIVE.get("day"))
+        if (supersede_current and old_scope[0] is not None and old_scope == new_scope
+                and old_persistence_enabled and new_persistence_enabled):
+            scopes.append(old_scope)
+        if scopes:
+            from .db.repositories import recovery as recovery_repository
+            _persist_or_raise(
+                "Recovery reset could not supersede persisted records",
+                lambda: recovery_repository.supersede_scopes(scopes),
+            )
+        if new_persistence_enabled:
+            restore_persisted()
+        return STATE
 
 
 def arrival(ro):
@@ -120,7 +288,7 @@ def _naive_source(state, det):
 
 def current_schedule(state=None):
     """What the floor looks like before recovery: blocked ROs cannot start."""
-    s = state or STATE
+    s = copy.deepcopy(state if state is not None else STATE)
     det = shortage.detect(s)
     ready = {r["id"]: (None if r["id"] in det["blocked"] else arrival(r)) for r in s["ros"]}
     key = repr((s["ros"], s["techs"], s["bays"], sorted(ready.items())))
@@ -128,7 +296,7 @@ def current_schedule(state=None):
         if len(_CURRENT) > 8:
             _CURRENT.clear()
         _CURRENT[key] = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, time_limit=CURRENT_SECONDS,
-                                        deterministic=True)
+                                         deterministic=True)
     return copy.deepcopy(_CURRENT[key]), ready, det
 
 
@@ -506,7 +674,27 @@ def _fingerprint(s):
                  s["approved"] is None))
 
 
-def approve(policy, weights=None, prev=None, proposal=None):
+def approve(policy, weights=None, prev=None, proposal=None, *, _trigger=None, _replan_id=None):
+    with _STATE_LOCK:
+        return _approve_locked(policy, weights, prev, proposal, _trigger, _replan_id)
+
+
+def approve_with_durability(policy, weights=None, prev=None, proposal=None):
+    """Approve under the state lock and return the persistence outcome for that operation."""
+    with _STATE_LOCK:
+        persistence_enabled = _persistence_enabled()
+        approved = _approve_locked(
+            policy, weights, prev, proposal, persistence_enabled=persistence_enabled
+        )
+        return approved, "durable" if persistence_enabled else "volatile"
+
+
+def _approve_locked(
+    policy, weights=None, prev=None, proposal=None, trigger=None, replan_id=None,
+    persistence_enabled=None,
+):
+    if persistence_enabled is None:
+        persistence_enabled = _persistence_enabled()
     s = STATE
     # Re-approving replaces the previous plan. Release its reservations BEFORE planning, otherwise the new plan
     # is computed against stock the old plan is still holding (and both would stay reserved). Restore on failure.
@@ -514,8 +702,20 @@ def approve(policy, weights=None, prev=None, proposal=None):
     if (proposal is None and prev is None and shown and shown["weights"] == weights and s["approved"] is None
             and shown["key"] == _fingerprint(s)):
         proposal = shown["plans"].get(policy)
-    old = copy.deepcopy({k: s.get(k) for k in ("inv", "approved")})
-    release_approved()
+    rollback_keys = (
+        "inv", "approved", "schedule", "replan_needed", "pending", "events",
+        "history", "audit", "proposals",
+    )
+    old = {key: copy.deepcopy(s[key]) for key in rollback_keys if key in s}
+
+    def restore_approval_state():
+        for key in rollback_keys:
+            if key in old:
+                s[key] = old[key]
+            else:
+                s.pop(key, None)
+
+    _release_approved_in_memory()
     try:
         pl = proposal or plan(policy, weights, prev)
         if pl["violations"]:
@@ -523,7 +723,7 @@ def approve(policy, weights=None, prev=None, proposal=None):
         if not pl["verification"]["verified"]:
             raise ValueError("Z3 could not verify the plan; failed rules: " + "; ".join(pl["verification"]["failed"]))
     except Exception:
-        s.update(old)
+        restore_approval_state()
         raise
     for r in pl["sourcing"]:
         for l in r.get("lines", []):
@@ -531,11 +731,46 @@ def approve(policy, weights=None, prev=None, proposal=None):
     s["approved"] = {"policy": policy, "sourcing": pl["sourcing"], "ready": pl["ready"], "kpis": pl["kpis"]}
     s["replan_needed"] = any(r["id"] not in pl["schedule"] for r in s["ros"])
     s["schedule"] = pl["schedule"]
+    trigger = trigger or "initial shortage"
+    if trigger == "disruption replan":
+        s["pending"] = None
     s["events"].append(f"Approved '{policy}' recovery plan: " + "; ".join(
         f"{l['qty']}× {l['part']} from {l['dealer']}" for r in pl["sourcing"] for l in r.get("lines", [])))
-    s["history"].append({"n": len(s["history"]) + 1, "policy": policy, "kpis": pl["kpis"], "trigger": "initial shortage"})
-    audit("approved", f"Approved the {policy} plan: {pl['kpis']['scheduled']} jobs scheduled, {pl['kpis']['late_orders']} late",
-          scheduled=pl["kpis"]["scheduled"], late=pl["kpis"]["late_orders"], cost=pl["kpis"]["sourcing_cost"])
+    history_entry = {"n": len(s["history"]) + 1, "policy": policy, "kpis": pl["kpis"], "trigger": trigger}
+    s["history"].append(history_entry)
+    audit_kind = "replan" if trigger == "disruption replan" else "approved"
+    audit_text = (
+        f"Approved the replan after the disruption: {pl['kpis']['scheduled']} jobs scheduled, "
+        f"{pl['kpis']['late_orders']} late"
+        if audit_kind == "replan"
+        else f"Approved the {policy} plan: {pl['kpis']['scheduled']} jobs scheduled, {pl['kpis']['late_orders']} late"
+    )
+    audit(audit_kind, audit_text, scheduled=pl["kpis"]["scheduled"], late=pl["kpis"]["late_orders"],
+          cost=pl["kpis"]["sourcing_cost"])
+    if persistence_enabled:
+        from .db.repositories import recovery as recovery_repository
+        dealer_id, day_index, service_date = _scope()
+        payload = {"state": _state_snapshot(s), "kpis": copy.deepcopy(pl["kpis"])}
+        reservations = recovery_repository.reservations_from_approval(s["approved"])
+        try:
+            recovery_repository.persist_approval(
+                dealer_id=dealer_id,
+                day_index=day_index,
+                service_date=service_date,
+                policy=policy,
+                trigger=trigger,
+                payload=payload,
+                reservations=reservations,
+                replan_id=replan_id,
+            )
+        except recovery_repository.ReservationConflict:
+            restore_approval_state()
+            raise
+        except Exception as exc:
+            message = "Recovery approval was not persisted"
+            log.error("%s; state remains only in memory and may be lost on restart (%s)",
+                      message, type(exc).__name__)
+            raise RecoveryPersistenceError(message) from exc
     return s["approved"]
 
 
@@ -547,11 +782,24 @@ def audit(kind, text, **detail):
 
 
 def release_approved():
+    with _STATE_LOCK:
+        had_approval = bool(STATE.get("approved"))
+        if had_approval and _persistence_enabled():
+            from .db.repositories import recovery as recovery_repository
+            dealer_id, day_index, _ = _scope()
+            _persist_or_raise(
+                "Released recovery approval was not persisted",
+                lambda: recovery_repository.release_active(dealer_id=dealer_id, day_index=day_index),
+            )
+        _release_approved_in_memory()
+
+
+def _release_approved_in_memory():
     s = STATE
-    if s["approved"]:
+    if s.get("approved"):
         for r in s["approved"]["sourcing"]:
-            for l in r.get("lines", []):
-                s["inv"][(l["dealer"], l["part"])]["reserved"] -= l["qty"]
+            for line in r.get("lines", []):
+                s["inv"][(line["dealer"], line["part"])]["reserved"] -= line["qty"]
         s["approved"] = None
 
 
@@ -589,16 +837,46 @@ def _check_disruption(s, kind, params, lines):
 
 
 def disrupt(kind, params):
+    with _STATE_LOCK:
+        return _disrupt_transaction(kind, params)
+
+
+def _disrupt_transaction(kind, params):
     s = STATE
     if not s["approved"]:
         raise ValueError("Approve a recovery plan first; disruptions replan against the approved plan.")
     _check_disruption(s, kind, params, [l for r in s["approved"]["sourcing"] for l in r.get("lines", [])])
     snapshot = copy.deepcopy({k: s.get(k) for k in ("inv", "delays", "techs", "approved", "schedule", "events", "pending")})
+    previous_state = _state_snapshot(s)
     try:
-        return _disrupt(s, kind, params)
+        result = _disrupt(s, kind, params)
     except Exception:
         s.update(snapshot)   # leave the approved plan and its reservations exactly as they were
         raise
+    if _persistence_enabled():
+        from .db.repositories import recovery as recovery_repository
+        dealer_id, day_index, service_date = _scope()
+        pending_payload = {"state": _state_snapshot(s), "proposal": copy.deepcopy(s["pending"]["proposal"])}
+        s["pending"]["_previous_state"] = previous_state
+        try:
+            replan_id = recovery_repository.persist_pending_replan(
+                dealer_id=dealer_id,
+                day_index=day_index,
+                service_date=service_date,
+                kind=kind,
+                description=result["description"],
+                payload=pending_payload,
+                previous_state=previous_state,
+            )
+            s["pending"]["_record_id"] = replan_id
+        except Exception as exc:
+            log.error("Pending recovery replan was not persisted; it remains only in memory (%s)", type(exc).__name__)
+            raise RecoveryPersistenceError(
+                "The replan is available in memory but was not persisted and will not survive a restart."
+            ) from exc
+    else:
+        s["pending"]["_previous_state"] = previous_state
+    return result
 
 
 def _disrupt(s, kind, params):
@@ -606,7 +884,7 @@ def _disrupt(s, kind, params):
     prev_lines = [(l["dealer"], l["part"], l["qty"], l["eta"]) for r in s["approved"]["sourcing"] for l in r.get("lines", [])]
     policy = s["approved"]["policy"]
     lines = [l for r in s["approved"]["sourcing"] for l in r.get("lines", [])]
-    release_approved()
+    _release_approved_in_memory()
     if kind == "transfer_delay":
         dealer = params.get("dealer") or (lines[0]["dealer"] if lines else None)
         part = params.get("part") or next(l["part"] for l in lines if l["dealer"] == dealer)
@@ -647,17 +925,29 @@ def _disrupt(s, kind, params):
 
 
 def approve_pending():
+    with _STATE_LOCK:
+        return _approve_pending_locked()
+
+
+def approve_pending_with_durability():
+    """Approve the pending replan and return the persistence outcome atomically."""
+    with _STATE_LOCK:
+        persistence_enabled = _persistence_enabled()
+        approved = _approve_pending_locked(persistence_enabled=persistence_enabled)
+        return approved, "durable" if persistence_enabled else "volatile"
+
+
+def _approve_pending_locked(persistence_enabled=None):
     s = STATE
     p = s.get("pending")
     if not p: raise ValueError("nothing pending")
-    approve(p["policy"], proposal=p["proposal"])
-    s["history"][-1]["trigger"] = "disruption replan"
-    s["pending"] = None
-    if s.get("audit"):
-        s["audit"].pop()      # approve() just logged this as a plain approval; record it once, as a replan
-    k = s["approved"]["kpis"]
-    audit("replan", f"Approved the replan after the disruption: {k['scheduled']} jobs scheduled, {k['late_orders']} late")
-    return s["approved"]
+    return _approve_locked(
+        p["policy"],
+        proposal=p["proposal"],
+        trigger="disruption replan",
+        replan_id=p.get("_record_id"),
+        persistence_enabled=persistence_enabled,
+    )
 
 
 # ---- Network view: every dealer's shortages against every other dealer's spare stock -------------------------
@@ -733,3 +1023,44 @@ def network_overview():
     out = {"day": a["day"], "date": a.get("date") or date, "dealers": out_dealers, "parts": rows, "totals": totals}
     _NETWORK[key] = (time.time(), out)
     return out
+
+
+def dismiss_pending():
+    with _STATE_LOCK:
+        s = STATE
+        pending = s.get("pending")
+        if not pending:
+            raise ValueError("nothing pending")
+        reserved_before = {
+            key: int(row.get("reserved", 0)) for key, row in s.get("inv", {}).items()
+        }
+        previous_state = pending.get("_previous_state")
+        persistence_error = None
+        if _persistence_enabled():
+            from .db.repositories import recovery as recovery_repository
+            dealer_id, day_index, _ = _scope()
+            try:
+                previous_state = recovery_repository.dismiss_replan(
+                    dealer_id=dealer_id,
+                    day_index=day_index,
+                    replan_id=pending.get("_record_id"),
+                )
+            except Exception as exc:
+                log.error("Replan dismissal was not persisted; pending state remains only in memory (%s)", type(exc).__name__)
+                persistence_error = exc
+        if previous_state:
+            _apply_snapshot(previous_state)
+            if _persistence_enabled() and persistence_error is None:
+                if not restore_persisted():
+                    _restore_memory_reservations(reserved_before, STATE.get("approved"))
+            else:
+                _restore_memory_reservations(reserved_before, STATE.get("approved"))
+        else:
+            s["pending"] = None
+            s["approved"] = None
+            s["schedule"] = None
+        if persistence_error is not None:
+            raise RecoveryPersistenceError(
+                "The replan was dismissed in memory but the dismissal was not persisted and may return after a restart."
+            ) from persistence_error
+        return s.get("approved")

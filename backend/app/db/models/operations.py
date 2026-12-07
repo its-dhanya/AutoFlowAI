@@ -9,7 +9,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, Date, ForeignKey, Index, Integer, Numeric, SmallInteger, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Integer, JSON, Numeric, SmallInteger, Text, func, text
 from sqlalchemy.orm import Mapped, Session, mapped_column, relationship
 
 from ..base import Base
@@ -119,6 +119,64 @@ class RepairOrderPart(Base):
 
     repair_order: Mapped[RepairOrder] = relationship(back_populates="required_parts")
     part: Mapped[Part] = relationship(back_populates="repair_order_lines")
+
+
+class RecoveryApproval(Base):
+    """Audit record for an approved plan; status distinguishes active, released, and superseded.
+
+    ``released`` means an explicit release ended the plan. ``superseded`` means a replacement
+    approval or reset displaced it. Historical rows are retained in either case.
+    """
+
+    __tablename__ = "recovery_approvals"
+    __table_args__ = (
+        Index(
+            "uq_recovery_approvals_current_scope",
+            "dealer_id",
+            "day_index",
+            unique=True,
+            postgresql_where=text("status IN ('active', 'pending_replan')"),
+            sqlite_where=text("status IN ('active', 'pending_replan')"),
+        ),
+        Index("ix_recovery_approvals_scope_created", "dealer_id", "day_index", "created_at"),
+    )
+
+    approval_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    dealer_id: Mapped[str] = mapped_column(Text, nullable=False)
+    day_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    service_date: Mapped[str | None] = mapped_column(Text, nullable=True)
+    policy: Mapped[str] = mapped_column(Text, nullable=False)
+    trigger: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    reservations: Mapped[list] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[object] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class RecoveryReplan(Base):
+    """A disruption replan proposal and its approval/dismissal audit status."""
+
+    __tablename__ = "recovery_replans"
+    __table_args__ = (
+        Index("ix_recovery_replans_scope_status", "dealer_id", "day_index", "status"),
+        Index("ix_recovery_replans_approval", "approval_id"),
+    )
+
+    replan_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    approval_id: Mapped[int | None] = mapped_column(ForeignKey("recovery_approvals.approval_id"), nullable=True)
+    resolved_approval_id: Mapped[int | None] = mapped_column(
+        ForeignKey("recovery_approvals.approval_id"), nullable=True
+    )
+    dealer_id: Mapped[str] = mapped_column(Text, nullable=False)
+    day_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    service_date: Mapped[str | None] = mapped_column(Text, nullable=True)
+    kind: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    previous_state: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[object] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    resolved_at: Mapped[object | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Disruption(Base):
