@@ -268,12 +268,13 @@ def read_view(*, dealer_id: str, day_index: int) -> dict:
         claims = []
         claim_rows = session.execute(
             select(RecoveryApproval).where(
-                RecoveryApproval.status.in_(("active", "pending_replan"))
+                RecoveryApproval.status.in_(("active", "pending_replan")),
+                RecoveryApproval.day_index == day_index,
             )
         ).scalars().all()
         for row in claim_rows:
-            # A pending replan releases its old claim for its own replacement plan,
-            # but other dealer-days must not consume stock dismissal could restore.
+            # A pending replan releases its claim for its own replacement plan. Other dealers
+            # on this day still consume shared stock; claims on other days are out of this view.
             if row.status == "active" or (row.dealer_id, row.day_index) != (dealer_id, day_index):
                 claims.extend(row.reservations or [])
 

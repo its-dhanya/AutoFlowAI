@@ -321,7 +321,7 @@ function RecoveryCenter() {
             onChange={(e) => {
               if (
                 !s.approved ||
-                window.confirm(`Switch to ${e.target.value}? The approved plan for ${s.home} is discarded.`)
+                window.confirm(`Switch to ${e.target.value}? Saved plans are preserved; volatile in-memory plans may be lost.`)
               )
                 reset(e.target.value);
             }}
@@ -784,7 +784,7 @@ function RecoveryCenter() {
                   {busy === "approve-replan" ? <LoaderCircle className="dashboard-spinner" size={15} /> : <BadgeCheck size={15} />}
                   Approve replan
                 </button>
-                <button className="dashboard-button" type="button" onClick={() => setDisruption(null)} disabled={busy !== null}>
+                <button className="dashboard-button" type="button" onClick={dismissReplan} disabled={busy !== null}>
                   Dismiss
                 </button>
                 <span className="rc-muted">Changed jobs are outlined on the schedule above.</span>

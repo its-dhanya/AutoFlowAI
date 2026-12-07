@@ -108,6 +108,18 @@ def _apply_persisted_claims(claims):
             STATE["inv"][key]["reserved"] += int(claim["qty"])
 
 
+def _restore_memory_reservations(reserved_before, approved):
+    """Restore pre-dismiss runtime claims plus the approval represented by the restored snapshot."""
+    _capture_reserved_base()
+    for key, row in STATE.get("inv", {}).items():
+        row["reserved"] = int(reserved_before.get(key, _BASE_RESERVED.get(key, 0)))
+    from .db.repositories.recovery import reservations_from_approval
+    for claim in reservations_from_approval(approved):
+        key = (claim["dealer_id"], claim["part_id"])
+        if key in STATE.get("inv", {}):
+            STATE["inv"][key]["reserved"] += int(claim["qty"])
+
+
 def restore_persisted():
     """Restore the current dealer-day and all active reservations, idempotently."""
     if not _persistence_enabled():
@@ -161,7 +173,7 @@ CURRENT_SECONDS = 3.0
 _CURRENT = {}
 
 
-def reset(source=None, day=None, dealer=None):
+def reset(source=None, day=None, dealer=None, *, supersede_current=True):
     """Fresh state. Keeps the current data source, day and dealer unless new ones are given."""
     global STATE
     with _STATE_LOCK:
@@ -173,9 +185,11 @@ def reset(source=None, day=None, dealer=None):
         _capture_reserved_base()
         _LIVE["last"] = 0.0
         scopes = []
-        if old_scope[0] is not None and old_persistence_enabled:
-            scopes.append(old_scope)
         new_persistence_enabled = _persistence_enabled()
+        new_scope = (sources.ACTIVE.get("dealer"), sources.ACTIVE.get("day"))
+        if (supersede_current and old_scope[0] is not None and old_scope == new_scope
+                and old_persistence_enabled and new_persistence_enabled):
+            scopes.append(old_scope)
         if scopes:
             from .db.repositories import recovery as recovery_repository
             _persist_or_raise(
@@ -688,7 +702,19 @@ def _approve_locked(
     if (proposal is None and prev is None and shown and shown["weights"] == weights and s["approved"] is None
             and shown["key"] == _fingerprint(s)):
         proposal = shown["plans"].get(policy)
-    old = copy.deepcopy({k: s.get(k) for k in ("inv", "approved")})
+    rollback_keys = (
+        "inv", "approved", "schedule", "replan_needed", "pending", "events",
+        "history", "audit", "proposals",
+    )
+    old = {key: copy.deepcopy(s[key]) for key in rollback_keys if key in s}
+
+    def restore_approval_state():
+        for key in rollback_keys:
+            if key in old:
+                s[key] = old[key]
+            else:
+                s.pop(key, None)
+
     _release_approved_in_memory()
     try:
         pl = proposal or plan(policy, weights, prev)
@@ -697,7 +723,7 @@ def _approve_locked(
         if not pl["verification"]["verified"]:
             raise ValueError("Z3 could not verify the plan; failed rules: " + "; ".join(pl["verification"]["failed"]))
     except Exception:
-        s.update(old)
+        restore_approval_state()
         raise
     for r in pl["sourcing"]:
         for l in r.get("lines", []):
@@ -726,9 +752,8 @@ def _approve_locked(
         dealer_id, day_index, service_date = _scope()
         payload = {"state": _state_snapshot(s), "kpis": copy.deepcopy(pl["kpis"])}
         reservations = recovery_repository.reservations_from_approval(s["approved"])
-        _persist_or_raise(
-            "Recovery approval was not persisted",
-            lambda: recovery_repository.persist_approval(
+        try:
+            recovery_repository.persist_approval(
                 dealer_id=dealer_id,
                 day_index=day_index,
                 service_date=service_date,
@@ -737,8 +762,15 @@ def _approve_locked(
                 payload=payload,
                 reservations=reservations,
                 replan_id=replan_id,
-            ),
-        )
+            )
+        except recovery_repository.ReservationConflict:
+            restore_approval_state()
+            raise
+        except Exception as exc:
+            message = "Recovery approval was not persisted"
+            log.error("%s; state remains only in memory and may be lost on restart (%s)",
+                      message, type(exc).__name__)
+            raise RecoveryPersistenceError(message) from exc
     return s["approved"]
 
 
@@ -999,6 +1031,9 @@ def dismiss_pending():
         pending = s.get("pending")
         if not pending:
             raise ValueError("nothing pending")
+        reserved_before = {
+            key: int(row.get("reserved", 0)) for key, row in s.get("inv", {}).items()
+        }
         previous_state = pending.get("_previous_state")
         persistence_error = None
         if _persistence_enabled():
@@ -1016,7 +1051,10 @@ def dismiss_pending():
         if previous_state:
             _apply_snapshot(previous_state)
             if _persistence_enabled() and persistence_error is None:
-                restore_persisted()
+                if not restore_persisted():
+                    _restore_memory_reservations(reserved_before, STATE.get("approved"))
+            else:
+                _restore_memory_reservations(reserved_before, STATE.get("approved"))
         else:
             s["pending"] = None
             s["approved"] = None

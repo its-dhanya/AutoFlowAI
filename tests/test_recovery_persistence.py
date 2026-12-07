@@ -138,6 +138,25 @@ def test_dismissing_replan_restores_prior_approval_and_persists_dismissed_status
     assert _rows(recovery_db, RecoveryApproval)[0].status == "active"
 
 
+def test_memory_only_dismissal_restores_claims_and_release_never_goes_negative(recovery_db, monkeypatch):
+    monkeypatch.setattr(O, "_persistence_enabled", lambda: False)
+    O.approve("balanced")
+    approved = copy.deepcopy(O.STATE["approved"])
+    reserved_before = {key: row["reserved"] for key, row in O.STATE["inv"].items()}
+
+    O.disrupt("transfer_delay", {"minutes": 180, "from": 0})
+    O.dismiss_pending()
+
+    assert O.STATE["approved"] == approved
+    assert {key: row["reserved"] for key, row in O.STATE["inv"].items()} == reserved_before
+    O.release_approved()
+    assert all(row["reserved"] >= 0 for row in O.STATE["inv"].values())
+    assert all(
+        row["reserved"] == O._BASE_RESERVED.get(key, 0)
+        for key, row in O.STATE["inv"].items()
+    )
+
+
 def test_superseded_approvals_remain_in_history_and_reset_marks_them(recovery_db, monkeypatch):
     O.approve("balanced")
     O.approve("cheapest")
@@ -163,44 +182,62 @@ def test_superseded_approvals_remain_in_history_and_reset_marks_them(recovery_db
     assert [row["status"] for row in response.json()] == ["superseded", "superseded"]
 
 
-def test_switching_scope_supersedes_old_scope_and_restores_target_approval(recovery_db, monkeypatch):
+def test_switching_d1_d2_d1_preserves_each_dealers_approval_and_reservations(recovery_db, monkeypatch):
     O.approve("balanced")
-    target_state = {
-        "ros": [],
-        "techs": {},
-        "bays": {},
-        "inventory": [],
-        "delays": [],
-        "approved": {"policy": "fastest", "sourcing": [], "ready": {}, "kpis": {}},
-        "schedule": {},
-        "replan_needed": False,
-        "events": [],
-        "pending": None,
-    }
-    recovery_repository.persist_approval(
-        dealer_id="OTHER-DEALER",
-        day_index=999,
-        service_date=None,
-        policy="fastest",
-        trigger="initial shortage",
-        payload={"state": target_state, "kpis": {}},
-        reservations=[],
-    )
+    dealer1 = sources.ACTIVE["dealer"]
+    approval1 = copy.deepcopy(O.STATE["approved"])
+    reservations1 = {key: row["reserved"] for key, row in O.STATE["inv"].items()}
 
     original_load = sources.load
 
-    def target_scope_load(source=None, day=None, dealer=None):
+    def scoped_db_load(source=None, day=None, dealer=None):
         state = original_load("demo")
         sources.ACTIVE.update(
-            source="db", requested="db", dealer="OTHER-DEALER", day=999, date=None
+            source="db", requested="db", dealer=dealer or dealer1,
+            day=0 if day is None else day, date=None, fallback_reason=None,
         )
         return state
 
-    monkeypatch.setattr(sources, "load", target_scope_load)
-    O.reset(source="db", day=999, dealer="OTHER-DEALER")
+    monkeypatch.setattr(sources, "load", scoped_db_load)
+    dealer2 = "D2" if dealer1 != "D2" else "D1"
+    main.reset(main.Reset(dealer=dealer2))
+    assert O.STATE["approved"] is None
+    approvals = _rows(recovery_db, RecoveryApproval)
+    assert [(row.dealer_id, row.status) for row in approvals] == [(dealer1, "active")]
 
-    assert [row.status for row in _rows(recovery_db, RecoveryApproval)] == ["superseded", "active"]
-    assert O.STATE["approved"]["policy"] == "fastest"
+    main.reset(main.Reset(dealer=dealer1))
+    assert json.loads(json.dumps(O.STATE["approved"])) == json.loads(json.dumps(approval1))
+    assert {key: row["reserved"] for key, row in O.STATE["inv"].items()} == reservations1
+    approvals = _rows(recovery_db, RecoveryApproval)
+    assert [(row.dealer_id, row.status) for row in approvals] == [(dealer1, "active")]
+    assert sum(row.status == "active" and row.dealer_id == dealer1 and row.day_index == 0
+               for row in approvals) == 1
+
+
+def test_explicit_reset_supersedes_only_current_dealer_day(recovery_db, monkeypatch):
+    O.approve("balanced")
+    dealer = sources.ACTIVE["dealer"]
+    assert _rows(recovery_db, RecoveryApproval)[0].status == "active"
+    original_load = sources.load
+
+    def local_db_load(source=None, day=None, dealer=None):
+        state = original_load("demo")
+        sources.ACTIVE.update(
+            source="db", requested="db", dealer=dealer or O.data.HOME,
+            day=0 if day is None else day, date=None, fallback_reason=None,
+        )
+        return state
+
+    monkeypatch.setattr(sources, "load", local_db_load)
+
+    main.reset()
+
+    approval = _rows(recovery_db, RecoveryApproval)[0]
+    assert approval.dealer_id == dealer
+    assert approval.day_index == 0
+    assert approval.status == "superseded"
+    assert O.STATE["approved"] is None
+    assert all(row["reserved"] >= 0 for row in O.STATE["inv"].values())
 
 
 def test_explicit_release_is_recorded_as_released_and_stays_distinct_from_superseded(recovery_db):
@@ -368,7 +405,33 @@ def test_duplicate_reservation_entries_are_aggregated_for_capacity_check(recover
     assert _rows(recovery_db, RecoveryApproval) == []
 
 
-def test_existing_active_claim_cannot_be_double_reserved(recovery_db):
+def test_read_view_keeps_same_day_claims_but_excludes_claims_from_other_days(recovery_db):
+    same_day_claim = {"dealer_id": "D2", "part_id": "BP-100", "qty": 2}
+    other_day_claim = {"dealer_id": "D3", "part_id": "BP-100", "qty": 4}
+    with recovery_db.begin() as session:
+        session.add_all(
+            RecoveryApproval(
+                dealer_id=dealer,
+                day_index=day,
+                policy="balanced",
+                trigger="initial shortage",
+                status="active",
+                payload={"state": {}, "kpis": {}},
+                reservations=[claim],
+            )
+            for dealer, day, claim in (
+                ("D2", 0, same_day_claim),
+                ("D3", 1, other_day_claim),
+            )
+        )
+
+    day_zero = recovery_repository.read_view(dealer_id=O.data.HOME, day_index=0)
+    day_one = recovery_repository.read_view(dealer_id=O.data.HOME, day_index=1)
+    assert day_zero["claims"] == [same_day_claim]
+    assert day_one["claims"] == [other_day_claim]
+
+
+def test_existing_active_claim_cannot_be_double_reserved(recovery_db, monkeypatch):
     proposal = O.plan("balanced")
     reservations = recovery_repository.reservations_from_approval(proposal)
     claim = reservations[0]
@@ -387,8 +450,23 @@ def test_existing_active_claim_cannot_be_double_reserved(recovery_db):
             )
         )
 
-    with pytest.raises(O.RecoveryPersistenceError):
+    O.restore_persisted()
+    before = {
+        key: copy.deepcopy(O.STATE.get(key))
+        for key in ("inv", "approved", "schedule", "replan_needed", "pending", "events", "history", "audit", "proposals")
+        if key in O.STATE
+    }
+    with pytest.raises(ReservationConflict):
         O.approve("balanced", proposal=proposal)
+    assert all(O.STATE.get(key) == value for key, value in before.items())
+
+    # The API must surface this domain conflict as 409, while repository failures remain 503.
+    monkeypatch.setattr(O, "plan", lambda *args, **kwargs: proposal)
+    with TestClient(app) as client:
+        response = client.post("/api/recovery/approve", json={"policy": "balanced"})
+    assert response.status_code == 409
+    assert "unreserved units remain" in response.json()["detail"]
+    assert all(O.STATE.get(key) == value for key, value in before.items())
     assert len(_rows(recovery_db, RecoveryApproval)) == 1
 
 
@@ -408,7 +486,7 @@ def test_pending_replan_claim_stays_reserved_against_other_scopes(recovery_db):
     assert _rows(recovery_db, RecoveryApproval)[0].status == "pending_replan"
 
     foreign_view = recovery_repository.read_view(dealer_id="OTHER-DEALER", day_index=999)
-    assert claim in foreign_view["claims"]
+    assert claim not in foreign_view["claims"]
     own_view = recovery_repository.read_view(dealer_id=O.data.HOME, day_index=0)
     assert claim not in own_view["claims"]
 

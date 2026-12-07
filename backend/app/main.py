@@ -24,6 +24,7 @@ from .db.connection import (
     shutdown_database,
     test_connection,
 )
+from .db.repositories.recovery import ReservationConflict
 from .schemas.read import ApiErrorResponse, ValidationErrorDetail
 from .services.errors import ResourceNotFound
 
@@ -213,6 +214,8 @@ def plan(body: Plan = Plan()):
 def approve(body: Approve):
     try:
         _, durability = O.approve_with_durability(body.policy, body.weights)
+    except ReservationConflict as e:
+        raise HTTPException(409, str(e))
     except ValueError as e:
         raise HTTPException(409, str(e))
     return {"ok": True, "durability": durability}
@@ -231,6 +234,8 @@ def disruption(body: Disrupt):
 def approve_pending():
     try:
         _, durability = O.approve_pending_with_durability()
+    except ReservationConflict as e:
+        raise HTTPException(409, str(e))
     except ValueError as e:
         raise HTTPException(409, str(e))
     return {"ok": True, "durability": durability}
@@ -293,7 +298,15 @@ def network():
 @app.post("/api/reset")
 def reset(body: Optional[Reset] = None):
     try:
-        O.reset(body.source if body else None, body.day if body else None, body.dealer if body else None)
+        explicit_reset = body is None or all(
+            value is None for value in (body.source, body.day, body.dealer)
+        )
+        O.reset(
+            body.source if body else None,
+            body.day if body else None,
+            body.dealer if body else None,
+            supersede_current=explicit_reset,
+        )
     except ValueError as e:
         raise HTTPException(409, str(e))
     O.warm_recovery()
