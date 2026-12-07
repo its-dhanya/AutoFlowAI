@@ -38,7 +38,21 @@ def _flag(v):
 
 
 def db_configured():
-    return bool(os.getenv("DATABASE_URL") or os.getenv("INSTANCE_CONNECTION_NAME"))
+    database_url = os.getenv("DATABASE_URL")
+    if database_url:
+        from sqlalchemy.engine import make_url
+        from sqlalchemy.exc import ArgumentError
+
+        try:
+            backend = make_url(database_url).get_backend_name()
+        except (ArgumentError, ValueError):
+            return False
+        return backend in {"postgresql", "sqlite"}
+
+    required = ("INSTANCE_CONNECTION_NAME", "DB_NAME", "DB_USER", "DB_PASSWORD")
+    if any(not (os.getenv(name) or "").strip() for name in required):
+        return False
+    return (os.getenv("DB_IP_TYPE", "PUBLIC").strip().upper() in {"PUBLIC", "PRIVATE"})
 
 
 def default_source():

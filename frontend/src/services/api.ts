@@ -180,6 +180,9 @@ export const api = {
   approveDisruption: () =>
     post<OkResponse>("/api/disruption/approve"),
 
+  dismissDisruption: () =>
+    post<OkResponse>("/api/disruption/dismiss"),
+
   getScenarios: (signal?: AbortSignal) => request<ScenarioInfo[]>("/api/scenarios", { signal }),
 
   runScenario: (id: string) => post<ScenarioRun>(`/api/scenarios/${id}/run`),

@@ -25,6 +25,8 @@ export interface DisruptionRequest {
 
 export interface OkResponse {
   ok: true;
+  /** Approval persistence outcome; omitted by older/non-approval success endpoints. */
+  durability?: "durable" | "volatile";
 }
 
 export interface ApiErrorResponse {

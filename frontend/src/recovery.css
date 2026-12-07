@@ -130,6 +130,31 @@
   background: #4f51bf;
 }
 
+.rc-secondary {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid #c8c9db;
+  border-radius: 8px;
+  color: #45475d;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rc-secondary:hover:not(:disabled) {
+  background: #f6f6fb;
+}
+
+.rc-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .rc-primary:disabled,
 .dashboard-button:disabled {
   opacity: 0.55;

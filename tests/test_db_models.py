@@ -17,6 +17,8 @@ from backend.app.db.models import (
     Interchange,
     Part,
     PartFitment,
+    RecoveryApproval,
+    RecoveryReplan,
     RepairOrder,
     RepairOrderPart,
     Technician,
@@ -42,10 +44,17 @@ EXPECTED_MODELS = {
     "history_orders": HistoryOrder,
 }
 
+PERSISTENCE_MODELS = {
+    "recovery_approvals": RecoveryApproval,
+    "recovery_replans": RecoveryReplan,
+}
+
 
 def test_all_generated_dataset_models_are_registered():
-    assert set(Base.metadata.tables) == set(EXPECTED_MODELS)
+    assert set(Base.metadata.tables) == set(EXPECTED_MODELS) | set(PERSISTENCE_MODELS)
     for table_name, model in EXPECTED_MODELS.items():
+        assert model.__table__ is Base.metadata.tables[table_name]
+    for table_name, model in PERSISTENCE_MODELS.items():
         assert model.__table__ is Base.metadata.tables[table_name]
 
 
@@ -104,6 +113,8 @@ def test_foreign_keys_reference_registered_source_tables():
         "history_orders.dealer_id": "dealers.dealer_id",
         "history_orders.vehicle_id": "vehicles.vehicle_id",
         "history_orders.disruption_id": "disruptions.disruption_id",
+        "recovery_replans.approval_id": "recovery_approvals.approval_id",
+        "recovery_replans.resolved_approval_id": "recovery_approvals.approval_id",
     }
 
     actual = {}
@@ -119,7 +130,7 @@ def test_foreign_keys_reference_registered_source_tables():
 def test_only_actual_nullable_csv_columns_are_nullable():
     nullable_columns = {
         f"{table.name}.{column.name}"
-        for table in Base.metadata.tables.values()
+        for table in (Base.metadata.tables[name] for name in EXPECTED_MODELS)
         for column in table.columns
         if column.nullable
     }
