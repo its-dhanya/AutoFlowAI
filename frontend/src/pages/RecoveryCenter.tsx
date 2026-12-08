@@ -135,8 +135,8 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
     <div className="rc-decision">
       <div className="rc-decision-head">
         <Sparkles size={15} aria-hidden="true" />
-        Schedule-aware sourcing · {d.options_evaluated} source mixes scheduled and costed
-        {d.search === "exhaustive" ? " (all of them)" : ""}
+        Schedule-aware sourcing · {d.options_evaluated} source mixes tried
+        {d.search === "exhaustive" ? " (all of them)" : ""}, the best ones fully scheduled
       </div>
       <table className="rc-table rc-table-compact">
         <thead>
@@ -157,7 +157,7 @@ function DecisionNote({ plan }: { plan: RecoveryPolicyPlan }) {
         </tbody>
       </table>
       <p className="rc-muted">
-        Lateness priced at ₹{d.rs_per_weighted_late_min} per minute × urgency weight (1 / 3 / 6).
+        Finishing more cars today comes first; among equal options, lateness is priced at ₹{d.rs_per_weighted_late_min} per minute × urgency weight (1 / 3 / 6).
       </p>
       <PriceSensitivity decision={d} />
     </div>

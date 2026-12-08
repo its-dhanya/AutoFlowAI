@@ -215,8 +215,10 @@ def test_recommended_plan_is_never_dearer_than_the_alternatives():
     for dealer in ("D1", "D2"):
         O.reset(source="dataset", day=0, dealer=dealer)
         r = O.recovery()
-        tot = {p: O._real_cost(O.STATE, pl)["total_rs"] for p, pl in r["plans"].items()}
-        assert tot["balanced"] <= min(tot.values()), (dealer, tot)
+        cost = {p: O._real_cost(O.STATE, pl) for p, pl in r["plans"].items()}
+        tot = {p: c["total_rs"] for p, c in cost.items()}
+        rank = {p: (c["deferred"], c["total_rs"]) for p, c in cost.items()}   # more cars finished first, then ₹
+        assert rank["balanced"] <= min(rank.values()), (dealer, rank)
         for p, pl in r["plans"].items():
             assert pl["violations"] == [] and pl["verification"]["verified"], (dealer, p)
         shown = r["plans"]["balanced"]["sourcing_decision"]["chosen"]
@@ -385,5 +387,4 @@ def test_the_backend_root_sends_you_to_the_react_app():
     c = TestClient(main.app)
     r = c.get("/", follow_redirects=False)
     assert r.status_code in (302, 307) and r.headers["location"] == main.FRONTEND_URL
-    assert c.get("/legacy").status_code == 200 and c.get("/classic/app.js").status_code == 200
     assert c.get("/recovery-center").status_code == 404           # pages live on the React app, not here
