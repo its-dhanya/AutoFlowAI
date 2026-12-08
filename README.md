@@ -1,6 +1,6 @@
 # AutoFlow AI: service recovery for car workshops
 
-> **Prototype round submission.** A working prototype on a synthetic five-dealer dataset, not a production deployment.
+> **Prototype round submission:** a working end-to-end prototype on a five-dealer dataset.
 
 **Team Ctrl + Her:** Dhanya Venkatesh, Bhasvati Srishti, Arulmozhi John.
 
