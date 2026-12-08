@@ -6,7 +6,13 @@ const STEPS = [0, 5, 10, 20, 40, 80, 150, 300];
 
 /** How the sourcing choice moves with the price of one late minute. Re-prices the options the planner already tried. */
 export default function PriceSensitivity({ decision }: { decision: SourcingDecision }) {
-  const front = useMemo(() => decision.frontier ?? [], [decision.frontier]);
+  // Finishing more cars today comes first (as in the planner), so the price only chooses among the options that
+  // carry the fewest jobs over to tomorrow.
+  const front = useMemo(() => {
+    const all = decision.frontier ?? [];
+    const fewest = Math.min(...all.map((o) => o.deferred));
+    return all.filter((o) => o.deferred === fewest);
+  }, [decision.frontier]);
   const start = Math.max(0, STEPS.indexOf(decision.rs_per_weighted_late_min));
   const [step, setStep] = useState(start);
   const price = STEPS[step];

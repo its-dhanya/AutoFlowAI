@@ -130,7 +130,7 @@ def test_schedule_aware_sourcing_is_never_worse_than_either_pure_policy():
     sd = r["plans"]["balanced"]["sourcing_decision"]
     assert sd["search"] == "exhaustive" and sd["options_evaluated"] >= 2
     for v in sd["versus"].values():
-        assert sd["chosen"]["total_rs"] <= v["total_rs"]
+        assert (sd["chosen"]["deferred"], sd["chosen"]["total_rs"]) <= (v["deferred"], v["total_rs"])
     b = r["plans"]["balanced"]
     assert b["verification"]["verified"] and b["violations"] == []
     # the final plan's real total also beats each pure policy's real total

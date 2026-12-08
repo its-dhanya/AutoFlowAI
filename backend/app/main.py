@@ -1,11 +1,9 @@
 from contextlib import asynccontextmanager
 import os
-from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
@@ -314,15 +312,8 @@ def reset(body: Optional[Reset] = None):
 
 
 # The React app (frontend/) runs on Vite at http://localhost:5173 and proxies /api here; that is the one address to
-# use. Opening the backend's own root sends you there. The original recovery screens stay at /legacy.
+# use. Opening the backend's own root sends you there.
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
-CLASSIC = Path(__file__).resolve().parents[2] / "frontend" / "classic"
-app.mount("/classic", StaticFiles(directory=CLASSIC), name="classic")
-
-
-@app.get("/legacy")
-def legacy():
-    return FileResponse(CLASSIC / "index.html")
 
 
 @app.get("/", include_in_schema=False)

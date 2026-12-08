@@ -1,257 +1,317 @@
-# AutoFlowAI — ideation-round demo
+# AutoFlow AI: service recovery for car workshops
 
-Working vertical slice of the 15-day plan: shortage detection → compatible-part search → source ranking →
-CP-SAT technician/bay scheduling → manager approval → disruption replanning, with baseline-vs-optimized KPIs.
+> **Prototype round submission.** A working prototype on a synthetic five-dealer dataset, not a production deployment.
 
-## Run the demo
+**Team Ctrl + Her:** Dhanya Venkatesh (optimisation and AI), Bhasvati Srishti (backend and PostgreSQL),
+Arulmozhi John (React frontend).
+
+A customer's car is on the lift, the technician is ready, and the part isn't there. AutoFlow AI finds every job
+that is blocked on parts, sources the missing parts from other dealers and the central warehouse, schedules
+technicians and bays around when those parts actually arrive, proves the plan is legal, and replans in seconds
+when something goes wrong during the day. A manager approves every plan.
+
+- **Detect** blocked repair orders and rank the shortages.
+- **Source** each missing part under three policies: fastest, cheapest and a schedule-aware best trade-off.
+- **Schedule** technicians and bays with OR-Tools CP-SAT, with a greedy plan as a safety net.
+- **Verify** every plan independently with Microsoft Z3 (about 1,000 rules per plan) before it can be approved.
+- **Replan** when a transfer is delayed, a source's stock disappears or a technician leaves, and show exactly
+  which jobs move.
+
+---
+
+## Contents
+
+1. [Quick start](#quick-start)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [How a recovery works](#how-a-recovery-works)
+5. [Configuration](#configuration)
+6. [Database setup (optional)](#database-setup-optional)
+7. [Tests and benchmarks](#tests-and-benchmarks)
+8. [API reference](#api-reference)
+9. [Project layout](#project-layout)
+10. [Assumptions and limits](#assumptions-and-limits)
+
+---
+
+## Quick start
+
+**Prerequisites:** Python 3.11 or newer, Node.js 20.19 or newer (or 22.12+), and `curl`. No database or API key is needed: without
+one, AutoFlow plans from the dataset CSVs in `data/generated/` and the assistant runs in offline mode.
+
+### macOS / Linux
 
 ```bash
+git clone https://github.com/its-dhanya/AutoFlowAI.git
+cd AutoFlowAI
 ./demo.sh
 ```
 
-Starts the API (8000) and the React app (5173), waits until the API answers, resets today's day, pauses the live
-simulator, pre-computes the recovery plans and opens http://localhost:5173/. `./run.sh` starts the same servers
-without the reset. The first plan takes about 20-30 s; `demo.sh` and the app (on first load) compute it ahead of time.
+`demo.sh` creates `.venv`, installs the Python and npm dependencies on first run, starts the API on port 8000 and
+the React app on port 5173, resets the day, pre-computes the recovery plans (20-50 s) and opens
+**http://localhost:5173/**. Stop everything with Ctrl+C.
 
-## How it works
+`./run.sh` starts the same two servers without the reset and pre-computation (the API reloads on code changes).
 
-1. **Detect** blocked jobs: orders whose parts the dealer's own stock cannot cover.
-2. **Source** the missing parts from other dealers and the warehouse (fitment checked, approved alternates considered)
-   under three policies: fastest, cheapest, best trade-off (schedule-aware, prices lateness).
-3. **Schedule** technicians and bays with OR-tools CP-SAT, with a greedy floor so a plan always exists.
-4. **Verify** every plan independently with Z3 (about 1,000 rules) before it can be approved.
-5. **Approve** to reserve the stock; **replan** when a transfer is delayed, a source's stock disappears or a
-   technician leaves, and review exactly which jobs move.
+### Windows (PowerShell)
 
-The React app follows that flow: Control Tower, Recovery Center (shortages, compare and approve, schedule and replan),
-Analytics (before/after impact), plus Repair Orders, Parts Intelligence, Dealer Network (all five dealers' shortages
-against each other's spare stock, `GET /api/network`), the AI assistant and guided demo scenarios.
+```powershell
+git clone https://github.com/its-dhanya/AutoFlowAI.git
+cd AutoFlowAI
+python -m venv .venv
+.venv\Scripts\pip install -r backend\requirements.txt
+cd frontend; npm ci; cd ..
 
-## Evidence
+# terminal 1: API
+.venv\Scripts\python -m uvicorn backend.app.main:app --port 8000
+# terminal 2: React app
+cd frontend; npm run dev -- --port 5173 --strictPort
+```
 
-- `bench/disruption_robustness.py` applies random disruptions (delayed transfer, stock unavailable, technician
-  leaves) to an approved plan and checks each replan against the constraint checker and Z3.
-  Latest runs: 150 of 150 replans valid and Z3-verified: 50 on D1 (seed 7, `bench/disruption_results.txt`) and 100 across
-  D1-D5 (20 each, seeds 11 and 23, `bench/disruption_results_all_dealers.txt`). Dataset CSVs, day 0, no database.
-- `bench/reliability.py` measures run-to-run scheduler stability (`bench/reliability_results.txt`).
-- `pytest tests` covers the planner, sourcing, verification, the read APIs, the simulator and the network view.
+Then open **http://localhost:5173/**. Opening http://localhost:8000/ redirects there too.
 
-## Known limits
+### A two-minute tour
 
-Approvals and replans are held in memory (persistence to Postgres is planned); recovery plans one dealer at a time;
-results are simulated comparisons of the same day planned with and without AutoFlow, not forecasts.
+1. **Control Tower:** today's floor for the selected dealer, with the jobs blocked on parts.
+2. **Recovery Center → Shortages:** the missing parts, by severity. Click **Generate recovery plans**.
+3. **Compare & approve:** fastest, lowest cost and best trade-off side by side, against a first-come, first-served
+   baseline. Expand *Why this source* on any part, drag the price-of-lateness slider, then **Approve**.
+4. **Schedule & replan:** the approved Gantt chart. Click **Delay a transfer by 2 h** to see the replan: which source
+   changed, which jobs moved, and the new plan re-verified. Approve or dismiss it.
+5. **Analytics:** the day with and without AutoFlow. **Dealer Network:** who can supply whom across all five dealers.
+6. **Ask AI** (bottom-right on every page): ask why a source was chosen, or what happens if a transfer is late.
 
-## Phase 6.1: PostgreSQL read APIs
+---
 
-The new read endpoints use the existing Cloud SQL SQLAlchemy session and imported source tables. Start FastAPI
-on port 8000, then run `npm run dev` from `frontend/`; Vite proxies `/api` and `/health` to that backend.
-Override the proxy target with `VITE_DEV_API_PROXY_TARGET` in the frontend environment when FastAPI runs elsewhere.
+## Features
 
-| Endpoint | Contract |
+| Area | What it does |
 |---|---|
-| `GET /api/dashboard?dealer_id=D1` | Dealer counts, inventory health, upcoming disruption counts, and historical KPIs |
-| `GET /api/repair-orders?dealer_id=D1&page=1&page_size=20&urgency=3&q=brake` | Filtered repair orders with `items` and `pagination` |
-| `GET /api/inventory?dealer_id=D1&part_id=BP-100` | Inventory rows with available quantity (`on_hand - reserved - damaged`) |
-| `GET /api/parts/search?oem=BP-100&ro=RO-1003` | Compatible network offers and excluded candidates; approved alternatives require repair-order vehicle fitment |
+| Control Tower | Live view of a dealer's day: orders, blocked jobs, technician load, a repair-order simulator |
+| Shortage detection | Finds orders the dealer's own stock cannot cover; severity, shared shortages, low stock |
+| Compatible parts | Exact fitment plus OEM-approved interchange parts, checked against the vehicle |
+| Three sourcing policies | Fastest, cheapest, and best trade-off, which prices each source mix by its real cost once scheduled |
+| Explanations | Every sourcing decision lists why, and which faster or cheaper options were ruled out |
+| Price of lateness | A slider re-prices the evaluated source mixes and shows where the choice switches |
+| Scheduling | CP-SAT over skills, shifts, bay types, parts-ready times and no double-booking; greedy floor |
+| Formal verification | Z3 proves each plan against about 1,000 rules and names the broken rule if one fails |
+| Approval and reservations | Approving reserves the stock at the source dealers; saved to PostgreSQL when a database is used |
+| Disruption replanning | Transfer delayed, stock unavailable or technician absent; minimal changes, re-verified, approve or dismiss |
+| Analytics | Before/after impact, history trends, a parts heatmap |
+| Dealer Network | Map of which dealers can fill which shortages, with the approved transfers and arrival times |
+| AI assistant | Chat in the corner of every page; answers only from backend tools, lists every tool it called |
+| Demo scenarios | Three scripted scenarios run through the real planner and re-checked independently |
 
-Pagination uses `page >= 1` and `1 <= page_size <= 100`. Invalid parameters return HTTP 422 with
-`{"detail":[{"loc":["query","page"],"msg":"...","type":"..."}],"code":"validation_error"}`. Unknown dealers,
-parts, or repair orders return HTTP 404 with `{"detail":"...","code":"not_found"}`; database failures return
-HTTP 503 without leaking connection details.
+---
 
-This slice is read-only. The older `/api/state` and recovery/approval/disruption endpoints still use the in-memory
-demo state. When part search omits `ro`, it uses the existing D1 home-dealer convention and does not offer
-interchange candidates whose vehicle fitment cannot be verified.
+## Architecture
 
-Dashboard historical on-time rate is calculated from `history_orders.completed_min <= promised_min`; late
-orders and total lateness use the imported `late_min` column, and average turnaround is
-`completed_min - arrival_min`. Technician and bay utilization are returned as `null` because imported source
-tables contain no committed schedule. Technician availability is not inferred: upcoming absence disruptions
-are reported separately. A part search with an order applies the summed duration of matching same-date
-upcoming part-delay disruptions to the transfer ETA; this is a conservative estimate and does not model
-disruption start-time overlap with an individual shipment.
+```mermaid
+flowchart LR
+    subgraph Browser["React app (Vite, TypeScript) :5173"]
+        CT[Control Tower]
+        RC[Recovery Center]
+        AN[Analytics]
+        NW[Dealer Network]
+        RO[Repair Orders / Parts]
+        AI[Ask AI dock]
+    end
 
-## Phase 1: Live repair-order simulator
+    subgraph API["FastAPI backend :8000"]
+        ORC[orchestrator.py<br/>plan, approve, disrupt, replan]
+        SH[shortage.py<br/>detect blocked jobs]
+        PA[parts.py<br/>fitment + interchange]
+        SO[sourcing.py<br/>fastest / cheapest / balanced]
+        SC[scheduler.py<br/>OR-Tools CP-SAT + greedy floor]
+        VE[verify.py<br/>Microsoft Z3 proofs]
+        KP[kpi.py<br/>KPIs and baseline]
+        AS[assistant.py<br/>tool-calling LLM]
+        RD[read API + simulator<br/>dashboard, orders, inventory]
+    end
 
-The simulator writes generated orders to the existing `repair_orders` and `ro_parts`
-tables. It uses the shared SQLAlchemy session factory, existing dealership/vehicle/
-part/fitment records, and service templates from seeded repair orders. It does not
-change inventory, assign resources, or alter existing rows. No migration is needed.
+    subgraph Data["Data sources"]
+        PG[(PostgreSQL / Cloud SQL)]
+        CSV[(Dataset CSVs<br/>data/generated)]
+    end
 
-Set `LIVE_SIMULATOR_INTERVAL_SECONDS` in `.env` to a positive interval in seconds
-(default `30`, maximum `86400`). Start FastAPI as usual:
+    LLM{{LLM provider<br/>Gemini / OpenAI-compatible / Anthropic<br/>optional}}
 
-```powershell
-.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
+    Browser -- "/api via Vite proxy" --> API
+    ORC --> SH --> PA --> SO --> SC --> VE
+    ORC --> KP
+    AS --> ORC
+    AS -.-> LLM
+    ORC <--> PG
+    ORC <--> CSV
+    RD <--> PG
 ```
 
-Generate one order with a stable idempotency key (reuse the same key if retrying):
+The backend reads one dealer-day at a time from PostgreSQL, or from the dataset CSVs when no database is configured
+(`backend/app/sources.py`). Approvals, reservations and replans are saved to PostgreSQL when the database is the
+source; otherwise they live in memory.
 
-```powershell
-Invoke-RestMethod -Method Post `
-  -Uri http://localhost:8000/api/simulator/orders `
-  -Headers @{"Idempotency-Key" = "demo-order-20261204-001"}
+---
+
+## How a recovery works
+
+```mermaid
+flowchart TD
+    A[Repair orders for the day] --> B{Parts in local stock?}
+    B -- yes --> S
+    B -- no --> C[Shortage detection<br/>severity, shared parts]
+    C --> D[Find compatible parts<br/>fitment, approved interchange]
+    D --> E[Source under 3 policies]
+    E --> E1[Fastest]
+    E --> E2[Cheapest]
+    E --> E3[Best trade-off<br/>screen 400 source mixes,<br/>fully schedule the best]
+    E1 & E2 & E3 --> S[Schedule technicians and bays<br/>CP-SAT, parts-ready times]
+    S --> V{Z3 verification<br/>about 1,000 rules}
+    V -- fails --> X[Plan refused,<br/>broken rule named]
+    V -- passes --> M[Manager compares and approves]
+    M --> R[Stock reserved at source dealers]
+    R --> Q{Disruption?<br/>transfer delay, stock gone,<br/>technician absent}
+    Q -- no --> Done[Day runs to plan]
+    Q -- yes --> P[Replan: re-source, keep jobs<br/>where they were when possible]
+    P --> V2{Z3 verification}
+    V2 --> M2[Approve or dismiss the replan]
+    M2 --> R
 ```
 
-Start and pause continuous generation through the API. The optional interval
-overrides the environment value for this server process; omitting it uses the
-environment setting.
+**Best trade-off.** For each source mix it computes *parts + transfer fees + ₹20 per urgency-weighted late minute*,
+and finishing more cars today always ranks first. It screens a fixed 400 mixes with a quick schedule (about 10 ms
+each, so the same data always gives the same shortlist), then runs a full solve on the best few and on each pure
+policy. When the cheapest mix is genuinely best it says so, and the price slider shows the price at which a faster
+mix would win.
 
-```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/simulator/start `
-  -ContentType "application/json" -Body '{"interval_seconds":30}'
-Invoke-RestMethod -Method Get -Uri http://localhost:8000/api/simulator/status
-Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/simulator/pause
+---
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill in what you need. Every setting is optional; `.env` is git-ignored.
+
+| Variable | Purpose |
+|---|---|
+| `INSTANCE_CONNECTION_NAME`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_IP_TYPE` | Cloud SQL connection (Cloud SQL Python Connector, pg8000) |
+| `DATABASE_URL` | Any SQLAlchemy URL instead, e.g. `postgresql+pg8000://user:pass@localhost/autoflow` |
+| `AUTOFLOW_DATA` | `db`, `dataset` or `demo`. Default: `db` when a database is configured, else `dataset` |
+| `AUTOFLOW_DAY` | Which dataset day to plan (default `0`) |
+| `AUTOFLOW_RECOVERY_PERSISTENCE` | `0` keeps approvals and replans in memory only, even on the database (default `1`) |
+| `LIVE_SIMULATOR_INTERVAL_SECONDS` | Interval for the live repair-order simulator (default `30`) |
+| `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_BASE_URL` | Assistant model: `gemini` (free key at aistudio.google.com/apikey) or any OpenAI-compatible service |
+| `ANTHROPIC_API_KEY` | Use Anthropic for the assistant instead |
+| `ASSISTANT_MODEL` | Override the assistant's default model |
+| `VITE_DEV_API_PROXY_TARGET` | Frontend only: where Vite proxies `/api` (default `http://127.0.0.1:8000`) |
+
+Without an LLM key the assistant drives the same backend tools with a keyword router ("offline mode"). It covers
+the suggested questions, but not free-form language, and the chat says so.
+
+---
+
+## Database setup (optional)
+
+The app runs without a database. To use PostgreSQL (local or Cloud SQL):
+
+```bash
+# 1. Point .env at the database (see Configuration), then create the schema
+cd backend && ../.venv/bin/alembic upgrade head && cd ..
+
+# 2. Load the generated dataset (validate first, then import)
+.venv/bin/python -m backend.app.db.ingestion.cli --dry-run
+.venv/bin/python -m backend.app.db.ingestion.cli --execute
+
+# 3. Check the connection
+curl http://localhost:8000/health/db
 ```
 
-The API worker runs outside request handlers. A single order is inserted together
-with all its part lines in one transaction. The required `Idempotency-Key` maps to
-a stable `LIVE-` order ID, so request retries return the existing order instead of
-inserting another. Continuous generation uses a new unique key for each order.
-Generation and insertion outcomes are logged by the backend.
-
-CLI alternative (Ctrl+C pauses the CLI worker):
-
-```powershell
-.venv\Scripts\python.exe -m backend.app.simulator.cli once
-.venv\Scripts\python.exe -m backend.app.simulator.cli once --idempotency-key demo-cli-001
-.venv\Scripts\python.exe -m backend.app.simulator.cli run --interval-seconds 30
-```
-
-Example generated order and its `ro_parts` row (values are illustrative):
-
-```text
-repair_orders:
-  ro_id=LIVE-<stable-id>, dealer_id=D3, vehicle_id=V0001
-  job="Front brake pads", skill="brakes", duration_min=120
-  bay_types="lift", urgency_1to3=3, reason="Breakdown (road call)"
-  date=2026-12-04, day_index=0, arrival_min=135, promised_min=300
-
-ro_parts:
-  ro_id=LIVE-<same-stable-id>, part_id=BP-BRE-OE, qty=2
-```
-
-Confirm live records in PostgreSQL:
+If the app connects as a different database user from the one that ran the migrations, grant it access to the
+recovery tables, or approvals will fail with a 503:
 
 ```sql
-SELECT ro_id, dealer_id, vehicle_id, job, urgency_1to3, date,
-       arrival_min, promised_min
-FROM repair_orders
-WHERE ro_id LIKE 'LIVE-%'
-ORDER BY date DESC, arrival_min DESC;
-
-SELECT ro.ro_id, ro.dealer_id, ro.vehicle_id, ro.job,
-       rp.part_id, p.name AS part_name, rp.qty
-FROM repair_orders AS ro
-LEFT JOIN ro_parts AS rp ON rp.ro_id = ro.ro_id
-LEFT JOIN parts AS p ON p.part_id = rp.part_id
-WHERE ro.ro_id LIKE 'LIVE-%'
-ORDER BY ro.date DESC, ro.arrival_min DESC, rp.part_id;
+GRANT SELECT, INSERT, UPDATE ON recovery_approvals, recovery_replans TO <app_user>;
+GRANT USAGE, SELECT ON SEQUENCE recovery_approvals_approval_id_seq, recovery_replans_replan_id_seq TO <app_user>;
 ```
 
-The existing React Repair Orders page reads the same tables via
-`GET /api/repair-orders`. After generating an order, reload the page, enter the
-returned `dealer_id` in its Dealer ID filter, apply it, and search for the returned
-`LIVE-...` ID. The page does not auto-refresh. Focused simulator tests use isolated
-SQLite databases:
+---
 
-```powershell
-.venv\Scripts\python.exe -m pytest tests\test_live_simulator.py -q
-```
-
-## Run
-```
-./run.sh            # creates .venv, installs deps, serves http://localhost:8000
-.venv/bin/python -m pytest tests/    # backend test suite
-```
-
-## Layout (maps to the 8 modules)
-| File | Module |
-|---|---|
-| `backend/app/data.py` | in-memory state for the legacy demo and recovery workflow |
-| `backend/app/db/repositories/` | PostgreSQL-backed read queries for dashboard, orders, inventory and parts |
-| `backend/app/shortage.py` | A. shortage detection, severity, shared shortages, low stock |
-| `backend/app/parts.py` | B. structured fitment + approved-interchange matching, network search |
-| `backend/app/sourcing.py` | C. exact subset search; fastest / cheapest / balanced; explanations; rejection reasons |
-| `backend/app/scheduler.py` | D. OR-Tools CP-SAT (skills, shifts, bay types, parts-ready, no overlap, lateness + stability objective), independent validator, FIFO baseline |
-| `backend/app/orchestrator.py` | E/F. recovery plan, approval, 3 disruptions, diffing |
-| `backend/app/kpi.py` | H. KPI calculations |
-| `frontend/` | legacy HTML/JS demo and React + Vite + TypeScript application under `frontend/src/` |
-
-## Running the demo
-```bash
-./run.sh          # API on :8000 and the React app on :5173
-```
-Open **http://localhost:5173/**. (The backend's own root redirects there; the original screens are at
-`localhost:8000/legacy`.) Plans are generated in the background after startup, so the first Generate click is instant.
-
-## Demo script
-The **Demo scenarios** page (`/demo`, or `POST /api/scenarios/{primary|transfer_delay|competing}/run`) runs the
-three scenarios from the plan through the real planner and re-checks each result independently (no double-booked
-technician or bay, skills, bay types, shifts, parts ready, stock accounting, Z3). A run resets today's floor.
-1. **Critical parts shortage:** Control Tower shows blocked orders; Recovery Center → Generate compares fastest /
-   lowest cost / best trade-off with the before/after table; approve the Best trade-off plan.
-2. **Transfer delay:** after approving, "Something went wrong?" → a transfer is delayed → review what changed → approve.
-3. **Competing orders:** several orders short of the same part (OIL-NEX-AM on the dataset day) and competing for
-   technicians; units go to the higher-priority order first and the schedule has no clashes.
-4. **AI Assistant:** ask about blocked orders, why a source was chosen, who can do a job; each reply lists the tools used.
-
-## Assumptions / limits (state these honestly)
-- Synthetic data, one day, times in minutes from 08:00. Recovery plans one dealer at a time (switch with the Dealer
-  picker or `POST /api/reset {"dealer": "D2"}`); switching discards the approved plan.
-- Baseline is our own naive rule (see Recovery Center footnote); improvements are simulated, not real-world.
-- Sourcing is exact over compatible offers; transfer fee is flat per shipment.
-- The legacy scheduler and recovery/approval workflow still use in-memory state; database read APIs do not
-  persist schedules, reservations, approvals, or replans.
-- Recovery runs on the database (or the dataset CSVs); approvals, reservations and replans are held in memory and
-  are not written back.
-- Not built yet: persistent multi-day scheduling/recovery.
-
-## AI assistant (Module G)
-The "Ask AI" chat in the corner of every page of the React app, `POST /api/assistant {question, history}`. A language model answers by calling eight
-read-only backend tools (blocked orders, order detail, why a source was chosen, sourcing options for an order,
-qualified technicians, network stock, KPIs, a transfer-delay what-if run on a copy). Every reply lists the tool calls
-it made. The system prompt forbids stating anything a tool did not return.
-
-Pick a provider in `.env`: free Gemini (`LLM_PROVIDER=gemini`, `LLM_API_KEY=` from aistudio.google.com/apikey), any
-OpenAI-compatible service (`LLM_PROVIDER=openai`, `LLM_API_KEY`, `LLM_BASE_URL`), or Anthropic (`ANTHROPIC_API_KEY`).
-`ASSISTANT_MODEL` overrides the default model. Without a key the same tools are driven by a
-keyword router ("offline mode"): it covers the example questions but not free-form language, and the page says so.
-
-## Scheduler benchmark
+## Tests and benchmarks
 
 ```bash
-.venv/bin/python -m bench.bench_scheduler
+.venv/bin/python -m pytest tests -q        # 156 tests, about 8-10 minutes (database tests use SQLite)
+cd frontend && npx tsc -b && npm run lint   # type-check and lint the React app
 ```
 
-Solves 10–200 synthetic repair orders (`bench/gen.py`, placeholder until the calibrated dataset lands) with a
-5-second limit and compares against the first-come-first-served baseline. Multi-day data is planned one day
-at a time; unfinished jobs roll over to the next day. Pass `deterministic=True` to `scheduler.solve` when
-identical output matters (tests, recorded demos).
-
-## Plan quality
-
-```bash
-.venv/bin/python -m bench.quality
-```
-
-Compares first-come-first-served, a priority greedy (roughly a sensible service advisor) and the solver at 5 s,
-30 s and 60 s on 3 random datasets per size. Latest results: `bench/quality_results.txt`.
-On 7 of 9 datasets the solver reaches zero late jobs at every time limit. On the 2 hardest (100 and 150
-orders, dataset 1) results vary a lot between runs, even at 60 s, which is the main open issue.
-Full plans use 30 s and disruption replans 5 s (`orchestrator.PLAN_SECONDS` / `REPLAN_SECONDS`).
-
-## Formal verification (Microsoft Z3)
-
-The optimiser (OR-Tools CP-SAT) finds a plan; [`backend/app/verify.py`](backend/app/verify.py) independently *proves* it legal with
-Z3, a different engine and encoding. Every plan returned by `/api/recovery/plan` and every disruption replan carries a
-`verification` block, and `approve` refuses a plan Z3 cannot verify.
-
-| Check | What Z3 proves | If it fails |
+| Command | What it shows | Latest result |
 |---|---|---|
-| Schedule rules | skill match, bay type, duration, inside shift, parts ready, no technician/bay double-booking | unsat core names the exact rule and job, e.g. `skill\|RO-1003` |
-| Sourcing rules | stock exists at the source, part fits the vehicle, interchange is OEM-approved, units cover the shortage, ETAs match the transfer table, no job starts before its part arrives | names the rule, e.g. `stock\|D3\|BP-100` |
-| Deferral audit | for each deferred job, no free slot exists without moving other jobs | returns the slot (tech, bay, start) as a witness |
+| `.venv/bin/python -m bench.disruption_robustness 50 7 D1` | Random disruptions on an approved plan; each replan checked by the scheduler's validator and Z3 | 150 of 150 replans valid and verified across D1-D5 (`bench/disruption_results*.txt`) |
+| `.venv/bin/python -m bench.quality` | First-come-first-served vs a priority greedy vs the solver at 5/30/60 s | `bench/quality_results.txt` |
+| `.venv/bin/python -m bench.reliability` | Run-to-run stability of the scheduler | `bench/reliability_results.txt` |
+| `.venv/bin/python -m bench.bench_scheduler` | Solve time for 10-200 synthetic orders | printed |
 
-Cost: ~15 ms on the demo, ~1.4 s for a 252-order week (4,469 rules). Tests: `tests/test_verify.py` tampers with plans and checks
-Z3 names the broken rule. Z3's Python API is not thread-safe, so verification is serialised with a lock.
+---
+
+## API reference
+
+The full interactive reference is at **http://localhost:8000/docs** while the API runs. The main endpoints:
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/state` | Today's dealer-day: orders, technicians, bays, approved plan, pending replan |
+| `POST /api/reset` | Reset the day; `{"dealer": "D2"}` switches dealer (saved plans are kept) |
+| `POST /api/recovery/plan` | Generate the three recovery plans with KPIs, explanations and Z3 verification |
+| `POST /api/recovery/approve` | Approve a plan (`{"policy": "balanced"}`) and reserve its stock |
+| `GET /api/recovery/history` | Approved plans for this dealer-day |
+| `POST /api/disruption` | Apply a disruption (`transfer_delay`, `part_unavailable`, `technician_absent`) and propose a replan |
+| `POST /api/disruption/approve` / `dismiss` | Accept or reject the pending replan |
+| `GET /api/network` | Every dealer's shortages against every other dealer's spare stock |
+| `POST /api/assistant` | Ask the assistant (`{question, history}`); the reply lists the tool calls made |
+| `GET /api/scenarios`, `POST /api/scenarios/{id}/run` | Scripted demo scenarios, re-checked independently |
+| `GET /api/dashboard`, `/api/repair-orders`, `/api/inventory`, `/api/parts/search`, `/api/analytics/trends` | Read APIs over PostgreSQL |
+| `POST /api/simulator/orders`, `/start`, `/pause`; `GET /api/simulator/status` | Live repair-order simulator (writes new orders to PostgreSQL) |
+
+Read APIs return 422 with field details for bad parameters, 404 for unknown dealers, parts or orders, and 503
+without connection details if the database is down.
+
+---
+
+## Project layout
+
+```
+backend/app/
+  main.py            FastAPI app and routes
+  orchestrator.py    recovery plan, schedule-aware sourcing, approval, disruptions, replanning
+  shortage.py        A. shortage detection, severity, shared shortages
+  parts.py           B. fitment and approved-interchange matching
+  sourcing.py        C. fastest / cheapest / balanced sourcing with explanations
+  scheduler.py       D. OR-Tools CP-SAT scheduling, validator, first-come-first-served baseline
+  verify.py          Z3 verification of schedules and sourcing
+  kpi.py             KPIs and before/after comparison
+  assistant.py       tool-calling assistant (and offline keyword router)
+  scenarios.py       scripted demo scenarios
+  sources.py         data source selection: PostgreSQL, dataset CSVs or demo
+  db/                SQLAlchemy models, repositories, CSV ingestion, recovery persistence
+  api/, services/, schemas/, simulator/   read APIs and the live simulator
+backend/alembic/     database migrations
+frontend/src/        React app: pages/, components/, services/api.ts, types/
+data/generated/      synthetic five-dealer dataset (CSVs); data/tools/ generator and loaders
+bench/               robustness, quality and reliability benchmarks with saved results
+tests/               pytest suite
+demo/                demo recorder (record_react.mjs) and subtitles
+deck/                pitch deck and its build scripts
+demo.sh, run.sh      one-command start scripts
+```
+
+---
+
+## Assumptions and limits
+
+- **Synthetic data.** Five dealers and a central warehouse, generated and calibrated in `data/tools/`. Times are
+  minutes from 08:00.
+- **One dealer-day at a time.** Switch dealers with the picker or `POST /api/reset {"dealer": "D2"}`.
+- **Simulated impact.** Before/after numbers compare the same day planned with and without AutoFlow. The baseline
+  is our own naive rule (call dealers in order, first come first served), not measured real-world data.
+- **Time-limited solving.** Full plans get 30 s and replans 5 s, so close calls can differ slightly between runs.
+- **Simplified costs.** The transfer fee is flat per shipment, and lateness is priced at ₹20 per urgency-weighted
+  minute (adjustable in the UI).
+- **Persistence.** Approvals and replans are saved only when PostgreSQL is the data source. With the dataset
+  CSVs they are in memory and reset when the API restarts.
+- **Assistant.** It answers only from tool results. Offline mode understands the suggested questions, not free text.

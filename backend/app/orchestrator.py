@@ -437,14 +437,19 @@ def _parts_cost(res):
 # 14:00 anyway, the cheaper part that lands at 13:00 costs nothing in lateness. So for the trade-off plan we score
 # each candidate set of sources by what it really costs once scheduled:
 #     parts + transfer fees  +  LATE_RS_PER_MIN x weighted lateness (urgency weight 1/3/6 x minutes late)
-# and keep the cheapest. Search: the best few combinations per short part under each policy, starting from the
-# best pure strategy (all-fastest, all-cheapest or all-balanced), then improving one part at a time.
+# and keep the cheapest. Search: the best few combinations per short part under each policy. Hundreds of mixes are
+# screened with the quick greedy schedule, then the best few (and each pure policy) are confirmed with a real solve.
 SCHEDULE_AWARE = True
 LATE_RS_PER_MIN = 20      # ₹ per weighted late minute: an urgency-3 job one hour late ~ ₹7,200 of goodwill/loaner cost
 SA_PER_POLICY = 3         # combinations per part taken from each policy's ranking
 SA_EVAL_S = 1.0           # scheduler work budget per evaluation (deterministic, so options compare fairly)
-SA_EXHAUSTIVE = 64        # up to this many source mixes, try them all; beyond, improve one part at a time
+SA_EXHAUSTIVE = 4096      # up to this many source mixes, screen them all; beyond, improve one part at a time
+SA_SCREEN_MAX = 400       # first plans: screen this many mixes (a count, not a time, so the same data gives the same
+                          # shortlist however busy the machine is); ~10 ms each
+SA_SCREEN_CAP_S = 30.0    # safety cap on screening time if the machine is very slow
 SA_BUDGET_S = 8.0        # total time for the search; the final plan still gets its full solve afterwards
+SA_SCREEN_SHARE = 0.35    # replans: share of their budget for quick screening; the rest confirms the finalists
+SA_FINALISTS = 3          # best screened mixes confirmed with a real solve
 
 
 def _frontier(options):
@@ -472,6 +477,32 @@ def _schedule_aware(s, det, weights, prev, workers):
                 if rank == 0:
                     firsts[p].append(seen[key])   # that policy's own first choice for this part
         pools.append(pool)
+    by_id = {r["id"]: r for r in s["ros"]}
+
+    def summarise(res, sched, late):
+        # Ranking ("rank_rs") uses the scheduler's own objective, where a job carried to tomorrow outweighs any
+        # lateness: finishing more cars today comes first. The rupee figures shown price only real lateness.
+        parts = _parts_cost(res)
+        real_late = sum(scheduler.W[by_id[k]["urgency"]] * v["late"] for k, v in sched.items() if not v["deferred"])
+        return {"dealers": sorted({l["dealer"] for r in res for l in r.get("lines", [])}),
+                "real_late": real_late, "deferred": sum(1 for v in sched.values() if v["deferred"]),
+                "parts_rs": parts, "lateness_pts": real_late, "lateness_rs": LATE_RS_PER_MIN * real_late,
+                "total_rs": parts + LATE_RS_PER_MIN * real_late, "rank_rs": parts + LATE_RS_PER_MIN * late}
+
+    # Stage 1, screening: the quick greedy schedule (~10 ms) prices a mix well enough to rank it, so the search can
+    # try hundreds of mixes, e.g. a fast source for the one part an urgent job waits on and cheap sources for the rest.
+    quick = {}
+
+    def qscore(pick):
+        if pick not in quick:
+            res = [pools[k][j] for k, j in enumerate(pick)]
+            sched = scheduler._greedy_plan(s["ros"], s["techs"], s["bays"], _ready(s, det, res),
+                                           tries=scheduler.FLOOR_TRIES)
+            quick[pick] = summarise(res, sched, scheduler.plan_cost(sched, s["ros"]))
+        return quick[pick]["rank_rs"]
+
+    # Stage 2, confirmation: the few best mixes (and each pure policy, for the comparison) get a real 1-second solve,
+    # with the greedy plan as a floor so a starved solve cannot make a mix look worse than it is.
     cache = {}
 
     def score(pick):
@@ -480,60 +511,71 @@ def _schedule_aware(s, det, weights, prev, workers):
             ready = _ready(s, det, res)
             sol = scheduler.solve(s["ros"], s["techs"], s["bays"], ready, prev=prev, workers=workers,
                                   time_limit=SA_EVAL_S, deterministic=True)
-            # A 1-second solve can leave jobs unplaced on a full day; the (deterministic) greedy plan is a floor, so a
-            # starved evaluation cannot make a source mix look worse than it is.
             greedy = scheduler._greedy_plan(s["ros"], s["techs"], s["bays"], ready, tries=scheduler.FLOOR_TRIES)
             c_sol, c_greedy = scheduler.plan_cost(sol["schedule"], s["ros"]), scheduler.plan_cost(greedy, s["ros"])
-            late = min(c_sol, c_greedy)
             best_sched = sol["schedule"] if c_sol <= c_greedy else greedy
-            by_id = {r["id"]: r for r in s["ros"]}
-            real_late = sum(scheduler.W[by_id[k]["urgency"]] * v["late"] for k, v in best_sched.items() if not v["deferred"])
-            cache[pick] = {"dealers": sorted({l["dealer"] for r in res for l in r.get("lines", [])}),
-                           "real_late": real_late, "deferred": sum(1 for v in best_sched.values() if v["deferred"]),
-                           "parts_rs": _parts_cost(res), "lateness_pts": late,
-                           "lateness_rs": LATE_RS_PER_MIN * late,
-                           "total_rs": _parts_cost(res) + LATE_RS_PER_MIN * late}
-        return cache[pick]["total_rs"]
+            cache[pick] = summarise(res, best_sched, min(c_sol, c_greedy))
+        return cache[pick]["rank_rs"]
 
     refs = {p: tuple(f) for p, f in firsts.items()}   # every part sourced by that policy's own first choice
-    best = min(refs.values(), key=score)
+    # First plans screen for the whole budget (the 3 policies solve in parallel, so the CPU is shared); the
+    # confirming solves come on top. Replans must stay quick, so they keep a share of their smaller budget.
+    screen_budget = SA_SCREEN_CAP_S if prev is None else budget * SA_SCREEN_SHARE
+    screen_max = SA_SCREEN_MAX if prev is None else 10 ** 9
+
+    def screening_done():
+        return len(quick) >= screen_max or time.time() - t0 >= screen_budget
+    best = min(refs.values(), key=qscore)
     n_mixes = 1
     for pool in pools:
         n_mixes *= len(pool)
-    exhaustive = n_mixes <= SA_EXHAUSTIVE
-    if exhaustive:   # few enough mixes to try them all: the choice is then exact (for the evaluated schedules)
+    exhaustive = n_mixes <= (SA_EXHAUSTIVE if prev is not None else min(SA_EXHAUSTIVE, SA_SCREEN_MAX))
+    if exhaustive:   # few enough mixes to try them all
         import itertools
         for pick in itertools.product(*(range(len(p)) for p in pools)):
-            if time.time() - t0 >= budget:
+            if screening_done():
                 exhaustive = False
                 break
-            if score(pick) < score(best) - 0.5:
+            if qscore(pick) < qscore(best) - 0.5:
                 best = pick
-    improved = not exhaustive
-    while improved and time.time() - t0 < budget:
-        improved = False
-        for k, pool in enumerate(pools):
-            for j in range(len(pool)):
-                if time.time() - t0 >= budget:
-                    break
-                cand = best[:k] + (j,) + best[k + 1:]
-                if score(cand) < score(best) - 0.5:
-                    best, improved = cand, True
+    if not exhaustive:   # improve one part at a time from each pure policy, so the search is not stuck in one basin
+        for start in sorted(set(refs.values()), key=qscore):
+            cur, improved = start, True
+            while improved and not screening_done():
+                improved = False
+                for k, pool in enumerate(pools):
+                    for j in range(len(pool)):
+                        if screening_done():
+                            break
+                        cand = cur[:k] + (j,) + cur[k + 1:]
+                        if qscore(cand) < qscore(cur) - 0.5:
+                            cur, improved = cand, True
+            if qscore(cur) < qscore(best) - 0.5:
+                best = cur
+    finalists = sorted(quick, key=lambda k: quick[k]["rank_rs"])[:SA_FINALISTS if prev is None else 2]
+    for r in refs.values():
+        score(r)
+    for pick in finalists:
+        score(pick)
+    best = min(cache, key=lambda k: cache[k]["rank_rs"])
     res = [pools[k][j] for k, j in enumerate(best)]
-    decision = {"rs_per_weighted_late_min": LATE_RS_PER_MIN, "chosen": cache[best], "options_evaluated": len(cache),
+    decision = {"rs_per_weighted_late_min": LATE_RS_PER_MIN, "chosen": cache[best],
+                "options_evaluated": len(quick | cache),
                 "search": "exhaustive" if exhaustive else "local",
                 "versus": {p: cache[r] for p, r in refs.items() if r != best and p != "balanced"},
-                "frontier": _frontier(cache.values()),
+                "frontier": _frontier({**quick, **cache}.values()),
                 "ms": int((time.time() - t0) * 1000)}
     return res, decision
 
 
-def plan(policy, weights=None, prev=None, state=None, workers=8):
+def plan(policy, weights=None, prev=None, state=None, workers=8, presourced=None):
     check_policy(policy, weights)
     s = state or STATE
     det = shortage.detect(s)
     decision = None
-    if policy == "balanced" and SCHEDULE_AWARE and det["groups"]:
+    if presourced is not None:          # the trade-off search already ran (see _recovery)
+        res, decision = presourced
+    elif policy == "balanced" and SCHEDULE_AWARE and det["groups"]:
         res, decision = _schedule_aware(s, det, weights, prev, workers)
     else:
         res = [sourcing.source_group(s, g, policy, weights) for g in det["groups"]]
@@ -582,8 +624,11 @@ def _polish(s, det, plans):
             cand = _assemble(s, det, p, plans[p]["sourcing"], plans[p]["ready"], sol, plans[p].get("sourcing_decision"))
             if not cand["violations"] and cand["verification"]["verified"]:
                 plans[p] = cand
-    best = min(plans, key=lambda k: _real_cost(s, plans[k])["total_rs"])
-    if best != "balanced" and _real_cost(s, plans[best])["total_rs"] < _real_cost(s, plans["balanced"])["total_rs"]:
+    def rank(k):   # more cars finished today first, then rupees: the same order the sourcing search uses
+        c = _real_cost(s, plans[k])
+        return c["deferred"], c["total_rs"]
+    best = min(plans, key=rank)
+    if best != "balanced" and rank(best) < rank("balanced"):
         plans["balanced"] = {**plans[best], "policy": "balanced",
                              **({"sourcing_decision": plans["balanced"]["sourcing_decision"]}
                                 if "sourcing_decision" in plans["balanced"] else {})}
@@ -642,8 +687,13 @@ def _recovery(s, key, weights, prev):
     # The three sourcing policies are independent: solve them at the same time, sharing the CPU cores.
     # (CP-SAT runs outside Python's GIL, so threads give real parallelism here.)
     w = max(3, (os.cpu_count() or 4) // len(sourcing.POLICIES))
+    # The trade-off search first, on its own: its screening is pure Python and would otherwise hold the GIL while
+    # the other policies' solves run, making both worse (and the comparison unfair).
+    pre = (_schedule_aware(s, det, weights, prev, os.cpu_count() or 8)
+           if SCHEDULE_AWARE and det["groups"] and "balanced" in sourcing.POLICIES else None)
     with ThreadPoolExecutor(len(sourcing.POLICIES)) as ex:
-        futs = {p: ex.submit(plan, p, weights, prev, None, w) for p in sourcing.POLICIES}
+        futs = {p: ex.submit(plan, p, weights, prev, None, w, pre if p == "balanced" else None)
+                for p in sourcing.POLICIES}
         plans = {p: f.result() for p, f in futs.items()}
     # The trade-off plan's cost table: once every plan has had its full solve, compare their real totals (the
     # search itself compared quick evaluations).
