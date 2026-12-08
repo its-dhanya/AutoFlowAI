@@ -2,8 +2,7 @@
 
 > **Prototype round submission.** A working prototype on a synthetic five-dealer dataset, not a production deployment.
 
-**Team Ctrl + Her:** Dhanya Venkatesh (optimisation and AI), Bhasvati Srishti (backend and PostgreSQL),
-Arulmozhi John (React frontend).
+**Team Ctrl + Her:** Dhanya Venkatesh, Bhasvati Srishti, Arulmozhi John.
 
 A customer's car is on the lift, the technician is ready, and the part isn't there. AutoFlow AI finds every job
 that is blocked on parts, sources the missing parts from other dealers and the central warehouse, schedules
@@ -155,26 +154,16 @@ source; otherwise they live in memory.
 ## How a recovery works
 
 ```mermaid
-flowchart TD
-    A[Repair orders for the day] --> B{Parts in local stock?}
-    B -- yes --> S
-    B -- no --> C[Shortage detection<br/>severity, shared parts]
-    C --> D[Find compatible parts<br/>fitment, approved interchange]
-    D --> E[Source under 3 policies]
-    E --> E1[Fastest]
-    E --> E2[Cheapest]
-    E --> E3[Best trade-off<br/>screen 400 source mixes,<br/>fully schedule the best]
-    E1 & E2 & E3 --> S[Schedule technicians and bays<br/>CP-SAT, parts-ready times]
-    S --> V{Z3 verification<br/>about 1,000 rules}
-    V -- fails --> X[Plan refused,<br/>broken rule named]
-    V -- passes --> M[Manager compares and approves]
-    M --> R[Stock reserved at source dealers]
-    R --> Q{Disruption?<br/>transfer delay, stock gone,<br/>technician absent}
-    Q -- no --> Done[Day runs to plan]
-    Q -- yes --> P[Replan: re-source, keep jobs<br/>where they were when possible]
-    P --> V2{Z3 verification}
-    V2 --> M2[Approve or dismiss the replan]
-    M2 --> R
+flowchart LR
+    A[Detect<br/>blocked jobs] --> B[Find<br/>compatible parts]
+    B --> C[Source<br/>fastest · cheapest ·<br/>best trade-off]
+    C --> D[Schedule<br/>CP-SAT]
+    D --> E{Z3<br/>verified?}
+    E -- no --> X[Refused,<br/>rule named]
+    E -- yes --> F[Manager<br/>approves]
+    F --> G[Stock<br/>reserved]
+    G -- disruption --> H[Replan<br/>minimal changes]
+    H --> E
 ```
 
 **Best trade-off.** For each source mix it computes *parts + transfer fees + ₹20 per urgency-weighted late minute*,
